@@ -12,5 +12,6 @@ Uma ficha não é um laboratório. O [laboratório](../laboratorios/README.md) g
 | 02 Do objeto literal à classe | [ficha](02-do-objeto-literal-a-classe-exercicios.md) |
 | 03 Interface pública e campos privados | [ficha](03-interface-publica-e-campos-privados-exercicios.md) |
 | 04 Herança e composição em JavaScript | [ficha](04-heranca-e-composicao-exercicios.md) |
+| 05 O DOM e os elementos da página | [ficha](05-dom-e-elementos-da-pagina-exercicios.md) |
 
 ![Rodapé](../../imagens/rodape.png)

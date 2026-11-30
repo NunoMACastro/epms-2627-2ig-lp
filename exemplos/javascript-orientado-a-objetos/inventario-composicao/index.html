@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inventário da sala</title>
+    <link rel="stylesheet" href="estilos.css">
+    <script src="inventario.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>Inventário da sala</h1>
+      <p>O caderno A01 começa com 6 unidades, e a pasta A02 com 2. Escreve o código do artigo e quantas unidades queres retirar, e carrega em Retirar.</p>
+      <p>
+        <label for="codigo">Código do artigo</label>
+        <input id="codigo" type="text">
+      </p>
+      <p>
+        <label for="unidades">Unidades a retirar</label>
+        <input id="unidades" type="text">
+      </p>
+      <p>
+        <button id="botao-retirar" type="button">Retirar</button>
+      </p>
+      <p>
+        <output id="mensagem"></output>
+      </p>
+      <p>
+        <output id="saida-caderno"></output>
+      </p>
+      <p>
+        <output id="saida-pasta"></output>
+      </p>
+    </main>
+  </body>
+</html>

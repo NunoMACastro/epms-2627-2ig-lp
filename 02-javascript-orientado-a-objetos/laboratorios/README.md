@@ -12,5 +12,6 @@ Um laboratório não é uma ficha de exercícios. No laboratório, aprendes a fa
 | 02 Do objeto literal à classe | [laboratório](02-do-objeto-literal-a-classe-laboratorio.md) |
 | 03 Interface pública e campos privados | [laboratório](03-interface-publica-e-campos-privados-laboratorio.md) |
 | 04 Herança e composição em JavaScript | [laboratório](04-heranca-e-composicao-laboratorio.md) |
+| 05 O DOM e os elementos da página | [laboratório](05-dom-e-elementos-da-pagina-laboratorio.md) |
 
 ![Rodapé](../../imagens/rodape.png)
