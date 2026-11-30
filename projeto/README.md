@@ -51,7 +51,17 @@ Na aula de 29 de outubro, fizeste o modelo do livro de receitas. Descreveste por
 
 A receita de forno descreve-se como a notificação assinada, em [Passo 2: o programa descrito por palavras](../01-programacao-orientada-objetos/05-heranca-polimorfismo.md#passo-2-o-programa-descrito-por-palavras), no guia 05. Entre o livro e as receitas, aceitam-se a composição e a agregação, quando a razão segue as perguntas de [Dois graus de "tem": composição e agregação](../01-programacao-orientada-objetos/04-composicao-modelacao.md#dois-graus-de-tem-composição-e-agregação), no guia 04.
 
-O projeto continua no M11. No tema 08, Primeira versão do projeto, há um marco de acompanhamento, sem nota: mostras ao professor como vai o teu trabalho.
+## Agora: as três classes em JavaScript
+
+Depois da ficha do tema 04, [Herança e composição em JavaScript](../02-javascript-orientado-a-objetos/04-heranca-e-composicao.md), escreves em JavaScript as três classes do teu modelo. Trabalhas numa página de treino, como a das fichas, e experimentas as classes na consola. A página com o formulário e a lista vem depois dos temas 05 e 06.
+
+- A receita protege as suas regras: o nome não fica vazio, e o tempo fica num campo privado, com a regra do tempo. Um valor que não cumpre a regra é recusado com um erro, como a quantidade do artigo no tema 03.
+- A receita de forno deriva da receita, com `extends`, e protege a temperatura da mesma maneira. Descreve-se com a temperatura no fim, como na lista de cima.
+- O livro guarda as receitas e recusa um código que já existe, como o inventário do tema 04.
+
+Para cada regra, experimenta na consola um caso aceite e um recusado, com os limites que a regra tem.
+
+No tema 08, Primeira versão do projeto, há um marco de acompanhamento, sem nota: mostras ao professor como vai o teu trabalho.
 
 ## Para treinares em casa
 
