@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: Do objeto literal à classe
 
-Praticas o objeto literal, o `this`, a classe com o `constructor` e o `new`, e a ligação de um objeto a um botão. Os exercícios 1 a 14 são obrigatórios. Trabalha numa pasta `ficha-02`, com um ficheiro de JavaScript por assunto. Cada classe, método e função leva JSDoc. Para rever: o [guia do tema](../02-do-objeto-literal-a-classe.md) e o [laboratório](../laboratorios/02-do-objeto-literal-a-classe-laboratorio.md).
+Praticas o objeto literal, o `this`, a classe com o `constructor` e o `new`, e a ligação de um objeto a um botão. Os exercícios 1 a 15 são obrigatórios. Trabalha numa pasta `ficha-02`, com um ficheiro de JavaScript por assunto, e as escolhas do exercício 10 no `respostas-02.md`. Cada classe, método e função leva JSDoc. Para rever: o [guia do tema](../02-do-objeto-literal-a-classe.md) e o [laboratório](../laboratorios/02-do-objeto-literal-a-classe-laboratorio.md).
 
 ## O cenário
 
@@ -81,7 +81,7 @@ O método recebe quilómetros, e a bateria mede-se em percentagem. Quanto gastam
 
 ## A personagem
 
-No jogo de aventura da ficha anterior, uma personagem tem pontos de vida, de 0 a 100, e uma bolsa onde guarda as moedas que apanha. Os exercícios 5 a 9 fazem-se no `personagem.js`.
+No jogo de aventura da ficha anterior, uma personagem tem pontos de vida, de 0 a 100, e uma bolsa onde guarda as moedas que apanha. Os exercícios 5 a 10 fazem-se no `personagem.js`.
 
 ### Exercício 5: A classe Personagem
 
@@ -150,9 +150,46 @@ Para cada situação do jogo, decide se escrevias um objeto literal ou uma class
 2. Os inimigos de um nível: cada um tem um nome e pontos de vida, há dezenas em cada nível, e todos podem perder vida quando são atingidos.
 3. Os três baús do nível 1: cada um tem moedas lá dentro, e todos se podem abrir.
 
-Escreve a tua escolha para cada uma, e a razão, numa frase, num ficheiro `respostas-02.md`, na pasta da ficha.
+Escreve a tua escolha para cada uma, e a razão, numa frase, no `respostas-02.md`.
+
+Depois, no fim do `personagem.js`, escreve o código da última partida, da maneira que escolheste, com um nível e uns pontos à tua escolha. Mostra os dois valores na consola.
 
 Rever: [Um objeto literal ou uma classe](../02-do-objeto-literal-a-classe.md#um-objeto-literal-ou-uma-classe).
+
+## A página da trotinete
+
+A trotinete dos exercícios 1 a 4 ganha uma página, com um só botão. Cria a pasta `acelerar`, dentro da `ficha-02`, com este `index.html`:
+
+```html
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>A trotinete</title>
+    <script src="acelerar.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>A trotinete</h1>
+      <p>
+        <button id="botao-acelerar" type="button">Acelerar</button>
+      </p>
+      <p>
+        <output id="saida-trotinete"></output>
+      </p>
+    </main>
+  </body>
+</html>
+```
+
+### Exercício 11: O botão de acelerar
+
+Cria o `acelerar.js`. Começa por copiar para lá o teu objeto `trotinete`, com a velocidade 10 e a bateria 60, sem as linhas de teste. Por baixo, escreve o que falta para a página mostrar a descrição dele, ao abrir e depois de cada clique. Cada clique acelera 5 km/h.
+
+Ao abrir, aparece `Volt, 10 km/h, bateria 60%`. Com quatro cliques, a velocidade passa por 15, 20, 25 e 25.
+
+Rever: [Passo 4: os cliques](../02-do-objeto-literal-a-classe.md#passo-4-os-cliques) e [O botão chama a função](../01-primeira-pagina-com-javascript.md#o-botão-chama-a-função).
 
 ## A página da equipa
 
@@ -189,7 +226,7 @@ A Aria e o Bruno têm agora uma página, em que cada um bebe poções com o seu 
 </html>
 ```
 
-### Exercício 11: Um botão para cada um
+### Exercício 12: Um botão para cada um
 
 Cria o `equipa.js`, com a tua classe `Personagem` copiada, a Aria com 40 pontos de vida e o Bruno com 50. Ao abrir, a página mostra a descrição dos dois. Cada clique num botão dá à sua personagem uma poção com os pontos de cura do campo.
 
@@ -197,7 +234,7 @@ Testa sem recarregar: com `25`, um clique no botão da Aria deixa-a com 65, e o 
 
 Rever: [Exemplo guiado: a flecha e a tocha na mesma página](../02-do-objeto-literal-a-classe.md#exemplo-guiado-a-flecha-e-a-tocha-na-mesma-página).
 
-### Exercício 12: Três maneiras de ligar um botão
+### Exercício 13: Três maneiras de ligar um botão
 
 Chamemos `aoBeberBruno` à função do clique do Bruno. A linha que lhe liga o botão pode escrever-se de três maneiras, e só uma está certa:
 
@@ -216,7 +253,7 @@ Rever: [O método separado do objeto perde o `this`](../02-do-objeto-literal-a-c
 
 ## Tudo junto
 
-### Exercício 13: Três erros na classe do cofre
+### Exercício 14: Três erros na classe do cofre
 
 Um colega escreveu a classe de um cofre do jogo, com três erros. Copia-a para um ficheiro `cofre.js`, na pasta `ficha-02`. Na página de treino, muda a linha do `script` para `cofre.js`.
 
@@ -270,7 +307,7 @@ Cada correção pode fazer aparecer o erro seguinte. Quando a consola deixar de 
 
 </details>
 
-### Exercício 14: Partilhar bateria
+### Exercício 15: Partilhar bateria
 
 Há telemóveis que passam bateria a outro, encostados um ao outro. Queremos uma página com dois: o da Nia, que começa com 40% de bateria, e o do Zed, com 10%.
 
@@ -376,7 +413,8 @@ Rever: [O mesmo método serve os dois itens](../02-do-objeto-literal-a-classe.md
 
 - O `trotinete.js` tem um objeto literal com três propriedades e três métodos, e dá os resultados das duas tabelas.
 - A classe `Personagem` tem o `constructor` e três métodos, e cada pedido muda só a personagem que o recebe.
-- O `personagem.js` tem a resposta do exercício 9, e o `respostas-02.md` as três escolhas do 10.
+- O `personagem.js` tem a resposta do exercício 9 e o código da última partida, e o `respostas-02.md` as três escolhas do 10.
+- A página da trotinete acelera até aos 25 km/h, e não passa deles.
 - A página da equipa muda só quem bebe. O `equipa.js` acaba com o que viste nas três formas de ligar o botão, e ficou com a certa.
 - O `cofre.js` mostra `12` e `0`, sem erros, e acaba com as três linhas sobre o erro que não dá mensagem.
 - A página da bateria dá as sete linhas da tabela.
