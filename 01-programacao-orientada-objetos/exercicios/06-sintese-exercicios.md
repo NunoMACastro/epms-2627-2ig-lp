@@ -2,23 +2,23 @@
 
 # Ficha de exercícios: Síntese
 
-Treinas, no inventário do guia, três coisas: dizer quem responde a cada pedido, escrever um método novo com o seu contrato e encontrar o erro de um colega. A parte obrigatória são os exercícios 1 a 3. Cada um faz-se num script novo, na pasta `tema-06` do laboratório, com o nome que o enunciado lhe dá. O que respondes por palavras fica num comentário no fim desse script. Os três scripts entregam-se pelo meio que o professor indicar, e os dos desafios também, se os fizeste. Para rever: o [guia do tema](../06-sintese.md) e o [laboratório](../laboratorios/06-sintese-laboratorio.md).
+Escreves operações que passam pelo inventário e pelo item, encontras o erro de um colega e fazes, a partir de uma descrição, um programa com três classes. Os exercícios 1 a 10 são obrigatórios. Trabalha na pasta `tema-06` do laboratório, com um ficheiro por assunto. As respostas por palavras ficam no `respostas-06.md`. Cada classe e cada método que escreveres leva uma docstring. Para rever: o [guia do tema](../06-sintese.md) e o [laboratório](../laboratorios/06-sintese-laboratorio.md).
 
-## O cenário
+## O inventário do jogador
 
-Os exercícios e os desafios usam as duas classes do [programa completo do exemplo guiado](../06-sintese.md#passo-6-executar-e-comparar-com-o-traço), `Artigo` e `Inventario`. São estas, com o método `acertar` já escrito. Em cada exercício, copia-as para o script e escreve por baixo as linhas que o enunciado dá.
+Os exercícios 1 a 4 fazem-se no `jogo.py`. Começa por copiar para lá as duas classes do guia, já com o método `acertar` escrito:
 
 ```python
-# As classes Artigo e Inventario do exemplo guiado do guia 06.
+# jogo.py: o inventário do jogador, da ficha do tema 06.
 
-class Artigo:
-    """Artigo do inventário: código, nome e uma quantidade sempre válida.
+class Item:
+    """Um item do inventário do jogo: código, nome e uma quantidade sempre válida.
 
     É a classe final do guia 03, com as docstrings encurtadas.
     """
 
     def __init__(self, codigo, nome, quantidade):
-        """Cria o artigo. A quantidade inicial passa pelo setter."""
+        """Cria o item. A quantidade inicial passa pelo setter."""
         self.codigo = codigo
         self.nome = nome
         self.quantidade = quantidade
@@ -56,81 +56,80 @@ class Artigo:
 
 
 class Inventario:
-    """Inventário que cria, guarda e controla os seus artigos.
-
-    O inventário é o dono dos artigos: cria-os em registar e guarda-os numa
-    lista interna, _artigos, que o código de fora não usa. Garante a regra
-    que nenhum artigo consegue garantir sozinho: não há dois artigos com o
-    mesmo código. Os pedidos sobre um artigo são encaminhados para esse
-    artigo, que continua a proteger a sua própria quantidade.
-    """
+    """O inventário do jogador: cria, guarda e controla os seus itens."""
 
     def __init__(self):
-        """Cria um inventário vazio, ainda sem artigos."""
-        self._artigos = []
+        """Cria um inventário vazio, ainda sem itens."""
+        self._itens = []
 
     def _procurar(self, codigo):
-        """Método interno: devolve o artigo com este código.
+        """Método interno: devolve o item com este código.
 
-        Falha: lança ValueError se não houver nenhum artigo com este código.
+        Falha: lança ValueError se não houver nenhum item com este código.
         """
-        for artigo in self._artigos:
-            if artigo.codigo == codigo:
-                return artigo
-        raise ValueError("Não existe nenhum artigo com o código " + codigo + ".")
+        for item in self._itens:
+            if item.codigo == codigo:
+                return item
+        raise ValueError("Não existe nenhum item com o código " + codigo + ".")
 
     def registar(self, codigo, nome, quantidade):
-        """Cria um artigo novo e guarda-o no inventário.
+        """Cria um item novo e guarda-o no inventário.
 
-        Falha: lança ValueError se já existir um artigo com este código, ou
-        se a quantidade inicial for inválida. Em qualquer falha, o
-        inventário fica como estava.
+        Recebe: o código, o nome e a quantidade inicial do item.
+        Devolve: nada (None).
+        Falha: lança ValueError se já existir um item com este código, ou
+        se a quantidade inicial for inválida (quem a recusa é o setter do
+        item). Em qualquer falha, o inventário fica como estava.
         """
-        for artigo in self._artigos:
-            if artigo.codigo == codigo:
-                raise ValueError("Já existe um artigo com o código " + codigo + ".")
-        novo = Artigo(codigo, nome, quantidade)
-        self._artigos.append(novo)
+        for item in self._itens:
+            if item.codigo == codigo:
+                raise ValueError("Já existe um item com o código " + codigo + ".")
+        novo = Item(codigo, nome, quantidade)
+        self._itens.append(novo)
 
     def quantidade_de(self, codigo):
-        """Devolve a quantidade do artigo com este código, sem a alterar.
+        """Devolve a quantidade do item com este código, sem a alterar.
 
-        Falha: lança ValueError se não houver nenhum artigo com este código.
+        Falha: lança ValueError se não houver nenhum item com este código.
         """
-        artigo = self._procurar(codigo)
-        return artigo.quantidade
+        item = self._procurar(codigo)
+        return item.quantidade
 
     def retirar(self, codigo, unidades):
-        """Encaminha um pedido de retirada para o artigo com este código.
+        """Passa um pedido de retirada ao item com este código.
 
-        Falha: lança ValueError se não houver nenhum artigo com este código,
-        ou se o próprio artigo recusar o pedido. Em qualquer falha, nenhuma
+        Recebe: o código do item e as unidades a retirar.
+        Devolve: nada (None).
+        Falha: lança ValueError se não houver nenhum item com este código,
+        ou se o próprio item recusar o pedido. Em qualquer falha, nenhuma
         quantidade muda.
         """
-        artigo = self._procurar(codigo)
-        artigo.retirar(unidades)
+        item = self._procurar(codigo)
+        item.retirar(unidades)
 
     def acertar(self, codigo, nova_quantidade):
-        """Acerta a quantidade do artigo com este código, depois de uma contagem.
+        """Acerta a quantidade do item com este código, depois de uma contagem.
 
-        Recebe: o código do artigo e a quantidade contada.
+        Recebe: o código do item e a quantidade contada.
         Devolve: nada (None).
-        Falha: lança ValueError se não houver nenhum artigo com este código,
+        Falha: lança ValueError se não houver nenhum item com este código,
         ou se a quantidade contada for inválida (quem a recusa é o setter
-        do artigo). Em qualquer falha, nenhuma quantidade muda.
+        do item). Em qualquer falha, nenhuma quantidade muda.
         """
-        artigo = self._procurar(codigo)
-        artigo.quantidade = nova_quantidade
+        item = self._procurar(codigo)
+        item.quantidade = nova_quantidade
 ```
 
-## Exercício 1: Prever quem responde a cada pedido
+Os métodos novos entram no fim da classe `Inventario`. As linhas de teste ficam por baixo das classes, e as de um exercício ficam lá para os seguintes.
 
-No script `quem_responde.py`, copia as classes do cenário e escreve por baixo estas linhas:
+### Exercício 1: Quem responde a cada pedido
+
+Junta estas linhas ao fim do `jogo.py`:
 
 ```python partial
 inventario = Inventario()
-inventario.registar("A01", "Caderno", 6)
-inventario.registar("A02", "Pasta", 2)
+inventario.registar("A01", "Flecha", 6)
+inventario.registar("A02", "Tocha", 2)
 
 try:
     inventario.acertar("A01", 0)
@@ -145,7 +144,7 @@ except ValueError as erro:
     print("Pedido 2:", erro)
 
 try:
-    inventario.acertar("A03", 4)
+    inventario.acertar("A07", 4)
     print("Pedido 3: aceite")
 except ValueError as erro:
     print("Pedido 3:", erro)
@@ -160,32 +159,24 @@ print("A01:", inventario.quantidade_de("A01"))
 print("A02:", inventario.quantidade_de("A02"))
 ```
 
-Descobre de cabeça, sem executar, as seis linhas que o programa mostra. Cada pedido encontra os artigos como o pedido anterior os deixou. Depois executa, para confirmares. Num comentário no fim do script, diz que parte do programa aceita ou recusa cada pedido: o `_procurar` do inventário, o `retirar` do artigo ou o setter do artigo. Se alguma linha do ecrã não for a que esperavas, explica no mesmo comentário onde estava o engano.
+Descobre de cabeça as seis linhas que o programa mostra, e só depois executa. No `respostas-06.md`, diz que parte do programa aceita ou recusa cada pedido: o `_procurar` do inventário, o `retirar` do item ou o setter do item.
 
-Rever: [Passo 5: prever antes de executar](../06-sintese.md#passo-5-prever-antes-de-executar) e [O plano da retirada](../06-sintese.md#o-plano-da-retirada).
+Rever: [Os dois métodos, e a sequência do programa](../06-sintese.md#os-dois-métodos-e-a-sequência-do-programa) e [Passo 4: prever com um traço](../06-sintese.md#passo-4-prever-com-um-traço).
 
 <details>
 <summary>Pista</summary>
 
-Segue um pedido de cada vez, como no traço do exemplo guiado. Em cada um, lê as linhas do método que ele chama pela ordem em que correm, e vê em qual delas o pedido é aceite ou recusado.
+Cada pedido encontra os itens como o anterior os deixou. Em cada um, lê as linhas do método pela ordem em que correm, e vê em qual delas ele é aceite ou recusado.
 
 </details>
 
-## Exercício 2: Perguntar ao inventário se um código está livre
+### Exercício 2: Um código livre
 
-Antes de registar um artigo novo, quem trata do inventário quer saber se o código que escolheu está livre, sem provocar nenhuma recusa. No script `codigo_livre.py`, copia as classes do cenário e acrescenta ao `Inventario`, depois do `acertar`, um método `codigo_livre(codigo)` com este contrato:
+Antes de registar um item novo, o jogador quer saber se o código que escolheu está livre. Escreve no `Inventario` o método `codigo_livre(codigo)`. Devolve `True` se nenhum item tiver esse código, e `False` se algum o tiver. Nunca recusa nada e não muda nada.
 
-- recebe um código;
-- devolve `True` se nenhum artigo do inventário tiver esse código, e `False` se algum o tiver;
-- nunca falha e não muda nada.
-
-O método leva uma docstring que diz o contrato. Por baixo das classes, testa-o com estas linhas:
+Experimenta-o com estas linhas, no fim do ficheiro:
 
 ```python partial
-inventario = Inventario()
-inventario.registar("A01", "Caderno", 6)
-inventario.registar("A02", "Pasta", 2)
-
 print("A01 livre:", inventario.codigo_livre("A01"))
 print("A02 livre:", inventario.codigo_livre("A02"))
 print("A07 livre:", inventario.codigo_livre("A07"))
@@ -195,7 +186,7 @@ vazio = Inventario()
 print("A01 livre num inventário vazio:", vazio.codigo_livre("A01"))
 ```
 
-O teste tem de mostrar:
+Têm de mostrar:
 
 ```text
 A01 livre: False
@@ -205,34 +196,66 @@ A07 livre outra vez: True
 A01 livre num inventário vazio: True
 ```
 
-Num comentário no fim do script, explica em duas frases porque é que o inventário vazio responde `True`.
-
-Rever: [O inventário cria os artigos e encontra-os pelo código](../04-composicao-modelacao.md#o-inventário-cria-os-artigos-e-encontra-os-pelo-código) e [Passo 2: escrever o contrato](../06-sintese.md#passo-2-escrever-o-contrato).
+Rever: [O inventário cria os itens e encontra-os pelo código](../04-composicao-modelacao.md#o-inventário-cria-os-itens-e-encontra-os-pelo-código).
 
 <details>
 <summary>Pista</summary>
 
-Antes do código, descreve o método por palavras, num comentário: o que responde quando encontra o código num artigo, e o que responde quando não o encontra. Depois confirma essas palavras com as linhas do teste, uma de cada vez.
+Procura um item com esse código, como o `_procurar` faz. Em que momento podes responder `False`? E em que momento já tens a certeza de que a resposta é `True`?
 
 </details>
 
-## Exercício 3: Encontrar o erro de um colega
+### Exercício 3: Adicionar pelo inventário
+
+O item sabe adicionar unidades, mas o inventário não tem esse pedido. Escreve no `Inventario` o método `adicionar(codigo, unidades)`, que o passa ao item com esse código.
+
+Experimenta-o com três pedidos escolhidos por ti, cada um no seu `try`: um aceite, um recusado pelo inventário e um recusado pelo item. Depois de cada um, mostra as quantidades de A01 e de A02. O recusado pelo item leva 0 unidades, e a mensagem dele é `As unidades a adicionar têm de ser 1 ou mais.`
+
+No `respostas-06.md`, escreve a frase que a descrição do inventário ganha com este método.
+
+Rever: [O plano da retirada](../06-sintese.md#o-plano-da-retirada) e [O modelo antes de mexer no código](../06-sintese.md#o-modelo-antes-de-mexer-no-código).
+
+### Exercício 4: Cortar troncos
+
+No jogo, de cada tronco saem quatro tábuas. Escreve no `Inventario` o método `cortar(codigo_troncos, codigo_tabuas, troncos)`, que retira esses troncos a um item e junta as tábuas ao outro. Se o pedido for recusado, por qualquer razão, nenhuma quantidade muda.
+
+Antes do código, escreve o plano do método no `respostas-06.md`, com o que já mudou se o pedido for recusado em cada passo.
+
+Regista `A05`, `Tronco`, com 3 unidades, e `A06`, `Tábua`, com 0. Depois faz estes pedidos, por esta ordem, cada um no seu `try`, e mostra as duas quantidades a seguir a cada um:
+
+| Pedido | Resposta | A05 depois | A06 depois |
+| --- | --- | ---: | ---: |
+| `cortar("A05", "A06", 2)` | Aceite | 1 | 8 |
+| `cortar("A05", "A06", 3)` | `A quantidade não pode ser negativa.` | 1 | 8 |
+| `cortar("A05", "A09", 1)` | `Não existe nenhum item com o código A09.` | 1 | 8 |
+| `cortar("A05", "A06", 0)` | `As unidades a retirar têm de ser 1 ou mais.` | 1 | 8 |
+
+Rever: [O plano da retirada](../06-sintese.md#o-plano-da-retirada).
+
+<details>
+<summary>Pista</summary>
+
+No teu plano, procura um passo que possa recusar depois de outro já ter mudado uma quantidade. Se houver, troca a ordem.
+
+</details>
+
+### Exercício 5: O erro de um colega
 
 Um colega escreveu esta versão do método `acertar`:
 
 ```python partial
     def acertar(self, codigo, nova_quantidade):
-        """Acerta a quantidade do artigo com este código (versão do colega)."""
-        artigo = self._procurar(codigo)
+        """Acerta a quantidade do item com este código (versão do colega)."""
+        item = self._procurar(codigo)
         self.quantidade = nova_quantidade
 ```
 
-No script `acertar_do_colega.py`, copia as classes do cenário e troca o `acertar` do `Inventario`, o último método da classe, pelo do colega. Escreve por baixo este programa principal:
+Num ficheiro `colega.py`, copia as duas classes do início da ficha e troca o `acertar` pelo do colega. Por baixo, escreve este programa principal:
 
 ```python partial
 inventario = Inventario()
-inventario.registar("A01", "Caderno", 6)
-inventario.registar("A02", "Pasta", 2)
+inventario.registar("A01", "Flecha", 6)
+inventario.registar("A02", "Tocha", 2)
 
 inventario.acertar("A02", 5)
 print("A02 depois de acertar para 5:", inventario.quantidade_de("A02"))
@@ -245,7 +268,7 @@ except ValueError as erro:
 print("A01 no fim:", inventario.quantidade_de("A01"))
 ```
 
-Com o `acertar` certo, o programa mostra:
+O programa devia mostrar:
 
 ```text
 A02 depois de acertar para 5: 5
@@ -253,88 +276,206 @@ Acerto de A01 para -1: recusado: A quantidade não pode ser negativa.
 A01 no fim: 6
 ```
 
-Encontra o erro e corrige o método, mudando uma só linha, até o programa mostrar estas três linhas.
+Encontra o erro e corrige-o, mudando uma só linha. No fim do ficheiro, escreve três linhas sobre ele:
 
-Num comentário no fim do script, conta como encontraste e corrigiste o erro:
+```python partial
+# Caso: o que devia aparecer e o que apareceu.
+# Causa: o que aconteceu ao 5 e ao -1, e porquê.
+# Mudei: a linha, antes e depois.
+```
 
-- as linhas que o programa mostrou com a versão do colega, quais são diferentes e que tipo de erro é: de escrita, de execução ou de lógica;
-- a causa, em duas ou três frases: o que aconteceu ao 5 e ao -1, e porquê;
-- a linha que mudaste, e como ficou;
-- o que mudou em cada uma das três linhas quando voltaste a correr o programa inteiro.
-
-Rever: [Passo 7: seguir o caminho de uma recusa](../06-sintese.md#passo-7-seguir-o-caminho-de-uma-recusa), [O inventário passa os pedidos aos artigos](../04-composicao-modelacao.md#o-inventário-passa-os-pedidos-aos-artigos) e [O `self.` decide o que fica no objeto](../02-objetos-classes-instancias.md#o-self-decide-o-que-fica-no-objeto).
+Rever: [O inventário passa os pedidos aos itens](../04-composicao-modelacao.md#o-inventário-passa-os-pedidos-aos-itens) e [O `self.` decide o que fica no objeto](../02-objetos-classes-instancias.md#o-self-decide-o-que-fica-no-objeto).
 
 <details>
 <summary>Pista</summary>
 
-Segue o pedido `acertar("A02", 5)` pelo método do colega, linha a linha. Depois de cada linha, vê que objeto mudou, se algum mudou.
+Segue o pedido `acertar("A02", 5)` pelo método do colega, linha a linha. Depois de cada linha, vê que objeto mudou.
 
 </details>
 
-## Desafios
+## As séries que andas a ver
 
-### Desafio 1: Artigos criados fora do inventário
+Os exercícios 6 a 9 fazem-se no `series.py`, que começa vazio. O programa toma conta das séries que andas a ver. Uma série tem um título e um número de episódios, e o programa conta quantos já viste. Uma lista junta as tuas séries.
 
-Um colega quer juntar a um inventário artigos que já existem, e propõe este método para o `Inventario`:
+As classes ficam em cima, e as linhas de teste por baixo de todas elas. As recusas são sempre um `ValueError`, com a mensagem que o enunciado dá. Quando um pedido pode ser recusado, põe-no num `try` e mostra a mensagem.
 
-```python partial
-    def acrescentar(self, artigo):
-        """Junta ao inventário um artigo criado fora dele (proposta do colega)."""
-        self._artigos.append(artigo)
-```
+### Exercício 6: Uma série
 
-No script `duas_salas.py`, copia as classes do cenário, acrescenta o método ao `Inventario`, depois do `acertar`, e escreve por baixo estas linhas:
+Escreve a classe `Serie`, que se cria com o título e o número de episódios, e começa com 0 vistos.
 
-```python partial
-caderno = Artigo("A01", "Caderno", 6)
+- Os episódios `vistos` são sempre um número inteiro, de 0 até ao número de episódios da série. Quem tentar pôr outro valor, de dentro ou de fora da classe, é recusado.
+- `ver(quantos)` junta episódios aos vistos. O pedido tem de ser um número inteiro, 1 ou mais.
+- `descrever()` devolve um texto, como `Planeta Norte: 3 de 10`.
 
-sala_12 = Inventario()
-sala_14 = Inventario()
-sala_12.acrescentar(caderno)
-sala_14.acrescentar(caderno)
+O número de episódios vem sempre certo, e não precisas de o verificar.
 
-sala_12.retirar("A01", 2)
-print("Sala 12, A01:", sala_12.quantidade_de("A01"))
-print("Sala 14, A01:", sala_14.quantidade_de("A01"))
-```
+Cria a série `Planeta Norte`, com 10 episódios, e faz isto, por esta ordem:
 
-Responde num comentário no fim do script.
+| O que fazes | O que aparece |
+| --- | --- |
+| Vês 3 e mostras a descrição | `Planeta Norte: 3 de 10` |
+| Pedes para ver 0 | `Tens de ver 1 episódio ou mais.` |
+| Pedes para ver -2 | `Tens de ver 1 episódio ou mais.` |
+| Pedes para ver 8 | `Os episódios vistos têm de ficar entre 0 e 10.` |
+| Escreves 11 diretamente em `vistos` | `Os episódios vistos têm de ficar entre 0 e 10.` |
+| Escreves -1 diretamente em `vistos` | `Os episódios vistos têm de ficar entre 0 e 10.` |
+| Escreves 2.5 diretamente em `vistos` | A mensagem que escolheres |
+| Vês 7 e mostras a descrição | `Planeta Norte: 10 de 10` |
 
-1. Descobre de cabeça as duas linhas que o programa mostra, e executa para confirmares. Explica a linha da sala 14, se ninguém lhe pediu nenhuma retirada.
-2. No inventário de uma sala, as 6 unidades de A01 são as que estão nessa sala. Qual das duas formas serve melhor, a do `registar` ou a do `acrescentar`? Justifica em duas frases.
-
-Rever: [Uma lista guarda os objetos, e não cópias](../04-composicao-modelacao.md#uma-lista-guarda-os-objetos-e-não-cópias) e [Dois graus de "tem": composição e agregação](../04-composicao-modelacao.md#dois-graus-de-tem-composição-e-agregação).
+Rever: [A propriedade `quantidade`](../03-encapsulamento-contratos.md#a-propriedade-quantidade) e [O construtor também passa pelo setter](../03-encapsulamento-contratos.md#o-construtor-também-passa-pelo-setter).
 
 <details>
 <summary>Pista</summary>
 
-Procura a linha onde o caderno é criado e as linhas que o põem em cada sala. Na alínea 2, pensa no que deve acontecer à sala 14 quando alguém tira material da sala 12.
+A regra dos vistos precisa de saber quantos episódios a série tem. Vê se, no construtor, esse número já está guardado quando a regra corre pela primeira vez. Para juntar um número a um texto com o `+`, usa o `str`: `str(3)` dá o texto `"3"`.
+
+</details>
+
+### Exercício 7: A lista de séries
+
+Escreve a classe `ListaDeSeries`, que se cria vazia. É ela que cria as suas séries, e a que fizeste no exercício 6, fora dela, não conta.
+
+- `acrescentar(titulo, episodios)` cria uma série e guarda-a. Um título não se repete.
+- `ver(titulo, quantos)` passa o pedido à série com esse título.
+- `faltam()` devolve quantos episódios faltam ver, ao todo, nas séries da lista.
+
+Cria uma lista e faz isto, por esta ordem:
+
+| O que fazes | O que aparece |
+| --- | --- |
+| Mostras o que falta, com a lista vazia | `0` |
+| Acrescentas `Planeta Norte`, com 10 episódios, e `Turma 9B`, com 6 | Nada |
+| Acrescentas outra vez `Planeta Norte`, com 8 | `Já tens a série Planeta Norte.` |
+| Vês 2 de `Turma 9B` e mostras o que falta | `14` |
+| Pedes para ver 1 de `Sem Sinal` | `Não tens a série Sem Sinal.` |
+| Pedes para ver 0 de `Turma 9B` | `Tens de ver 1 episódio ou mais.` |
+| Pedes para ver 11 de `Planeta Norte` | `Os episódios vistos têm de ficar entre 0 e 10.` |
+| Mostras o que falta | `14` |
+
+Rever: [O inventário cria os itens e encontra-os pelo código](../04-composicao-modelacao.md#o-inventário-cria-os-itens-e-encontra-os-pelo-código) e [Quem sabe o quê: responsabilidades](../04-composicao-modelacao.md#quem-sabe-o-quê-responsabilidades).
+
+<details>
+<summary>Pista</summary>
+
+A lista está para as séries como o inventário está para os itens. Antes de cada método, decide que parte é da lista e que parte é da série.
+
+</details>
+
+### Exercício 8: Uma série em exibição
+
+Uma série em exibição é uma série a que ainda se juntam episódios, sempre no mesmo dia da semana. Escreve a classe `SerieEmExibicao`, derivada de `Serie`, que se cria com o título, os episódios que já saíram e o dia.
+
+- `sair_episodio()` junta 1 ao número de episódios da série.
+- `descrever()` diz também o dia, como em `Sem Sinal: 3 de 3 (próximo: sexta)`.
+
+Cria a `Sem Sinal`, com 3 episódios e o dia `sexta`, e faz isto, por esta ordem:
+
+| O que fazes | O que aparece |
+| --- | --- |
+| Vês 3 e mostras a descrição | `Sem Sinal: 3 de 3 (próximo: sexta)` |
+| Pedes para ver mais 1 | `Os episódios vistos têm de ficar entre 0 e 3.` |
+| Sai um episódio, vês 1 e mostras a descrição | `Sem Sinal: 4 de 4 (próximo: sexta)` |
+
+Rever: [Uma variante com um dado novo e o `super()`](../05-heranca-polimorfismo.md#uma-variante-com-um-dado-novo-e-o-super).
+
+### Exercício 9: Séries normais e em exibição na mesma lista
+
+Acrescenta dois métodos à `ListaDeSeries`:
+
+- `acrescentar_em_exibicao(titulo, episodios, dia)` cria uma série em exibição e guarda-a. O título continua a não se repetir, também entre uma série normal e uma em exibição. Essa regra fica escrita uma só vez na classe.
+- `descricoes()` devolve uma lista com a descrição de cada série, sem perguntar de que classe ela é.
+
+Continua com a lista do exercício 7:
+
+| O que fazes | O que aparece |
+| --- | --- |
+| Acrescentas `Sem Sinal` em exibição, com 3 episódios, à `sexta` | Nada |
+| Acrescentas `Turma 9B` em exibição, com 6 episódios, à `terça` | `Já tens a série Turma 9B.` |
+| Vês 1 de `Sem Sinal` e mostras as descrições | `['Planeta Norte: 0 de 10', 'Turma 9B: 2 de 6', 'Sem Sinal: 1 de 3 (próximo: sexta)']` |
+| Mostras o que falta | `16` |
+
+Rever: [O mesmo pedido a todas as variantes](../05-heranca-polimorfismo.md#o-mesmo-pedido-a-todas-as-variantes) e [O acumulador do método `nomes`](../04-composicao-modelacao.md#o-acumulador-do-método-nomes).
+
+<details>
+<summary>Pista</summary>
+
+Que linhas do `acrescentar` ias copiar para o método novo? Pensa no que o `_procurar` faz pelos métodos do inventário.
+
+</details>
+
+### Exercício 10: As séries por palavras
+
+No `respostas-06.md`, descreve por palavras o modelo do teu `series.py`, para quem não vai ler o código:
+
+1. a `Serie` e a `ListaDeSeries`, nas três partes: o que guarda, com que valores se cria e o que se lhe pode pedir;
+2. a `SerieEmExibicao`, só pelo que tem de diferente da `Serie`;
+3. as duas relações do programa, cada uma com a sua frase e a razão.
+
+Rever: [O inventário descrito por palavras](../04-composicao-modelacao.md#o-inventário-descrito-por-palavras) e [Passo 2: o programa descrito por palavras](../05-heranca-polimorfismo.md#passo-2-o-programa-descrito-por-palavras).
+
+## Desafios
+
+### Desafio 1: Um item criado fora do inventário
+
+Um colega quer pôr num inventário itens que já existem, e propõe este método:
+
+```python partial
+    def juntar(self, item):
+        """Junta ao inventário um item criado fora dele (proposta do colega)."""
+        self._itens.append(item)
+```
+
+Num ficheiro `jogadores.py`, copia as duas classes do início da ficha, acrescenta o método ao `Inventario` e escreve por baixo:
+
+```python partial
+tocha = Item("A02", "Tocha", 6)
+
+da_nia = Inventario()
+do_leo = Inventario()
+da_nia.juntar(tocha)
+do_leo.juntar(tocha)
+
+da_nia.retirar("A02", 2)
+print("Nia, A02:", da_nia.quantidade_de("A02"))
+print("Leo, A02:", do_leo.quantidade_de("A02"))
+```
+
+1. Descobre de cabeça as duas linhas que o programa mostra, e executa para confirmares. No `respostas-06.md`, explica a do Leo, a quem ninguém pediu nada.
+2. Qual das duas formas serve melhor aos inventários de dois jogadores, a do `registar` ou a do `juntar`? Justifica.
+
+Rever: [Uma lista guarda os objetos, e não cópias](../04-composicao-modelacao.md#uma-lista-guarda-os-objetos-e-não-cópias).
+
+<details>
+<summary>Pista</summary>
+
+Conta quantas vezes o programa cria uma tocha, e quantas vezes a junta a um inventário.
 
 </details>
 
 ### Desafio 2: Pedidos que enganam
 
-No script `pedidos_que_enganam.py`, copia as classes do cenário e regista A01 e A02, com 6 e 2 unidades, como no exercício 1. Por baixo, escreve estes dois pedidos, cada um no seu `try`, como os do exercício 1, e mostra no fim a quantidade de A01:
+Num ficheiro `enganos.py`, copia as duas classes do início da ficha e regista A01 e A02, com 6 e 2 unidades. Faz estes dois pedidos, cada um no seu `try`, e mostra no fim a quantidade de A01:
 
 - `acertar("a01", 7)`;
 - `acertar("A01", 7.0)`.
 
-Antes de executares, descobre de cabeça se cada pedido é aceite ou recusado, quem responde e a mensagem que aparece. Num comentário no fim do script, explica cada resposta numa frase.
+Antes de executares, descobre de cabeça se cada um é aceite, quem responde e que mensagem aparece. No `respostas-06.md`, explica cada resposta numa frase.
 
-Rever: [O inventário cria os artigos e encontra-os pelo código](../04-composicao-modelacao.md#o-inventário-cria-os-artigos-e-encontra-os-pelo-código) e [Um set que verifica, mas não obriga](../03-encapsulamento-contratos.md#um-set-que-verifica-mas-não-obriga).
+Rever: [O inventário cria os itens e encontra-os pelo código](../04-composicao-modelacao.md#o-inventário-cria-os-itens-e-encontra-os-pelo-código) e [Um set que verifica, mas não obriga](../03-encapsulamento-contratos.md#um-set-que-verifica-mas-não-obriga).
 
 <details>
 <summary>Pista</summary>
 
-Em cada pedido, segue primeiro o `_procurar` e só depois o setter. Em cada comparação e em cada `if`, põe os valores do pedido nos dois lados, como na tabela da procura do guia 04.
+Em cada comparação e em cada `if` por onde o pedido passa, troca os nomes pelos valores que têm nesse momento.
 
 </details>
 
 ## Critérios de conclusão
 
-- Os exercícios 1 a 3 estão feitos, cada um no seu script, com o que respondeste por palavras no comentário do fim.
-- No exercício 1, descobriste as seis linhas antes de executar, e o comentário diz quem aceita ou recusa cada pedido.
-- No exercício 2, o método tem a docstring com o contrato, e o teste mostra as cinco linhas do enunciado.
-- No exercício 3, mudaste uma só linha, e o programa mostra as três linhas do enunciado.
+- O `jogo.py` tem os três métodos novos, mostra o que os exercícios 1 e 2 pedem, e os pedidos do exercício 4 dão o que está na tabela.
+- O `colega.py` mostra as três linhas certas, com uma só linha mudada, e acaba com as três linhas sobre o erro.
+- O `series.py` tem as três classes e mostra o que as tabelas dos exercícios 6 a 9 pedem, sem nenhuma regra repetida.
+- O `respostas-06.md` tem as respostas dos exercícios 1, 3, 4 e 10.
+- Entregas a pasta `tema-06`, pelo meio que o professor indicar.
 
 ![Rodapé](../../imagens/rodape.png)
