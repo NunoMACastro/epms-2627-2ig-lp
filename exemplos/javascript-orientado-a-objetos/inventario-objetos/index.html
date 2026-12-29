@@ -3,27 +3,27 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Inventário da sala</title>
+    <title>Inventário</title>
     <link rel="stylesheet" href="estilos.css">
     <script src="inventario.js" defer></script>
   </head>
   <body>
     <main>
-      <h1>Inventário da sala</h1>
-      <p>O caderno A01 começa com 6 unidades, e a pasta A02 com 2. Escreve quantas unidades queres retirar e carrega no botão do artigo.</p>
+      <h1>Inventário</h1>
+      <p>Começas com 6 flechas e 2 tochas. Escreve quantas unidades queres retirar e carrega no botão do item.</p>
       <p>
         <label for="unidades">Unidades a retirar</label>
         <input id="unidades" type="text">
       </p>
       <p>
-        <button id="botao-caderno" type="button">Retirar do caderno</button>
-        <button id="botao-pasta" type="button">Retirar da pasta</button>
+        <button id="botao-flecha" type="button">Retirar flechas</button>
+        <button id="botao-tocha" type="button">Retirar tochas</button>
       </p>
       <p>
-        <output id="saida-caderno"></output>
+        <output id="saida-flecha"></output>
       </p>
       <p>
-        <output id="saida-pasta"></output>
+        <output id="saida-tocha"></output>
       </p>
     </main>
   </body>

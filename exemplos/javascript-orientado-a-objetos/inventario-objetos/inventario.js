@@ -1,14 +1,14 @@
 // inventario.js: o comportamento da página do inventário.
-// Cada artigo é um objeto da classe Artigo, e cada botão retira unidades a um deles.
+// Cada item é um objeto da classe Item, e cada botão retira unidades a um deles.
 
 /**
- * Um artigo do inventário da sala: um material com código, nome e quantidade.
+ * Um item do inventário do jogo, com código, nome e quantidade.
  */
-class Artigo {
+class Item {
   /**
-   * Cria um artigo com os três dados que recebe.
-   * @param {string} codigo o código do artigo, como "A01"
-   * @param {string} nome o nome do artigo, como "Caderno"
+   * Cria um item com os três dados que recebe.
+   * @param {string} codigo o código do item, como "A01"
+   * @param {string} nome o nome do item, como "Flecha"
    * @param {number} quantidade as unidades que existem
    */
   constructor(codigo, nome, quantidade) {
@@ -18,7 +18,7 @@ class Artigo {
   }
 
   /**
-   * Retira unidades a este artigo, se o pedido for possível, e devolve a quantidade que fica.
+   * Retira unidades a este item, se o pedido for possível, e devolve a quantidade que fica.
    * Um pedido impossível deixa a quantidade como estava.
    * @param {number} unidades as unidades que se querem retirar
    * @returns {number} a quantidade que fica depois do pedido
@@ -31,8 +31,8 @@ class Artigo {
   }
 
   /**
-   * Devolve o texto que descreve este artigo, com o código, o nome e a quantidade.
-   * @returns {string} o texto do artigo, como "A01 Caderno, quantidade: 6"
+   * Devolve o texto que descreve este item, com o código, o nome e a quantidade.
+   * @returns {string} o texto do item, como "A01 Flecha, quantidade: 6"
    */
   descrever() {
     return this.codigo + " " + this.nome + ", quantidade: " + this.quantidade;
@@ -40,48 +40,48 @@ class Artigo {
 }
 
 // O new cria um objeto novo da classe e chama o constructor com estes três valores.
-const caderno = new Artigo("A01", "Caderno", 6);
-const pasta = new Artigo("A02", "Pasta", 2);
+const flecha = new Item("A01", "Flecha", 6);
+const tocha = new Item("A02", "Tocha", 2);
 
 const campoUnidades = document.querySelector("#unidades");
-const botaoCaderno = document.querySelector("#botao-caderno");
-const botaoPasta = document.querySelector("#botao-pasta");
-const saidaCaderno = document.querySelector("#saida-caderno");
-const saidaPasta = document.querySelector("#saida-pasta");
+const botaoFlecha = document.querySelector("#botao-flecha");
+const botaoTocha = document.querySelector("#botao-tocha");
+const saidaFlecha = document.querySelector("#saida-flecha");
+const saidaTocha = document.querySelector("#saida-tocha");
 
 /**
- * Mostra na página a descrição dos dois artigos, cada uma na sua saída.
+ * Mostra na página a descrição dos dois itens, cada uma na sua saída.
  * Não devolve nada: muda o texto das duas saídas.
  */
-function mostrarArtigos() {
-  saidaCaderno.textContent = caderno.descrever();
-  saidaPasta.textContent = pasta.descrever();
+function mostrarItens() {
+  saidaFlecha.textContent = flecha.descrever();
+  saidaTocha.textContent = tocha.descrever();
 }
 
 /**
- * Trata o clique no botão do caderno: retira ao caderno as unidades escritas no campo.
- * Não devolve nada: muda a quantidade do caderno e o texto das saídas.
+ * Trata o clique no botão "Retirar flechas": retira à flecha as unidades escritas no campo.
+ * Não devolve nada: muda a quantidade da flecha e o texto das saídas.
  */
-function aoCarregarNoCaderno() {
+function aoRetirarFlechas() {
   const unidades = Number(campoUnidades.value);
-  // O caderno está antes do ponto, por isso é o this do método: só a quantidade dele muda.
-  caderno.retirar(unidades);
-  mostrarArtigos();
+  // A flecha está antes do ponto, por isso é o this do método: só a quantidade dela muda.
+  flecha.retirar(unidades);
+  mostrarItens();
 }
 
 /**
- * Trata o clique no botão da pasta: retira à pasta as unidades escritas no campo.
- * Não devolve nada: muda a quantidade da pasta e o texto das saídas.
+ * Trata o clique no botão "Retirar tochas": retira à tocha as unidades escritas no campo.
+ * Não devolve nada: muda a quantidade da tocha e o texto das saídas.
  */
-function aoCarregarNaPasta() {
+function aoRetirarTochas() {
   const unidades = Number(campoUnidades.value);
-  pasta.retirar(unidades);
-  mostrarArtigos();
+  tocha.retirar(unidades);
+  mostrarItens();
 }
 
-// Cada botão recebe uma função que lê o campo e faz o pedido, e não o método: assim o this é o artigo.
-botaoCaderno.addEventListener("click", aoCarregarNoCaderno);
-botaoPasta.addEventListener("click", aoCarregarNaPasta);
+// Cada botão recebe uma função que lê o campo e faz o pedido, e não o método: assim o this é o item.
+botaoFlecha.addEventListener("click", aoRetirarFlechas);
+botaoTocha.addEventListener("click", aoRetirarTochas);
 
-// As saídas começam vazias no HTML; esta chamada mostra os dois artigos ao abrir.
-mostrarArtigos();
+// As saídas começam vazias no HTML; esta chamada mostra os dois itens ao abrir.
+mostrarItens();

@@ -2,13 +2,11 @@
 
 # Ficha de exercícios: Interface pública e campos privados
 
-Praticas o campo privado, o getter e o setter que recusa com um erro, o método `static`, o `try` e o `catch`, e a procura de erros numa classe protegida. Os exercícios 1 a 5 são obrigatórios. Entregas a pasta `ficha-03` pelo meio que o professor indicar. Cada resposta escrita vai para um comentário no fim do `exercicios.js`, começado pelo número do exercício. Para rever: o [guia do tema](../03-interface-publica-e-campos-privados.md) e o [laboratório](../laboratorios/03-interface-publica-e-campos-privados-laboratorio.md).
+Praticas o campo privado, o getter, o setter, o `throw`, o `try` e o `catch` e o método `static`, primeiro um de cada vez e depois juntos. Os exercícios 1 a 15 são obrigatórios. Trabalha numa pasta `ficha-03`, com um ficheiro de JavaScript por assunto. Cada classe, método e função que escreveres leva JSDoc. Para rever: o [guia do tema](../03-interface-publica-e-campos-privados.md) e o [laboratório](../laboratorios/03-interface-publica-e-campos-privados-laboratorio.md).
 
 ## O cenário
 
-É o jogo de aventura das fichas anteriores. A vida de uma personagem é um número inteiro de 0 a 100. Em todos os exercícios, o resultado certo de cada caso tira-se das regras do enunciado, e não do teu código.
-
-Cria a pasta `ficha-03`, com este `index.html`, a página de treino:
+Na pasta `ficha-03`, cria este `index.html`, a página de treino. A linha do `script` aponta para o ficheiro do exercício que estás a fazer: começa no `marcador.js`, e mudas o nome quando mudares de ficheiro.
 
 ```html
 <!doctype html>
@@ -17,7 +15,7 @@ Cria a pasta `ficha-03`, com este `index.html`, a página de treino:
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Ficha do tema 03</title>
-    <script src="exercicios.js" defer></script>
+    <script src="marcador.js" defer></script>
   </head>
   <body>
     <main>
@@ -28,10 +26,10 @@ Cria a pasta `ficha-03`, com este `index.html`, a página de treino:
 </html>
 ```
 
-E um `exercicios.js` que começa por esta classe, que ainda não protege nada:
+Cria também o `personagem.js`, com esta classe do jogo de aventura das fichas anteriores, que ainda não protege nada:
 
 ```js
-// exercicios.js: a ficha do tema 03.
+// personagem.js: uma personagem do jogo de aventura.
 
 /**
  * Uma personagem do jogo, com nome e pontos de vida.
@@ -55,30 +53,92 @@ class Personagem {
     return this.nome + ": vida " + this.vida;
   }
 }
+
+const aria = new Personagem("Aria", 40);
 ```
 
-Os exercícios 1 a 3 mudam esta classe. O código de teste de cada exercício vai por baixo dela. Quando passas ao exercício seguinte, o código de teste do anterior fica com `//` no início de cada linha, com o `Toggle Line Comment` do menu `Edit`. Um erro que ninguém apanha para o script: por isso, os casos que dão erro, sem `try`, experimentam-se na consola, um de cada vez.
+O que escreveres no fim de um ficheiro pode lá ficar: na consola, as linhas de cada exercício aparecem por baixo das dos anteriores.
 
-## Exercício 1: A vida protegida
+## Guardar em privado
 
-Protege a vida da personagem. Guarda-a num campo privado `#vida`, com um getter `vida` e um setter que só aceita um número inteiro de 0 a 100. Para outro valor, o setter lança um erro com a mensagem `A vida tem de ser um número inteiro de 0 a 100.`. A personagem também não pode nascer com uma vida impossível. Atualiza o JSDoc da classe e do `constructor`, e escreve o do getter e do setter.
+### Exercício 1: O marcador
 
-Experimenta na consola, um de cada vez: criar a Aria com 40, com 0, com 100, com -1, com 101 e com 50.5. Escreve num comentário, para cada caso, se a personagem foi criada ou recusada, e quais são as duas fronteiras da regra.
+Um marcador conta os golos de uma equipa. No `marcador.js`, escreve a classe `Marcador`, que guarda os golos num campo privado `#golos`, com um getter `golos`. O `constructor` recebe os golos com que o marcador começa.
 
-Rever: [O campo privado guarda a quantidade](../03-interface-publica-e-campos-privados.md#o-campo-privado-guarda-a-quantidade), [O setter recusa com um erro](../03-interface-publica-e-campos-privados.md#o-setter-recusa-com-um-erro) e [Uma construção inválida não cria nenhum artigo](../03-interface-publica-e-campos-privados.md#uma-construção-inválida-não-cria-nenhum-artigo).
+Cria um `marcador` com 2 golos. Na consola, `marcador.golos` dá `2`, e continua a dar `2` depois de `marcador.golos = 10`.
+
+Rever: [O campo privado guarda a quantidade](../03-interface-publica-e-campos-privados.md#o-campo-privado-guarda-a-quantidade).
+
+### Exercício 2: A vida só se lê
+
+No `personagem.js`, passa a vida para um campo privado `#vida`, com um getter `vida`. O `descrever` não muda.
+
+Na consola, `aria.vida = 500` não muda nada, e `aria.descrever()` continua a dar `'Aria: vida 40'`.
+
+Rever: [O campo privado guarda a quantidade](../03-interface-publica-e-campos-privados.md#o-campo-privado-guarda-a-quantidade).
 
 <details>
 <summary>Pista</summary>
 
-A regra tem duas fronteiras, uma em cada ponta. Para cada uma, procura o último valor aceite e o primeiro recusado entre os casos do enunciado.
+Procura as linhas da classe que escrevem na vida e as que só a leem. Não precisam todas do `#`.
 
 </details>
 
-## Exercício 2: O dano
+## Recusar com um erro
 
-Acrescenta à classe um método `sofrerDano(pontos)`, com JSDoc, que tira os pontos à vida e devolve a vida que fica. Os pontos de dano têm de ser um número inteiro, 1 ou mais. Para outro valor, o método lança um erro com a mensagem `Os pontos de dano têm de ser um número inteiro, 1 ou mais.`, e a vida fica como estava. Um golpe maior do que a vida que resta não é recusado: a personagem fica com 0 de vida.
+### Exercício 3: A alcunha
 
-Cria a Aria, com 40 de vida. Por baixo, faz-lhe estes golpes, por esta ordem, cada um no seu `try`: 15, 0, 2.5, 1 e 30. Num golpe aceite, mostra a vida que fica. Num golpe recusado, mostra `Golpe recusado. ` seguido da mensagem do erro.
+Num jogo online, cada jogador escolhe uma alcunha, que não pode ficar vazia. No `alcunha.js`, escreve a função `verificarAlcunha(alcunha)`. Devolve a alcunha que recebeu, ou lança um erro com a mensagem `A alcunha não pode ficar vazia.`, se receber o texto vazio, `""`.
+
+Na consola, `verificarAlcunha("Raposa")` dá `'Raposa'`, e `verificarAlcunha("")` dá `Uncaught Error: A alcunha não pode ficar vazia.`.
+
+Rever: [O `throw` recusa um pedido](../03-interface-publica-e-campos-privados.md#o-throw-recusa-um-pedido).
+
+### Exercício 4: O golo anulado
+
+O árbitro anulou um golo, e é preciso corrigir o marcador. Dá à classe `Marcador` um setter `golos`, que só aceita um número inteiro, 0 ou mais. Para outro valor, lança um erro com a mensagem `Os golos têm de ser um número inteiro, 0 ou mais.`. O `constructor` não muda neste exercício.
+
+Na consola, por esta ordem: `marcador.golos = 1` e `marcador.golos = 0` são aceites; `marcador.golos = -1` e `marcador.golos = 1.5` são recusados. No fim, `marcador.golos` dá `0`.
+
+Rever: [O setter recusa com um erro](../03-interface-publica-e-campos-privados.md#o-setter-recusa-com-um-erro).
+
+### Exercício 5: A vida, de 0 a 100
+
+A vida de uma personagem é um número inteiro de 0 a 100. No `personagem.js`, acrescenta um setter que recusa os outros valores, com a mensagem `A vida tem de ser um número inteiro de 0 a 100.`. Uma personagem também não pode nascer com uma vida impossível.
+
+Experimenta na consola, um de cada vez, `new Personagem("Teste", 0)` e o mesmo com 100, com -1, com 101 e com 50.5.
+
+O `Marcador` ainda tem esta falha: `new Marcador(-1)` é aceite. Corrige-a da mesma maneira.
+
+Rever: [O setter recusa com um erro](../03-interface-publica-e-campos-privados.md#o-setter-recusa-com-um-erro) e [Uma construção inválida não cria nenhum item](../03-interface-publica-e-campos-privados.md#uma-construção-inválida-não-cria-nenhum-item).
+
+<details>
+<summary>Pista</summary>
+
+A regra tem duas fronteiras, uma em cada ponta. Para cada uma, procura nos casos do enunciado o último valor aceite e o primeiro recusado.
+
+</details>
+
+### Exercício 6: Golo
+
+Acrescenta à classe `Marcador` um método `marcar(quantos)`, que soma esses golos aos que já há e devolve o total. Só se marca um número inteiro de golos, 1 ou mais. Para outro valor, o método lança um erro com a mensagem `Só se marca um número inteiro de golos, 1 ou mais.`, e o marcador fica como estava.
+
+Recarrega a página, para o marcador voltar aos 2 golos. Na consola, `marcador.marcar(1)` dá `3`, `marcador.marcar(0)` e `marcador.marcar(1.5)` são recusados, e `marcador.golos` continua a dar `3`.
+
+Rever: [O pedido verifica-se no método](../03-interface-publica-e-campos-privados.md#o-pedido-verifica-se-no-método).
+
+### Exercício 7: O dano
+
+Acrescenta à classe `Personagem` um método `sofrerDano(pontos)`, que tira os pontos à vida e devolve a vida que fica. Os pontos de dano têm de ser um número inteiro, 1 ou mais. Para outro valor, o método lança um erro com a mensagem `Os pontos de dano têm de ser um número inteiro, 1 ou mais.`, e a vida fica como estava. Um golpe maior do que a vida que resta não é recusado: a personagem fica com 0.
+
+Experimenta na consola com a Aria, que começa com 40, pela ordem da tabela:
+
+| Na consola | O que deve dar |
+| --- | --- |
+| `aria.sofrerDano(15)` | `25` |
+| `aria.sofrerDano(0)` | O erro dos pontos de dano |
+| `aria.sofrerDano(1)` | `24` |
+| `aria.sofrerDano(30)` | `0` |
 
 Rever: [O pedido verifica-se no método](../03-interface-publica-e-campos-privados.md#o-pedido-verifica-se-no-método).
 
@@ -89,28 +149,13 @@ O setter recusa uma vida negativa. Se o golpe for maior do que a vida, que valor
 
 </details>
 
-## Exercício 3: O validador da vida
+## Apanhar a recusa
 
-Passa a regra da vida para um método `static` `vidaValida(valor)`, com JSDoc, que devolve `true` se o valor servir para vida e `false` se não servir. O setter passa a usá-lo.
+### Exercício 8: Uma personagem que não chega a existir
 
-Depois, usa o validador antes de criar personagens. Escreve um programa que percorre com um `for...of` as vidas `[40, 0, -1, 100, 101, 2.5]`. Para cada vida que serve, cria uma personagem chamada `Teste` com essa vida e mostra a descrição dela. Para cada vida que não serve, mostra a vida seguida de ` não serve para vida`, sem criar nenhuma personagem e sem usar o `try`.
-
-Rever: [O validador `static`](../03-interface-publica-e-campos-privados.md#o-validador-static) e [Os ciclos `for` do JavaScript](../01-primeira-pagina-com-javascript.md#os-ciclos-for-do-javascript).
-
-<details>
-<summary>Pista</summary>
-
-O validador responde sem precisar de nenhuma personagem. Dentro do ciclo, a pergunta vem antes do `new`.
-
-</details>
-
-## Exercício 4: Uma personagem que não chega a existir
-
-Com a tua classe dos exercícios 1 a 3, copia este código para o fim do `exercicios.js`, com os testes dos exercícios anteriores comentados:
+Copia este código para o fim do `personagem.js`:
 
 ```js partial
-// Ficha 03, exercício 4: uma personagem que não chega a existir.
-
 let heroi = null;
 try {
   heroi = new Personagem("Dino", 120);
@@ -129,23 +174,160 @@ try {
 console.log(heroi.vida);
 ```
 
-Descobre, sem correr, o que a consola mostra, linha a linha. Recarrega a página e confirma-o na consola. Para cada linha em que falhaste, escreve a razão num comentário, numa frase.
+Descobre, sem correr, o que a consola mostra, linha a linha. Depois recarrega a página e confirma. Se te enganares, segue o código com uma tabela como a do guia, com uma coluna para o Dino e outra para a Eva.
 
 Rever: [Quem faz o pedido apanha a recusa](../03-interface-publica-e-campos-privados.md#quem-faz-o-pedido-apanha-a-recusa).
 
 <details>
 <summary>Pista</summary>
 
-Quando o `new` lança um erro, a atribuição `heroi = …` chega a acontecer? E que linhas do `try` correm depois de um `throw`?
+Quando o `new` lança um erro, a atribuição `heroi = …` chega a acontecer?
 
 </details>
 
-## Exercício 5: Três erros na classe do escudo
+### Exercício 9: O golo que não conta
 
-Um colega escreveu a classe de um escudo do jogo, com uma resistência que é um número inteiro de 0 a 50, e o código tem três erros. Copia-o para o fim do `exercicios.js`.
+No fim do `marcador.js`, escreve um `try` que marca 0 golos. Se o pedido for aceite, mostra `Golo! Total: ` seguido do total. Se for recusado, mostra `Não conta. ` seguido da mensagem do erro. Por baixo do `catch`, um `console.log` mostra sempre `O jogo continua.`.
+
+Com 0, aparecem duas linhas: `Não conta. Só se marca um número inteiro de golos, 1 ou mais.` e `O jogo continua.`. Troca o 0 por 2 e confirma o outro caminho: `Golo! Total: 4` e `O jogo continua.`.
+
+Rever: [Quem faz o pedido apanha a recusa](../03-interface-publica-e-campos-privados.md#quem-faz-o-pedido-apanha-a-recusa).
+
+### Exercício 10: Cinco golpes seguidos
+
+No fim do `personagem.js`, cria o Bruno, com 40 de vida, e dá-lhe os golpes `[15, 0, 2.5, 1, 30]`, com um `for...of`. Num golpe aceite, mostra a vida que fica. Num golpe recusado, mostra `Golpe recusado. ` seguido da mensagem do erro. Um golpe recusado não impede os seguintes: no fim, o Bruno tem 0 de vida.
+
+Rever: [Quem faz o pedido apanha a recusa](../03-interface-publica-e-campos-privados.md#quem-faz-o-pedido-apanha-a-recusa) e [Os ciclos `for` do JavaScript](../01-primeira-pagina-com-javascript.md#os-ciclos-for-do-javascript).
+
+<details>
+<summary>Pista</summary>
+
+Se o erro saltar para fora do ciclo, o que acontece às voltas que faltavam?
+
+</details>
+
+## Perguntar à classe
+
+### Exercício 11: O validador da vida
+
+Passa a regra da vida para um método `static` `vidaValida(valor)`, que devolve `true` se o valor servir para vida e `false` se não servir. O setter passa a usá-lo. Na consola, `Personagem.vidaValida(100)` dá `true`, e `Personagem.vidaValida(101)` dá `false`.
+
+Depois, usa o validador antes de criar personagens. No fim do `personagem.js`, percorre com um `for...of` as vidas `[40, 0, -1, 100, 101, 2.5]`. Para cada vida que serve, cria uma personagem chamada `Teste` com essa vida e mostra a descrição dela. Para cada vida que não serve, mostra a vida seguida de ` não serve para vida`. Este programa não precisa do `try`.
+
+Rever: [O validador `static`](../03-interface-publica-e-campos-privados.md#o-validador-static).
+
+## A página diz porque recusou
+
+### Exercício 12: A página do marcador
+
+Dentro da `ficha-03`, cria a pasta `pagina-marcador`, com uma cópia do teu `marcador.js` e este `index.html`:
+
+```html
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Marcador</title>
+    <script src="marcador.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>Marcador</h1>
+      <p>
+        <label for="golos">Golos a marcar</label>
+        <input id="golos" type="text">
+      </p>
+      <p>
+        <button id="botao-marcar" type="button">Marcar</button>
+      </p>
+      <p>
+        <output id="mensagem"></output>
+      </p>
+      <p>
+        <output id="saida-golos"></output>
+      </p>
+    </main>
+  </body>
+</html>
+```
+
+Na cópia do `marcador.js`, deixa só a classe. Por baixo dela, põe estas linhas:
 
 ```js partial
-// Ficha 03, exercício 5: a classe Escudo do colega, que tem três erros.
+const marcador = new Marcador(0);
+
+const campoGolos = document.querySelector("#golos");
+const botaoMarcar = document.querySelector("#botao-marcar");
+const saidaMensagem = document.querySelector("#mensagem");
+const saidaGolos = document.querySelector("#saida-golos");
+
+saidaGolos.textContent = marcador.golos;
+```
+
+Falta a função do clique, `aoMarcar`, e a ligação dela ao botão. Um pedido aceite mostra o total novo e apaga a mensagem. Um pedido recusado mostra `Não conta. ` seguido da razão. Testa, sem recarregar, com `2`, `0`, `abc` e `1`. No fim, o marcador tem 3 golos, e a mensagem está vazia.
+
+Rever: [Passo 3: os cliques apanham a recusa](../03-interface-publica-e-campos-privados.md#passo-3-os-cliques-apanham-a-recusa).
+
+### Exercício 13: A página da Aria
+
+Queremos uma página para os combates da Aria, que começa com 40 de vida. Escreves o número de pontos de dano, carregas em "Sofrer dano", e a página mostra a descrição dela. A descrição aparece logo que a página abre.
+
+- Um golpe recusado mostra `Golpe recusado. ` seguido da razão, e a vida fica igual.
+- Um golpe aceite apaga a mensagem. Se a vida ficar em 0, a mensagem diz `A Aria foi derrotada.`.
+- Com a Aria já derrotada, um golpe continua a ser aceite, e a mensagem fica igual.
+
+Dentro da `ficha-03`, cria a pasta `pagina-aria`, com este `index.html` e um `aria.js`, para onde copias a classe `Personagem`:
+
+```html
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>A Aria</title>
+    <script src="aria.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>A Aria</h1>
+      <p>
+        <label for="dano">Pontos de dano</label>
+        <input id="dano" type="text">
+      </p>
+      <p>
+        <button id="botao-dano" type="button">Sofrer dano</button>
+      </p>
+      <p>
+        <output id="mensagem"></output>
+      </p>
+      <p>
+        <output id="saida-aria"></output>
+      </p>
+    </main>
+  </body>
+</html>
+```
+
+Testa, sem recarregar, com `15`, `abc`, `5`, `30` e `5`.
+
+Rever: [Passo 3: os cliques apanham a recusa](../03-interface-publica-e-campos-privados.md#passo-3-os-cliques-apanham-a-recusa).
+
+<details>
+<summary>Pista</summary>
+
+A derrota não é uma recusa. Quando o golpe é aceite, em que parte do `try` e do `catch` está o programa?
+
+</details>
+
+## Tudo junto
+
+### Exercício 14: Três erros na classe do escudo
+
+Um colega escreveu a classe de um escudo do jogo, com uma resistência que é um número inteiro de 0 a 50, e o código tem três erros. Copia-o para o `escudo.js`:
+
+```js partial
+// escudo.js: a classe Escudo do colega, que tem três erros.
 
 /**
  * Um escudo do jogo, com uma resistência de 0 a 50.
@@ -202,11 +384,15 @@ const escudo = new Escudo(30);
 console.log(escudo.descrever());
 ```
 
-Corrige a classe sem mudares o que ela faz. No fim, a consola não mostra nenhum erro e mostra `Escudo com resistência 30`. Na consola, `new Escudo(80)` é recusado com a mensagem `A resistência tem de ser um número inteiro de 0 a 50.`. Para cada um dos três erros, o comentário do fim do ficheiro diz:
+Corrige a classe sem mudares o que ela faz. No fim, a consola mostra `Escudo com resistência 30`, sem erros, e `new Escudo(80)` é recusado com a mensagem do setter.
 
-- a mensagem da consola e a linha dela, ou "nenhuma mensagem", e o tipo de erro (de escrita, de execução ou de lógica);
-- a causa, numa frase;
-- a linha que mudaste, e como ficou.
+Um dos três erros não dá mensagem nenhuma. Sobre esse, escreve três linhas num comentário, no fim do ficheiro:
+
+```js
+// Caso: o que devia acontecer e o que aconteceu.
+// Causa: porque é que acontece.
+// Mudei: a linha, antes e depois.
+```
 
 Rever: [O validador `static`](../03-interface-publica-e-campos-privados.md#o-validador-static) e [Quando a página não faz o que devia](../01-primeira-pagina-com-javascript.md#quando-a-página-não-faz-o-que-devia).
 
@@ -217,16 +403,49 @@ Cada correção pode fazer aparecer o erro seguinte. Quando a consola deixar de 
 
 </details>
 
+### Exercício 15: A picareta
+
+Queremos uma classe `Picareta`, para as picaretas de ferro do Minecraft. Uma picareta gasta-se: cada bloco que partes tira-lhe um uso. Para cada uma, guardamos o nome que lhe deste, como `"Toupeira"`, e os usos que lhe restam, um número inteiro de 0 a 250. No jogo, uma picareta sem usos desaparece. Aqui fica com 0, e pode reparar-se.
+
+Deves poder:
+
+- ler e corrigir os usos, com `picareta.usos`;
+- partir blocos, com `partirBlocos(blocos)`, que gasta um uso por bloco e devolve os usos que ficam;
+- reparar a picareta, com `reparar(usos)`, que lhe soma esses usos e devolve os que ficam. Os que passarem dos 250 perdem-se;
+- perguntar à classe se um valor serve para usos, com `Picareta.usosValidos(valor)`, antes de haver picareta nenhuma.
+
+A picareta recusa, com um erro e uma mensagem escrita por ti:
+
+- usos que não sejam um número inteiro de 0 a 250, também ao criar;
+- partir ou reparar com um valor que não seja um número inteiro, 1 ou mais;
+- partir mais blocos do que os usos que restam.
+
+Quando recusa, nada muda. No `picareta.js`, cria a Toupeira com 200 usos, numa constante `picareta`, e experimenta na consola, pela ordem da tabela:
+
+| Na consola | O que deve dar |
+| --- | --- |
+| `picareta.partirBlocos(60)` | `140` |
+| `picareta.partirBlocos(150)` | Recusado (só restam 140) |
+| `picareta.reparar(0)` | Recusado |
+| `picareta.reparar(200)` | `250` |
+| `picareta.usos = 251` | Recusado |
+| `picareta.usos` | `250` |
+| `picareta.partirBlocos(250)` | `0` |
+| `Picareta.usosValidos(250)` | `true` |
+| `new Picareta("Lasca", 300)` | Recusado |
+
+Rever: [A interface pública do item](../03-interface-publica-e-campos-privados.md#a-interface-pública-do-item) e [Passo 1: a classe protegida, testada na consola](../03-interface-publica-e-campos-privados.md#passo-1-a-classe-protegida-testada-na-consola).
+
 ## Desafios
 
 ### Desafio 1: As moedas e a loja
 
-A personagem guarda moedas numa bolsa com lugar para 20. Acrescenta à classe um campo privado `#moedas`, que começa em 0, com um getter e um setter que só aceitam um número inteiro de 0 a 20. Acrescenta dois métodos, com JSDoc, que devolvem as moedas que ficam:
+A personagem guarda moedas numa bolsa com lugar para 20. No `personagem.js`, acrescenta à classe um campo privado `#moedas`, que começa em 0, com um getter e um setter que só aceitam um número inteiro de 0 a 20. Acrescenta dois métodos, que devolvem as moedas que ficam:
 
 - `apanharMoedas(quantidade)`: recusa com um erro uma quantidade que não seja um número inteiro, 1 ou mais. As moedas que não cabem na bolsa perdem-se, sem erro;
 - `comprarPocao()`: gasta 8 moedas e cura 25 pontos de vida, sem a vida passar de 100. Sem moedas suficientes, recusa com um erro e não muda nem as moedas nem a vida.
 
-Cria o Dino, com 50 de vida, e testa por esta ordem: apanhar 15, apanhar 10, comprar uma poção e comprar outra. Depois, na consola, experimenta comprar uma terceira poção e apanhar 0 moedas.
+Cria a Carla, com 90 de vida, e testa por esta ordem: apanhar 15 moedas, apanhar 10, comprar uma poção, comprar outra e sofrer 30 de dano. Depois, na consola, experimenta comprar uma terceira poção e apanhar 0 moedas. Os dois pedidos são recusados, e a Carla continua com 4 moedas e 70 de vida.
 
 Rever: [O pedido verifica-se no método](../03-interface-publica-e-campos-privados.md#o-pedido-verifica-se-no-método).
 
@@ -237,35 +456,23 @@ A compra muda duas coisas. Antes de mudar a primeira, confirma que as duas podem
 
 </details>
 
-### Desafio 2: A página da personagem
+### Desafio 2: Duas formas de recusar
 
-Queremos uma página com a Aria, que começa com 40 de vida. A página tem um campo "Pontos de dano", com o seu rótulo, um botão "Sofrer dano", uma saída com a descrição da Aria e uma saída para as mensagens. A descrição aparece logo que a página abre. Um golpe recusado mostra `Golpe recusado. ` seguido da razão, e a vida fica igual. Um golpe aceite apaga a mensagem, mas, quando a vida fica em 0, a mensagem diz `A Aria foi derrotada.`. Com a Aria já derrotada, um golpe é aceite, e a mensagem continua a dizer `A Aria foi derrotada.`.
+Escreve na classe `Personagem` um segundo método, `sofrerDanoComMensagem(pontos)`, que faz o mesmo que o `sofrerDano`, mas sem lançar erros. Devolve um texto vazio quando o golpe é aceite, ou a mensagem da recusa. Testa-o com uma personagem com 40 de vida, com um golpe de 15 e outro de 0. Depois de cada golpe, mostra o texto devolvido entre parênteses retos, como `[` e `]`, e a vida a seguir.
 
-Cria a página na pasta `pagina-aria`, dentro da `ficha-03`, com um `index.html` e um `aria.js`, para onde copias a tua classe. Testa sem recarregar, com `15`, `abc`, `5`, `30` e `5`.
-
-Rever: [Exemplo guiado: a página diz porque recusou](../03-interface-publica-e-campos-privados.md#exemplo-guiado-a-página-diz-porque-recusou).
-
-<details>
-<summary>Pista</summary>
-
-A derrota não é uma recusa. Quando o golpe é aceite, em que parte do `try` e do `catch` está o programa?
-
-</details>
-
-### Desafio 3: Duas formas de recusar
-
-Escreve na classe um segundo método, `sofrerDanoComMensagem(pontos)`, que faz o mesmo que o `sofrerDano`, mas sem lançar erros. Devolve um texto vazio quando o golpe é aceite, ou a mensagem da recusa. Testa-o com uma personagem com 40 de vida, com um golpe de 15 e outro de 0. Depois de cada golpe, mostra o texto devolvido entre parênteses retos, como `[` e `]`, e a vida a seguir.
-
-Num comentário, responde: o que acontecia na página do desafio 2, se usasses este método e te esquecesses de ver o texto que ele devolve?
+Copia o método novo para o `aria.js` e, na função do clique, usa-o no lugar do `sofrerDano`, sem mudares mais nada. Com `0` no campo, o que vê quem está a jogar? Escreve a razão num comentário, no fim do `aria.js`.
 
 Rever: [Quem faz o pedido apanha a recusa](../03-interface-publica-e-campos-privados.md#quem-faz-o-pedido-apanha-a-recusa).
 
 ## Critérios de conclusão
 
-- A classe `Personagem` guarda a vida num campo privado, com getter e setter, cada um com o seu JSDoc. O comentário do exercício 1 tem os seis casos e as duas fronteiras.
-- O `sofrerDano` do exercício 2 tem JSDoc, e os cinco golpes, cada um no seu `try`, mostram a vida certa ou a recusa, com a mensagem do enunciado.
-- O `vidaValida` do exercício 3 é `static`, tem JSDoc e é usado pelo setter, e o programa do `for...of` cria só as personagens com vida válida, sem `try`.
-- No exercício 4, cada linha em que falhaste tem um comentário com a razão.
-- A classe do exercício 5 corre sem erros e recusa o `new Escudo(80)`. O comentário do fim do ficheiro descreve os três erros, com a mensagem ou "nenhuma mensagem", a linha, o tipo, a causa e a correção.
+- A classe `Marcador` lê os golos com o getter, corrige-os com o setter e soma-os com o `marcar`, e recusa o `new Marcador(-1)`. O `try` do exercício 9 mostra os dois caminhos.
+- A classe `Personagem` recusa uma vida impossível, também ao criar, e um dano inválido. O setter usa o `vidaValida`, que é `static`.
+- Os cinco golpes do exercício 10 são todos tentados, e o Bruno acaba com 0 de vida.
+- A função `verificarAlcunha` recusa o texto vazio.
+- A página do marcador e a da Aria dizem porque recusaram um pedido, e a mensagem apaga-se no pedido aceite seguinte.
+- O `escudo.js` corre sem erros, recusa o `new Escudo(80)` e acaba com as três linhas sobre o erro que não dá mensagem.
+- A classe `Picareta` dá os resultados da tabela do exercício 15.
+- Entregas a pasta `ficha-03`, pelo meio que o professor indicar.
 
 ![Rodapé](../../imagens/rodape.png)

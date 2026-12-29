@@ -2,13 +2,13 @@
 
 # O inventário com objetos
 
-É a página do inventário no fim do [laboratório do tema 02](../../../02-javascript-orientado-a-objetos/laboratorios/02-do-objeto-literal-a-classe-laboratorio.md): a classe `Artigo`, o caderno A01 e a pasta A02, e um botão para cada um. É o ponto de partida do [laboratório do tema 03, Interface pública e campos privados](../../../02-javascript-orientado-a-objetos/laboratorios/03-interface-publica-e-campos-privados-laboratorio.md), para quem não tem a sua pasta `inventario-objetos`.
+É a página do inventário no fim do [laboratório do tema 02](../../../02-javascript-orientado-a-objetos/laboratorios/02-do-objeto-literal-a-classe-laboratorio.md): a classe `Item`, com a flecha A01 e a tocha A02, e um botão para cada uma. É o ponto de partida do [laboratório do tema 03, Interface pública e campos privados](../../../02-javascript-orientado-a-objetos/laboratorios/03-interface-publica-e-campos-privados-laboratorio.md), para quem não tem a sua pasta `inventario-objetos`.
 
 ## O que está nesta pasta
 
-- [`index.html`](index.html): a estrutura da página, com o campo, os dois botões e uma saída para cada artigo.
-- [`estilos.css`](estilos.css): a apresentação da página, a mesma do tema 01.
-- [`inventario.js`](inventario.js): a classe `Artigo`, com o `constructor`, o `retirar` e o `descrever`, os dois artigos e as funções dos cliques.
+- [`index.html`](index.html): a estrutura da página, com o campo, os dois botões e uma saída para cada item.
+- [`estilos.css`](estilos.css): a apresentação da página, com o painel cinzento sobre a relva e a terra.
+- [`inventario.js`](inventario.js): a classe `Item`, com o `constructor`, o `retirar` e o `descrever`, os dois itens e as funções dos cliques.
 
 ## Como correr
 
@@ -16,7 +16,7 @@ Para teres a página no teu computador, cria uma pasta e, dentro dela, os três 
 
 A página abre-se com duplo clique no `index.html`, na janela de ficheiros do computador, sem servidor nem instalações.
 
-O que deves ver: o título Inventário da sala, o campo com o rótulo "Unidades a retirar" e os botões "Retirar do caderno" e "Retirar da pasta". Por baixo, aparecem `A01 Caderno, quantidade: 6` e `A02 Pasta, quantidade: 2`. Com `2` no campo, um clique em "Retirar do caderno" deixa o caderno com 4 e a pasta com 2, e a consola do browser não mostra erros.
+O que deves ver: o título Inventário, o campo com o rótulo "Unidades a retirar" e os botões "Retirar flechas" e "Retirar tochas". Por baixo, aparecem `A01 Flecha, quantidade: 6` e `A02 Tocha, quantidade: 2`. Com `2` no campo, um clique em "Retirar flechas" deixa 4 flechas e 2 tochas, e a consola do browser não mostra erros.
 
 ## Versões e compatibilidade
 
