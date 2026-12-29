@@ -2,7 +2,7 @@
 
 # Programação orientada a objetos
 
-Nesta área aprendes a representar num programa os materiais de uma sala: que dados guardar, e como alterá-los sem perder informação nem criar quantidades impossíveis. Começas por situações em papel e só depois as escreves em Python, com classes e objetos. Corresponde ao módulo M10, Introdução à Programação Orientada por Objetos. Cada tema tem estes documentos:
+Nesta área aprendes a representar num programa o inventário de um jogador, como o do Minecraft: que dados guardar, e como alterá-los sem perder informação nem criar quantidades impossíveis. Começas com variáveis e funções, como no 10.º ano, e passas depois para as classes e os objetos. Corresponde ao módulo M10, Introdução à Programação Orientada por Objetos. Cada tema tem estes documentos:
 
 - o guia, com a matéria por escrito, para estudares;
 - o laboratório, para fazeres no computador, passo a passo;
