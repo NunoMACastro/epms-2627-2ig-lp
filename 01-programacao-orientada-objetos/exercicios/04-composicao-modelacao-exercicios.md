@@ -2,47 +2,126 @@
 
 # Ficha de exercícios: Composição e modelação
 
-Praticas a descrição de uma classe por palavras e duas escolhas: entre "tem" e "é um", e entre composição e agregação. Procuras também o erro de um colega no inventário. Os exercícios 1 a 5 são obrigatórios. Cada exercício faz-se num script novo, na pasta `tema-04` do laboratório, com o nome que o enunciado dá. As respostas por palavras vão para um comentário no fim desse script. Entregas os cinco scripts como o professor indicar e, se fizeste os desafios, também os deles. Para rever: o [guia do tema](../04-composicao-modelacao.md) e o [laboratório](../laboratorios/04-composicao-modelacao-laboratorio.md).
+Escreves uma classe que cria, guarda e procura outros objetos, descreves modelos por palavras e decides relações entre classes. Os exercícios 1 a 11 são obrigatórios. Trabalha na pasta `tema-04` do laboratório, com um ficheiro por assunto. As respostas por palavras ficam no `respostas-04.md`. Cada classe e cada método que escreveres leva uma docstring. Para rever: o [guia do tema](../04-composicao-modelacao.md) e o [laboratório](../laboratorios/04-composicao-modelacao-laboratorio.md).
 
-## Exercício 1: Ler a descrição de uma classe
+## O despertador
 
-Esta é a descrição, por palavras, da classe `Personagem` de um jogo de computador:
+Os exercícios 1 a 5 fazem-se no `despertador.py`. O despertador de um telemóvel guarda alarmes, e cada alarme tem uma hora, que é um texto como `"07:30"`, e um nome. Copia para lá a classe `Alarme`, que já está feita e não muda:
 
-- Cada personagem guarda um nome, os pontos de vida e o nível.
-- Uma personagem cria-se com esses três valores.
-- A uma personagem pode pedir-se que sofra dano, com `sofrer_dano(pontos)`; que descanse, com `descansar()`; e que diga quantos pontos de vida lhe faltam, com `vida_em_falta()`.
+```python
+# despertador.py: o despertador de um telemóvel e os seus alarmes.
 
-Cria o script `personagem.py` e responde só com comentários.
+class Alarme:
+    """Um alarme do despertador: a hora, o nome e se está ligado."""
 
-1. Escreve o nome da classe, os seus atributos e os seus métodos.
-2. Que método recebe informação quando é chamado, e que informação recebe?
-3. Descreve por palavras o estado de uma personagem chamada Aurora, com valores à tua escolha para a vida e o nível.
+    def __init__(self, hora, nome):
+        """Cria um alarme, já ligado, com a hora e o nome recebidos."""
+        self.hora = hora
+        self.nome = nome
+        self.ligado = True
 
-Rever: [O inventário descrito por palavras](../04-composicao-modelacao.md#o-inventário-descrito-por-palavras) e [Classe: a descrição comum](../02-objetos-classes-instancias.md#classe-a-descrição-comum).
+    def desligar(self):
+        """Desliga o alarme; lança ValueError se já estiver desligado."""
+        if not self.ligado:
+            raise ValueError("O alarme já está desligado.")
+        self.ligado = False
+```
+
+O que cada exercício acrescenta no fim do ficheiro fica lá para os seguintes.
+
+### Exercício 1: Um despertador com alarmes
+
+Escreve uma classe `Despertador`, que se cria vazia e guarda os alarmes numa lista interna, `_alarmes`. Tem dois métodos:
+
+- `marcar(hora, nome)` cria um alarme novo e guarda-o;
+- `quantos()` devolve quantos alarmes estão marcados.
+
+Por baixo, cria um despertador, `telemovel`, e marca três alarmes: às `"07:30"`, `Escola`; às `"17:00"`, `Treino`; e às `"22:30"`, `Dormir`. Depois, `print(telemovel.quantos())` mostra `3`.
+
+Rever: [Uma lista para guardar os itens](../04-composicao-modelacao.md#uma-lista-para-guardar-os-itens) e [O inventário cria os itens e encontra-os pelo código](../04-composicao-modelacao.md#o-inventário-cria-os-itens-e-encontra-os-pelo-código).
+
+### Exercício 2: As horas marcadas
+
+Acrescenta ao `Despertador` um método `horas()`, que devolve uma lista com as horas dos alarmes. `print(telemovel.horas())` mostra `['07:30', '17:00', '22:30']`.
+
+Rever: [O acumulador do método `nomes`](../04-composicao-modelacao.md#o-acumulador-do-método-nomes).
+
+### Exercício 3: Uma hora só uma vez
+
+Neste despertador, não pode haver dois alarmes à mesma hora. Muda o `marcar`, para recusar uma hora repetida com `ValueError`. Quando recusa, a lista fica como estava.
+
+No fim do ficheiro, tenta marcar o alarme `Lanche` às `"17:00"`, dentro de um `try`, e mostra outra vez quantos há:
+
+```text
+Recusado: Já existe um alarme às 17:00.
+3
+```
+
+Rever: [O inventário cria os itens e encontra-os pelo código](../04-composicao-modelacao.md#o-inventário-cria-os-itens-e-encontra-os-pelo-código).
+
+### Exercício 4: Desligar pela hora
+
+Acrescenta dois métodos ao `Despertador`. O `_procurar(hora)`, interno, devolve o alarme dessa hora, ou lança `ValueError` se não houver nenhum. O `desligar(hora)` encontra o alarme e passa-lhe o pedido.
+
+Faz estes três pedidos, cada um no seu `try`:
+
+| Pedido, por esta ordem | O que acontece |
+| --- | --- |
+| `telemovel.desligar("17:00")` | Aceite, sem mostrar nada |
+| `telemovel.desligar("17:00")` | `Recusado: O alarme já está desligado.` |
+| `telemovel.desligar("08:00")` | `Recusado: Não existe nenhum alarme às 08:00.` |
+
+Rever: [O inventário passa os pedidos aos itens](../04-composicao-modelacao.md#o-inventário-passa-os-pedidos-aos-itens).
 
 <details>
 <summary>Pista</summary>
 
-Cada frase da descrição responde a uma pergunta: o que guarda cada personagem, com que valores se cria e o que se lhe pode pedir. A descrição vale para todas as personagens. O estado da alínea 3 é o de uma só, e por isso leva os valores dela.
+A segunda recusa já está escrita na classe `Alarme`. O despertador não a repete.
 
 </details>
 
-## Exercício 2: "Tem" ou "é um"
+### Exercício 5: Quantos vão tocar
 
-Cria o script `tem_ou_e_um.py` e responde só com comentários. Para cada par, escreve a frase verdadeira: "A tem B" ou "A é um B". Se nenhuma das duas for verdadeira, escreve uma frase tua que diga como se relacionam.
+Acrescenta ao `Despertador` um método `ligados()`, que devolve quantos alarmes estão ligados. Com o alarme das 17:00 desligado, `print(telemovel.ligados())` mostra `2`. No fim, cria um segundo despertador, sem alarmes, e mostra o `ligados()` dele: `0`.
+
+Rever: [O acumulador do método `nomes`](../04-composicao-modelacao.md#o-acumulador-do-método-nomes).
+
+<details>
+<summary>Pista</summary>
+
+O acumulador é aqui um número. Decide com que valor começa e em que voltas aumenta.
+
+</details>
+
+## Modelos por palavras
+
+As respostas dos exercícios 6 a 9 vão para o `respostas-04.md`, cada uma por baixo do número do exercício.
+
+### Exercício 6: O modelo do despertador
+
+Descreve por palavras o programa que acabaste de escrever, como o guia faz com o inventário:
+
+1. a classe `Alarme` e a classe `Despertador`, cada uma nas três partes;
+2. a relação entre as duas: a frase "tem", se é uma composição ou uma agregação, e as respostas às duas perguntas que decidem.
+
+Rever: [O inventário descrito por palavras](../04-composicao-modelacao.md#o-inventário-descrito-por-palavras).
+
+### Exercício 7: "Tem" ou "é um"
+
+Para cada par, escreve a frase verdadeira: "A tem B" ou "A é um B". Se nenhuma das duas for verdadeira, escreve uma frase tua que diga como se relacionam.
 
 1. Telemóvel e bateria.
-2. Caneta e material de escrita.
+2. Gato e animal.
 3. Portátil e computador.
-4. Artigo e inventário, por esta ordem.
+4. Item e inventário, por esta ordem.
 
-Depois, responde a um colega. Para um programa da secretaria da escola, ele propõe que "a Turma é um Aluno, porque também tem um nome e um número". A classe `Aluno` desse programa descreve-se assim:
+Um colega propõe que, num programa da escola, "a Turma é um Aluno, porque também tem um nome e um número". A classe `Aluno` desse programa descreve-se assim:
 
-- Cada aluno guarda um nome, um número e a data de nascimento.
-- Um aluno cria-se com esses três valores.
+- Cada aluno guarda um nome, um número, a data de nascimento e as suas notas.
+- Um aluno cria-se com os três primeiros valores, ainda sem notas.
 - A um aluno pode pedir-se que diga a sua idade, com `idade()`, e que receba uma nota numa disciplina, com `receber_nota(disciplina, nota)`.
 
-Responde-lhe em três ou quatro frases, com o teste que o guia faz quando a frase "é um" parece quase certa.
+Responde-lhe em duas ou três frases, com o teste que o guia faz quando a frase "é um" parece quase certa.
 
 Rever: [Duas perguntas sobre duas classes: "tem" e "é um"](../04-composicao-modelacao.md#duas-perguntas-sobre-duas-classes-tem-e-é-um).
 
@@ -53,12 +132,12 @@ Experimenta cada par nos dois sentidos, com as duas frases. Na resposta ao coleg
 
 </details>
 
-## Exercício 3: Descobrir a relação a partir do código
+### Exercício 8: Descobrir a relação a partir do código
 
 Este programa junta o horário de uma turma e os clubes da escola:
 
 ```python
-# Ficha 04, exercício 3: o horário de uma turma e os clubes da escola.
+# escola.py: o horário de uma turma e os clubes da escola.
 
 class Aula:
     """Uma aula do horário: dia da semana, hora de início e disciplina."""
@@ -83,10 +162,6 @@ class Horario:
         nova = Aula(dia, hora, disciplina)
         self._aulas.append(nova)
 
-    def numero_de_aulas(self):
-        """Devolve quantas aulas estão marcadas."""
-        return len(self._aulas)
-
 
 class Aluno:
     """Um aluno da escola, identificado pelo número de processo."""
@@ -108,10 +183,6 @@ class Clube:
         """Inscreve um aluno no clube."""
         self._socios.append(aluno)
 
-    def numero_de_socios(self):
-        """Devolve quantos alunos estão inscritos."""
-        return len(self._socios)
-
 
 horario = Horario("11.º IG")
 horario.marcar("quarta", 10, "LP")
@@ -122,151 +193,59 @@ xadrez = Clube("Xadrez")
 teatro = Clube("Teatro")
 xadrez.inscrever(aluno)
 teatro.inscrever(aluno)
-
-print(horario.numero_de_aulas(), xadrez.numero_de_socios(), teatro.numero_de_socios())
 ```
 
-Copia-o para o script `horario_e_clubes.py`. Num comentário no fim do script, diz se cada relação é uma composição ou uma agregação. Justifica cada decisão com as duas perguntas que decidem. Para a pergunta "quem cria a parte?", copia também a linha do programa que lhe responde.
+Para cada par, diz se a relação é uma composição ou uma agregação. Justifica com as duas perguntas que decidem, e copia a linha do programa que mostra quem cria a parte.
 
 1. `Horario` com `Aula`.
 2. `Clube` com `Aluno`.
 
-Rever: [Dois graus de "tem": composição e agregação](../04-composicao-modelacao.md#dois-graus-de-tem-composição-e-agregação) e [Da descrição ao código, e do código à descrição](../04-composicao-modelacao.md#da-descrição-ao-código-e-do-código-à-descrição).
+Rever: [Da descrição ao código, e do código à descrição](../04-composicao-modelacao.md#da-descrição-ao-código-e-do-código-à-descrição).
 
 <details>
 <summary>Pista</summary>
 
-As duas classes guardam as partes numa lista, e por isso a lista não decide. Relê, no guia, como se vê no código quem cria a parte.
+As duas classes guardam as partes numa lista, e por isso a lista não decide.
 
 </details>
 
-## Exercício 4: Um erro no encaminhamento
+### Exercício 9: O evento e os convites
 
-Este exercício e o desafio 2 usam as duas classes do [programa completo do exemplo guiado](../04-composicao-modelacao.md#passo-4-o-programa-completo-e-a-comparação-com-o-traço), `Artigo` e `Inventario`, sem as linhas que vêm depois delas:
+Uma aplicação de calendário tem eventos, como uma festa de anos. Cada evento tem um título e uma data, e é formado por convites. Cada convite diz o nome da pessoa convidada e a resposta dela. Quem organiza deve poder convidar uma pessoa pelo nome: é o evento que cria esse convite. Deve poder também cancelar o evento.
 
-```python
-# As classes Artigo e Inventario do exemplo guiado do guia 04.
+1. Descreve por palavras as classes `Evento` e `Convite`, nas três partes. Usa só o que o enunciado justifica.
+2. Descreve a relação entre as duas, com as respostas às duas perguntas que decidem.
+3. O enunciado não diz o que acontece a um evento cancelado. Pode desaparecer, com os seus convites, ou ficar guardado, marcado como cancelado. Escolhe uma das duas, com a razão, e diz o que muda na tua descrição do `Evento`.
 
-class Artigo:
-    """Artigo do inventário: código, nome e uma quantidade sempre válida.
+Rever: [O inventário descrito por palavras](../04-composicao-modelacao.md#o-inventário-descrito-por-palavras) e [Dois graus de "tem": composição e agregação](../04-composicao-modelacao.md#dois-graus-de-tem-composição-e-agregação).
 
-    É a classe final do guia 03, com as docstrings encurtadas.
-    """
+<details>
+<summary>Pista</summary>
 
-    def __init__(self, codigo, nome, quantidade):
-        """Cria o artigo. A quantidade inicial passa pelo setter."""
-        self.codigo = codigo
-        self.nome = nome
-        self.quantidade = quantidade
+A resposta à segunda pergunta está no enunciado. Para a primeira, imagina um convite sozinho, sem evento nenhum. Na alínea 3, pensa no que o evento tem de guardar em cada escolha.
 
-    @property
-    def quantidade(self):
-        """Getter: devolve a quantidade atual, sem a alterar."""
-        return self._quantidade
+</details>
 
-    @quantidade.setter
-    def quantidade(self, valor):
-        """Setter: guarda o valor se for um inteiro não negativo; senão, lança ValueError."""
-        if not isinstance(valor, int):
-            raise ValueError("A quantidade tem de ser um número inteiro.")
-        if valor < 0:
-            raise ValueError("A quantidade não pode ser negativa.")
-        self._quantidade = valor
+## Tudo junto
 
-    def adicionar(self, unidades):
-        """Acrescenta unidades (inteiro, 1 ou mais); senão, lança ValueError."""
-        if not isinstance(unidades, int):
-            raise ValueError("As unidades a adicionar têm de ser um número inteiro.")
-        if unidades <= 0:
-            raise ValueError("As unidades a adicionar têm de ser 1 ou mais.")
-        self.quantidade = self.quantidade + unidades
+### Exercício 10: Um erro no encaminhamento
 
-    def retirar(self, unidades):
-        """Retira unidades (inteiro, 1 ou mais, até ao que existe); senão, lança ValueError."""
-        if not isinstance(unidades, int):
-            raise ValueError("As unidades a retirar têm de ser um número inteiro.")
-        if unidades <= 0:
-            raise ValueError("As unidades a retirar têm de ser 1 ou mais.")
-        # A falta de unidades é recusada pelo setter: o resultado seria negativo.
-        self.quantidade = self.quantidade - unidades
-
-
-class Inventario:
-    """Inventário que cria, guarda e controla os seus artigos.
-
-    O inventário é o dono dos artigos: cria-os em registar e guarda-os numa
-    lista interna, _artigos, que o código de fora não usa. Garante a regra
-    que nenhum artigo consegue garantir sozinho: não há dois artigos com o
-    mesmo código. Os pedidos sobre um artigo são encaminhados para esse
-    artigo, que continua a proteger a sua própria quantidade.
-    """
-
-    def __init__(self):
-        """Cria um inventário vazio, ainda sem artigos."""
-        self._artigos = []
-
-    def _procurar(self, codigo):
-        """Método interno: devolve o artigo com este código.
-
-        Falha: lança ValueError se não houver nenhum artigo com este código.
-        """
-        for artigo in self._artigos:
-            if artigo.codigo == codigo:
-                return artigo
-        raise ValueError("Não existe nenhum artigo com o código " + codigo + ".")
-
-    def registar(self, codigo, nome, quantidade):
-        """Cria um artigo novo e guarda-o no inventário.
-
-        Recebe: o código, o nome e a quantidade inicial do artigo.
-        Devolve: nada (None).
-        Falha: lança ValueError se já existir um artigo com este código, ou
-        se a quantidade inicial for inválida (quem a recusa é o setter do
-        artigo). Em qualquer falha, o inventário fica como estava.
-        """
-        for artigo in self._artigos:
-            if artigo.codigo == codigo:
-                raise ValueError("Já existe um artigo com o código " + codigo + ".")
-        novo = Artigo(codigo, nome, quantidade)
-        self._artigos.append(novo)
-
-    def quantidade_de(self, codigo):
-        """Devolve a quantidade do artigo com este código, sem a alterar.
-
-        Falha: lança ValueError se não houver nenhum artigo com este código.
-        """
-        artigo = self._procurar(codigo)
-        return artigo.quantidade
-
-    def retirar(self, codigo, unidades):
-        """Encaminha um pedido de retirada para o artigo com este código.
-
-        Recebe: o código do artigo e as unidades a retirar.
-        Devolve: nada (None).
-        Falha: lança ValueError se não houver nenhum artigo com este código,
-        ou se o próprio artigo recusar o pedido, pelas regras do seu método
-        retirar. Em qualquer falha, nenhuma quantidade muda.
-        """
-        artigo = self._procurar(codigo)
-        artigo.retirar(unidades)
-```
-
-Um colega escreveu esta versão do método `retirar` do inventário:
+Um colega escreveu esta versão do método `retirar` do `Inventario`:
 
 ```python partial
     def retirar(self, codigo, unidades):
-        """Retira unidades ao artigo com este código (versão com erro)."""
-        for artigo in self._artigos:
-            if artigo.codigo == codigo:
-                artigo.retirar(unidades)
+        """Retira unidades ao item com este código (versão com erro)."""
+        for item in self._itens:
+            if item.codigo == codigo:
+                item.retirar(unidades)
 ```
 
 Testou-a com este programa principal:
 
 ```python partial
 inventario = Inventario()
-inventario.registar("A02", "Pasta", 2)
-inventario.registar("A01", "Caderno", 6)
+inventario.registar("A02", "Tocha", 2)
+inventario.registar("A01", "Flecha", 6)
 
 inventario.retirar("A01", 2)
 print("Depois de retirar 2:", inventario.quantidade_de("A01"))
@@ -278,46 +257,60 @@ except ValueError as erro:
 print("Depois de tentar retirar 9:", inventario.quantidade_de("A01"))
 ```
 
-Retirar 2 deixou 4. Retirar 9 foi recusado com a mensagem "A quantidade não pode ser negativa.", e o caderno manteve as 4. Para o colega, o método está certo.
+Retirar 2 deixou 4, e retirar 9 foi recusado. Para o colega, o método está certo.
 
-No script `encaminhamento.py`, copia as classes do início do exercício e troca o `retirar` do `Inventario`, o último método da classe, pelo do colega. Escreve por baixo o programa dele. Descobre um pedido de retirada que mostre o erro, e corrige o método. No fim, os três pedidos, os dois do colega e o teu, dão o que devem.
+Copia o `inventario.py` do laboratório para um ficheiro `encaminhamento.py`, com o `retirar` do colega no lugar do teu e o programa dele por baixo das classes. Descobre um pedido de retirada que mostre o erro. Junta-o ao programa, num `try`, com um `print` que diga se foi aceite, e corrige o método. No fim do ficheiro, escreve três linhas:
 
-Num comentário no fim do script, escreve como encontraste e corrigiste o erro:
+```python partial
+# Caso: o que devia aparecer e o que apareceu.
+# Causa: porque é que acontece.
+# Mudei: o que mudaste no método.
+```
 
-- o pedido que mostra o erro, o que devia acontecer, o que acontece e que tipo de erro é: de escrita, de execução ou de lógica;
-- o que falta à versão do colega, e em que sítio do método o teu pedido devia ter sido recusado;
-- o que mudaste no método, e como ficou;
-- o que deram os três pedidos depois da correção.
-
-Explica também, no mesmo comentário, porque é que os dois testes do colega não apanharam o erro.
-
-Rever: [O inventário cria os artigos e encontra-os pelo código](../04-composicao-modelacao.md#o-inventário-cria-os-artigos-e-encontra-os-pelo-código), [O inventário passa os pedidos aos artigos](../04-composicao-modelacao.md#o-inventário-passa-os-pedidos-aos-artigos) e [Nada impede uma quantidade impossível](../03-encapsulamento-contratos.md#nada-impede-uma-quantidade-impossível).
+Rever: [O inventário passa os pedidos aos itens](../04-composicao-modelacao.md#o-inventário-passa-os-pedidos-aos-itens).
 
 <details>
 <summary>Pista</summary>
 
-Lê outra vez a docstring do `retirar` do `Inventario`, nas classes do início do exercício. Que pedidos promete ela recusar? O colega experimentou todos? Um pedido que não é recusado não mostra nada. Para veres o que aconteceu ao teu, põe um `print` logo a seguir a ele, dentro do `try`, como a linha `Aceite:` da ficha 03.
+Relê a docstring do `retirar` no teu `inventario.py`. Que pedidos promete recusar? O colega experimentou todos?
 
 </details>
 
-## Exercício 5: Descrever um modelo
+### Exercício 11: O placar
 
-Queremos descrever um programa para as requisições de material que os professores fazem ao armazém da escola. Cada requisição tem um número e uma data, e é formada por linhas. Cada linha diz o código de um artigo e as unidades pedidas, e não faz sentido fora da sua requisição.
+Num jogo de arcada, o placar guarda os pontos de cada jogador. No `placar.py`, escreve duas classes, de raiz.
 
-Deves poder acrescentar a uma requisição o código de um artigo e as unidades: é a requisição que cria essa linha. Deves poder também anular uma requisição.
+A `Pontuacao` é uma linha do placar, com o nome de um jogador e os seus pontos, que começam em 0. O método `somar(pontos)` acrescenta pontos, que têm de ser um número inteiro, 1 ou mais.
 
-Cria o script `requisicao.py` e responde só com comentários.
+O `Placar` cria e guarda as pontuações:
 
-1. Descreve por palavras as classes `Requisicao` e `LinhaRequisicao`, nas três partes que o guia usa para o inventário. Usa só o que o enunciado justifica, sem inventar mais nada.
-2. Descreve a relação entre as duas classes: a frase "tem", se é uma composição ou uma agregação, e as respostas às duas perguntas que decidem.
-3. O enunciado não diz o que acontece a uma requisição anulada. Pode desaparecer, com as suas linhas, ou ficar guardada, marcada como anulada, para se saber mais tarde o que foi pedido. Escolhe uma das duas, com a razão, e diz o que muda na tua descrição da `Requisicao`. As duas escolhas podem estar certas.
+- `inscrever(jogador)` cria a pontuação de um jogador novo, e recusa um nome repetido;
+- `somar(jogador, pontos)` passa o pedido à pontuação desse jogador;
+- `pontos_de(jogador)` devolve os pontos dele;
+- `total()` devolve a soma dos pontos de todos.
 
-Rever: [O inventário descrito por palavras](../04-composicao-modelacao.md#o-inventário-descrito-por-palavras) e [Dois graus de "tem": composição e agregação](../04-composicao-modelacao.md#dois-graus-de-tem-composição-e-agregação).
+Todas as recusas são `ValueError` e deixam tudo como estava. As mensagens escolhes tu, mas têm de dizer o que está errado.
+
+| Pedido, por esta ordem | O que acontece |
+| --- | --- |
+| `placar.inscrever("Nia")` e `placar.inscrever("Leo")` | Aceites |
+| `placar.inscrever("Nia")` | Recusado: já existe |
+| `placar.somar("Nia", 50)` | Aceite: a Nia fica com 50 |
+| `placar.somar("Leo", 0)` e `placar.somar("Leo", -5)` | Recusados: tem de ser 1 ou mais |
+| `placar.somar("Leo", "5")` | Recusado: tem de ser um número inteiro |
+| `placar.somar("Rui", 10)` | Recusado: não existe |
+| `placar.somar("Leo", 30)` | Aceite: o Leo fica com 30 |
+| `placar.somar("Nia", 20)` | Aceite: a Nia fica com 70 |
+| `placar.total()` | `100` |
+
+Por baixo das classes, faz os pedidos da tabela. Os que devem ser recusados ficam cada um no seu `try`, com um `print("Aceite")` logo a seguir ao pedido: se essa palavra aparecer, a recusa falhou. Depois de cada `somar` aceite, mostra os pontos com `pontos_de`.
+
+Rever: [Quem sabe o quê: responsabilidades](../04-composicao-modelacao.md#quem-sabe-o-quê-responsabilidades) e [Exemplo guiado: oito pedidos ao inventário](../04-composicao-modelacao.md#exemplo-guiado-oito-pedidos-ao-inventário).
 
 <details>
 <summary>Pista</summary>
 
-Começa pela relação: procura no enunciado a frase que responde a cada uma das duas perguntas que decidem. Só depois descreves as classes. Na alínea 3, pensa no que a requisição tem de guardar em cada uma das duas escolhas.
+Antes de escreveres, decide que classe verifica cada coisa: o nome repetido, o nome que não existe e os pontos. Escreve primeiro a `Pontuacao` e testa-a sozinha.
 
 </details>
 
@@ -325,28 +318,28 @@ Começa pela relação: procura no enunciado a frase que responde a cada uma das
 
 ### Desafio 1: Composição ou agregação
 
-Em cada par, o primeiro é o todo e o segundo é a parte. Cria o script `pares.py` e responde só com comentários, com uma linha por par: a resposta às duas perguntas que decidem e a decisão.
+Em cada par, o primeiro é o todo e o segundo é a parte. No `respostas-04.md`, escreve uma linha por par, com a resposta às duas perguntas que decidem e a decisão.
 
 1. Uma conversa de uma aplicação de mensagens e uma mensagem.
 2. A equipa de futsal da escola e um aluno que joga nela.
-3. O carrinho de compras de uma loja na internet e um produto.
+3. Um álbum do telemóvel e uma fotografia.
 
 Rever: [Dois graus de "tem": composição e agregação](../04-composicao-modelacao.md#dois-graus-de-tem-composição-e-agregação).
 
 <details>
 <summary>Pista</summary>
 
-Imagina a aplicação a funcionar. Para a pergunta "quem cria a parte?", pensa no momento em que a parte aparece pela primeira vez na aplicação.
+Para a pergunta "quem cria a parte?", pensa no momento em que a parte aparece pela primeira vez.
 
 </details>
 
 ### Desafio 2: Seguir pedidos pelo inventário
 
-No script `pedidos.py`, copia as classes do [exercício 4](#exercício-4-um-erro-no-encaminhamento), sem alterações, e escreve por baixo estas linhas:
+Num ficheiro `pedidos.py`, copia as duas classes do `inventario.py` e escreve por baixo estas linhas:
 
 ```python partial
 inventario = Inventario()
-inventario.registar("A07", "Marcador", 5)
+inventario.registar("A07", "Carvão", 5)
 
 try:
     inventario.retirar("A07", 0)
@@ -361,40 +354,39 @@ except ValueError as erro:
 print("A07:", inventario.quantidade_de("A07"))
 ```
 
-Descobre de cabeça o que o programa mostra, e executa para confirmares. Num comentário no fim do script, diz quem recusa cada pedido: o `_procurar` do inventário, o `retirar` do artigo ou o setter. O pedido 2 tem dois problemas: explica porque é que é esse método a recusá-lo, e não outro.
+Descobre de cabeça o que o programa mostra, e executa para confirmares. Num comentário no fim, diz quem recusa cada pedido: o `_procurar` do inventário, o `retirar` do item ou o setter. O pedido 2 tem dois problemas: explica porque é que é esse método a recusá-lo, e não outro.
 
-Rever: [O inventário passa os pedidos aos artigos](../04-composicao-modelacao.md#o-inventário-passa-os-pedidos-aos-artigos) e [O caminho de uma recusa](../04-composicao-modelacao.md#o-caminho-de-uma-recusa).
+Rever: [O caminho de uma recusa](../04-composicao-modelacao.md#o-caminho-de-uma-recusa).
 
 <details>
 <summary>Pista</summary>
 
-Segue cada pedido pelos métodos por onde passa, pela ordem em que correm. Em cada método, vê que verificações faz antes de passar o pedido ao seguinte.
+Segue cada pedido pelos métodos por onde passa, pela ordem em que correm.
 
 </details>
 
-### Desafio 3: Artigos arrumados em armários
+### Desafio 3: Itens em conjuntos
 
-A escola decide registar também em que armário está cada artigo. Um armário agrupa alguns artigos do inventário. Um artigo pode mudar de armário quando se arruma a sala. Se um armário for retirado da sala, os artigos que lá estavam continuam no inventário e passam para outro armário.
+O jogador quer juntar itens do inventário em conjuntos, como "Para a mina" e "Para a noite". A tocha pode estar nos dois, e apagar um conjunto não apaga nenhum item. Responde no `respostas-04.md`.
 
-Cria o script `armarios.py` e responde só com comentários.
-
-1. A relação entre `Armario` e `Artigo` é uma composição ou uma agregação? Justifica com as quatro perguntas do guia.
-2. O artigo já pertence ao inventário, numa composição. Pode estar também ligado a um armário? Explica, a pensar em quem cria o artigo e em quem o guarda.
+1. A relação entre `Conjunto` e `Item` é uma composição ou uma agregação? Justifica com as quatro perguntas do guia.
+2. O item já pertence ao inventário, numa composição. Pode estar também num conjunto? Explica, a pensar em quem cria o item e em quem o guarda.
 
 Rever: [Dois graus de "tem": composição e agregação](../04-composicao-modelacao.md#dois-graus-de-tem-composição-e-agregação) e [O nosso inventário: composição](../04-composicao-modelacao.md#o-nosso-inventário-composição).
 
 <details>
 <summary>Pista</summary>
 
-Para a pergunta "quem cria a parte?", lembra-te de onde está, no programa do guia, a linha que cria cada artigo.
+Para a pergunta "quem cria a parte?", lembra-te de onde está, no programa do guia, a linha que cria cada item.
 
 </details>
 
 ## Critérios de conclusão
 
-- Fizeste os exercícios 1 a 5, cada um no seu script, com as respostas por palavras num comentário no fim.
-- Em cada decisão, escreveste a razão, e não só a escolha.
-- No exercício 4, o teu pedido é recusado depois da correção, e os dois pedidos do colega continuam a dar o mesmo.
-- No exercício 5, a descrição da `Requisicao` está de acordo com o que escolheste para uma requisição anulada.
+- O `despertador.py` tem a classe `Despertador` com os seus métodos e mostra os resultados dos exercícios 1 a 5.
+- O `respostas-04.md` tem as respostas dos exercícios 6 a 9, com a razão de cada decisão.
+- No `encaminhamento.py`, o teu pedido é recusado depois da correção, os dois do colega continuam a dar o mesmo, e o ficheiro acaba com as três linhas.
+- O `placar.py` responde como a tabela diz, e a regra dos pontos está escrita uma só vez.
+- Entregas a pasta `tema-04`, pelo meio que o professor indicar.
 
 ![Rodapé](../../imagens/rodape.png)
