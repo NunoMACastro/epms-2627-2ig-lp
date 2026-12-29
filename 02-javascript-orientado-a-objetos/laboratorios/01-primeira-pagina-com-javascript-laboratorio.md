@@ -201,7 +201,7 @@ Crias a folha de estilos, com cores escolhidas pelo contraste e um contorno de f
 
    Guarda, recarrega, clica numa parte vazia da página e carrega em Tab duas vezes. O que deves ver: o campo, e depois o botão, rodeados por uma linha laranja grossa, um pouco afastada da borda.
 
-5. Vê que regras se aplicam ao botão. Carrega nele com o botão direito e escolhe `Inspecionar` (num browser em inglês, `Inspect`). Abrem-se as ferramentas do programador, com o HTML da página e, no separador `Styles` (ou `Estilos`), as regras do elemento. Rever: [O inspetor mostra as regras de cada elemento](../01-primeira-pagina-com-javascript-html-e-css.md#o-inspetor-mostra-as-regras-de-cada-elemento).
+5. Vê que regras se aplicam ao botão Retirar. Carrega nele com o botão direito do rato e escolhe `Inspecionar` (num browser em inglês, `Inspect`). Abrem-se as ferramentas do programador, com o HTML da página e, no separador `Styles` (ou `Estilos`), as regras do elemento. Rever: [O inspetor mostra as regras de cada elemento](../01-primeira-pagina-com-javascript-html-e-css.md#o-inspetor-mostra-as-regras-de-cada-elemento).
 
    O que deves ver: a regra `button`, com a cor branca. Mais abaixo, nas propriedades que o botão herda do `body`, a cor quase preta está riscada, porque a cor dada diretamente ao botão ganha à herdada.
 
@@ -236,7 +236,7 @@ Crias o `inventario.js`, o ficheiro do JavaScript, liga-lo à página e lês as 
 
    Com o `defer`, o browser espera até ter lido o HTML todo para correr o script, e assim o script já encontra o campo e o botão.
 
-3. Guarda os dois ficheiros e recarrega. A página fica igual, porque o `console.log` escreve na consola. Abre-a: botão direito numa parte vazia da página, `Inspecionar`, e o separador `Console` (ou `Consola`). Se não vires as mensagens, recarrega com a consola aberta. O que deves ver:
+3. Guarda os dois ficheiros e recarrega. A página fica igual, porque o `console.log` escreve na consola. Abre as ferramentas do programador, com F12 ou, no macOS, com Cmd+Option+I, e escolhe o separador `Console` (ou `Consola`). Se não vires as mensagens, recarrega com a consola aberta. O que deves ver:
 
    ```text
    O script está a correr.

@@ -4,7 +4,7 @@
 
 Neste guia escreves o teu primeiro JavaScript, a partir do que já sabes de Python, e pões o botão de uma página a chamar uma função tua. No fim, a página do inventário retira flechas quando alguém carrega em Retirar.
 
-Vais usar a página de HTML e CSS do outro guia deste tema, [A primeira página com JavaScript: a página, em HTML e CSS](01-primeira-pagina-com-javascript-html-e-css.md), e a função `retirar` do M10. Rever: [Os controlos da página](01-primeira-pagina-com-javascript-html-e-css.md#os-controlos-da-página) e [A maneira habitual nos primeiros programas: programação estruturada](../01-programacao-orientada-objetos/01-entidades-estado-acoes.md#a-maneira-habitual-nos-primeiros-programas-programação-estruturada). Para praticar: as fases 4 a 7 do [laboratório](laboratorios/01-primeira-pagina-com-javascript-laboratorio.md) e os exercícios 3 a 16 da [ficha de exercícios](exercicios/01-primeira-pagina-com-javascript-exercicios.md).
+Vais usar a página de HTML e CSS do outro guia deste tema, [A primeira página com JavaScript: a página, em HTML e CSS](01-primeira-pagina-com-javascript-html-e-css.md), e a função `retirar` do M10. Rever: [Os controlos da página](01-primeira-pagina-com-javascript-html-e-css.md#os-controlos-da-página) e [A maneira habitual nos primeiros programas: programação estruturada](../01-programacao-orientada-objetos/01-entidades-estado-acoes.md#a-maneira-habitual-nos-primeiros-programas-programação-estruturada). Para praticar: as fases 4 a 7 do [laboratório](laboratorios/01-primeira-pagina-com-javascript-laboratorio.md) e os exercícios 3 a 17 da [ficha de exercícios](exercicios/01-primeira-pagina-com-javascript-exercicios.md).
 
 ## Neste guia
 
@@ -35,7 +35,7 @@ console.log("O script está a correr.");
 console.log(6 - 2);
 ```
 
-Na página, não aparece nada de novo. O `console.log` escreve na **consola** do browser, onde aparecem as mensagens do script e os erros. Não é a do editor, onde aparecia o `print`. Está nas ferramentas do programador, no separador `Console` (num browser em português, `Consola`). Abrem-se com F12, com Cmd+Option+I no macOS, ou com o botão direito e `Inspecionar`:
+Na página, não aparece nada de novo. O `console.log` escreve na **consola** do browser, onde aparecem as mensagens do script e os erros. Não é a do editor, onde aparecia o `print`. Está nas ferramentas do programador, no separador `Console` (num browser em português, `Consola`), que abres na [fase 4 do laboratório](laboratorios/01-primeira-pagina-com-javascript-laboratorio.md#fase-4-o-script-e-a-consola-do-browser). Com este script, mostra:
 
 ```text
 O script está a correr.

@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: A primeira página com JavaScript
 
-Praticas o rótulo de um campo e as cores de um botão. Depois, as condições, as funções e os ciclos do JavaScript, e por fim o botão que chama uma função tua. Os exercícios 1 a 16 são obrigatórios. Trabalha numa pasta `ficha-01`. Cada função leva JSDoc. Para rever: o guia [de HTML e CSS](../01-primeira-pagina-com-javascript-html-e-css.md), o guia [de JavaScript](../01-primeira-pagina-com-javascript.md) e o [laboratório](../laboratorios/01-primeira-pagina-com-javascript-laboratorio.md).
+Praticas o rótulo de um campo e as cores de um botão. Depois, as condições, as funções e os ciclos do JavaScript, e por fim o botão que chama uma função tua. Os exercícios 1 a 17 são obrigatórios. Trabalha numa pasta `ficha-01`. Cada função leva JSDoc. Para rever: o guia [de HTML e CSS](../01-primeira-pagina-com-javascript-html-e-css.md), o guia [de JavaScript](../01-primeira-pagina-com-javascript.md) e o [laboratório](../laboratorios/01-primeira-pagina-com-javascript-laboratorio.md).
 
 ## A loja do jogo
 
@@ -57,7 +57,7 @@ Rever: [A apresentação com uma folha de CSS](../01-primeira-pagina-com-javascr
 
 ## O JavaScript, na consola
 
-Na pasta `ficha-01`, cria este `index.html`, a página de treino. A linha do `script` aponta para o ficheiro do exercício que estás a fazer: começa no `moedas.js`, e mudas o nome quando mudares de ficheiro. Os exercícios 3 a 13 mostram os resultados na consola.
+Na pasta `ficha-01`, cria este `index.html`, a página de treino. A linha do `script` aponta para o ficheiro do exercício que estás a fazer: começa no `moedas.js`, e mudas o nome quando mudares de ficheiro. Os exercícios 3 a 14 mostram os resultados na consola.
 
 ```html
 <!doctype html>
@@ -157,13 +157,26 @@ Queres uns auscultadores de 80 €, e juntas 15 € por semana. No `ciclos.js`, 
 
 Rever: [Repetir com o `while`](../01-primeira-pagina-com-javascript.md#repetir-com-o-while).
 
-### Exercício 9: As rondas
+### Exercício 9: Quantas poções
+
+A personagem tem 20 pontos de vida, e cada poção cura 15. Volta ao `funcoes.js`, e muda a linha do `script`. No fim dele, com um `while` e a tua função do exercício 5, conta quantas poções tem de beber até a vida chegar a 100. A consola mostra `Poções: 6, vida: 100`.
+
+Rever: [Repetir com o `while`](../01-primeira-pagina-com-javascript.md#repetir-com-o-while).
+
+<details>
+<summary>Pista</summary>
+
+Se a página deixar de responder, fecha o separador. Depois, olha para a condição do `while`: com a tua função, a vida pode alguma vez passar de 100?
+
+</details>
+
+### Exercício 10: As rondas
 
 Um torneio tem 4 rondas. No `ciclos.js`, com um `for` com contador, mostra uma linha por ronda, de `Ronda 1 de 4` a `Ronda 4 de 4`. Experimenta depois com 6 rondas: só podes ter de mudar uma linha do programa, e aparece de `Ronda 1 de 6` a `Ronda 6 de 6`.
 
 Rever: [Os ciclos `for` do JavaScript](../01-primeira-pagina-com-javascript.md#os-ciclos-for-do-javascript).
 
-### Exercício 10: A contagem decrescente
+### Exercício 11: A contagem decrescente
 
 No `ciclos.js`, mostra a contagem para a partida: uma linha para cada número, de `5` a `1`, e no fim `Partida!`.
 
@@ -176,7 +189,7 @@ O `i++` é só uma forma curta de `i = i + 1`. Que três partes do `for` têm de
 
 </details>
 
-### Exercício 11: As moedas de cada nível
+### Exercício 12: As moedas de cada nível
 
 O jogo guarda num array as moedas que a personagem apanhou em cada nível. No fim do `ciclos.js`, escreve:
 
@@ -188,9 +201,9 @@ Com um `for...of`, soma as moedas de todos os níveis e mostra `Total de moedas:
 
 Rever: [Os ciclos `for` do JavaScript](../01-primeira-pagina-com-javascript.md#os-ciclos-for-do-javascript).
 
-### Exercício 12: O recorde de moedas
+### Exercício 13: O recorde de moedas
 
-No `ciclos.js`, escreve uma função `maisMoedas(niveis)`, que recebe um array como o do exercício 11 e devolve o maior número de moedas apanhado num nível.
+No `ciclos.js`, escreve uma função `maisMoedas(niveis)`, que recebe um array como o do exercício 12 e devolve o maior número de moedas apanhado num nível.
 
 | Na consola | O que mostra |
 | --- | ---: |
@@ -208,7 +221,7 @@ Faz como com uma mão de cartas: guardas a melhor que viste até agora, e só a 
 
 </details>
 
-### Exercício 13: Três erros na mochila
+### Exercício 14: Três erros na mochila
 
 Uma colega escreveu uma função que descreve a mochila da personagem. O código tem três erros, todos de quem ainda pensa em Python. Copia-o para um ficheiro `mochila.js`:
 
@@ -261,7 +274,7 @@ Cada correção pode fazer aparecer o erro seguinte. Quando a consola deixar de 
 
 ## A página responde
 
-### Exercício 14: O botão da poção
+### Exercício 15: O botão da poção
 
 Uma personagem, a Aria, começa com 40 pontos de vida. Cada clique em Beber poção dá-lhe 25, sem passar de 100. A página mostra a vida logo ao abrir.
 
@@ -294,7 +307,7 @@ Ao abrir, aparece `Vida: 40`. Com quatro cliques, a saída passa por `Vida: 65`,
 
 Rever: [O script encontra os elementos da página](../01-primeira-pagina-com-javascript.md#o-script-encontra-os-elementos-da-página) e [O botão chama a função](../01-primeira-pagina-com-javascript.md#o-botão-chama-a-função).
 
-### Exercício 15: A poção à escolha
+### Exercício 16: A poção à escolha
 
 Nem todas as poções dão 25 pontos de vida. Na página da poção, acrescenta um campo "Pontos de cura", com o seu rótulo, por cima do botão. Cada clique dá à Aria os pontos que estão no campo, no lugar dos 25.
 
@@ -309,7 +322,7 @@ Se o primeiro teste der logo `Vida: 100`, pergunta de que tipo é o valor que a 
 
 </details>
 
-### Exercício 16: Dividir a conta
+### Exercício 17: Dividir a conta
 
 Um grupo de amigos pediu pizzas e quer saber quanto paga cada um. Escreve uma página, de raiz, que pergunta o total da conta e o número de pessoas e, com um botão, mostra quanto paga cada uma.
 
@@ -336,20 +349,7 @@ Começa pelo HTML, e confirma os rótulos antes de escreveres JavaScript. Depois
 
 ## Desafios
 
-### Desafio 1: Quantas poções
-
-A personagem tem 20 pontos de vida, e cada poção cura 15. No fim do `funcoes.js`, com um `while` e a tua função do exercício 5, conta quantas poções tem de beber até a vida chegar a 100. A consola mostra `Poções: 6, vida: 100`.
-
-Rever: [Repetir com o `while`](../01-primeira-pagina-com-javascript.md#repetir-com-o-while).
-
-<details>
-<summary>Pista</summary>
-
-Se a página deixar de responder, fecha o separador. Depois, olha para a condição do `while`: com a tua função, a vida pode alguma vez passar de 100?
-
-</details>
-
-### Desafio 2: O botão que não funciona
+### Desafio 1: O botão que não funciona
 
 Um colega fez uma página em que cada clique dá mais 10 pontos. O botão não funciona, e a consola mostra um erro. Os `id` do HTML e do JavaScript estão escritos exatamente da mesma maneira.
 
@@ -400,20 +400,20 @@ function aoPontuar() {
 botaoPontos.addEventListener("click", aoPontuar);
 ```
 
-Cria os dois ficheiros na pasta `pontos`, dentro da `ficha-01`, e põe o botão a funcionar. Num comentário no fim do `pontos.js`, explica porque é que a mensagem aponta para uma linha que está certa.
+Cria os dois ficheiros na pasta `pontos`, dentro da `ficha-01`, e põe o botão a funcionar.
 
 Rever: [O script e a consola do browser](../01-primeira-pagina-com-javascript.md#o-script-e-a-consola-do-browser) e [Quando a página não faz o que devia](../01-primeira-pagina-com-javascript.md#quando-a-página-não-faz-o-que-devia).
 
 <details>
 <summary>Pista</summary>
 
-A mensagem diz que o `botaoPontos` vale `null`. Procura uma razão para o `querySelector` não ter encontrado um botão que está na página.
+A mensagem fala de um `null`, e a linha dela é a que usa o `botaoPontos`. Procura uma razão para o `querySelector` não ter encontrado um botão que está na página.
 
 </details>
 
-### Desafio 3: A poção estragada
+### Desafio 2: A poção estragada
 
-Na página do exercício 15, escreve `abc` no campo e carrega no botão. O que aparece não é um número de vida, e nem outra poção a cura. Muda o teu código para que uma cura que não seja maior do que 0 deixe a vida como estava.
+Na página do exercício 16, escreve `abc` no campo e carrega no botão. O que aparece não é um número de vida, e nem outra poção a cura. Muda o teu código para que uma cura que não seja maior do que 0 deixe a vida como estava.
 
 Testa sem recarregar, com `abc`, depois `-5`, depois `25`: a saída passa por `Vida: 40`, `Vida: 40` e `Vida: 65`.
 
@@ -422,7 +422,7 @@ Rever: [O `Number` converte o texto num número](../01-primeira-pagina-com-javas
 ## Critérios de conclusão
 
 - Na página da loja, os dois rótulos põem o cursor no campo certo, com os `id` como estavam, e o botão tem um texto que se lê bem.
-- O `moedas.js`, o `funcoes.js` e o `ciclos.js` dão os resultados dos exercícios 3 a 12. O dos auscultadores, o das rondas e o das moedas dão também os dos outros valores.
+- O `moedas.js`, o `funcoes.js` e o `ciclos.js` dão os resultados dos exercícios 3 a 13. O dos auscultadores, o das rondas e o das moedas dão também os dos outros valores.
 - O `mochila.js` mostra as três linhas certas, sem erros, e acaba com as três linhas sobre o erro que não dá mensagem.
 - A página da poção mostra a vida ao abrir e depois de cada clique, com os pontos de cura do campo.
 - A página da conta dá as cinco linhas da tabela e usa-se só com o teclado.

@@ -40,11 +40,11 @@ O browser abre o `index.html`, e a página diz-lhe que carregue os outros dois f
 
 No M10, o programa corria no editor, e o resultado aparecia lá. Uma página precisa de dois programas. O editor, o VS Code, serve para escrever e guardar os ficheiros. O browser, como o Chrome, o Edge ou o Firefox, lê os ficheiros, mostra a página e corre o JavaScript dela.
 
-Para abrir a página, faz duplo clique no `index.html`, na janela de ficheiros do computador. No VS Code, o duplo clique abre o ficheiro para o editares, e não no browser. Para chegares à janela de ficheiros a partir do VS Code, carrega com o botão direito no nome do ficheiro e escolhe `Reveal in File Explorer` ou, no macOS, `Reveal in Finder`.
+A página abre-se com um duplo clique no `index.html`, na janela de ficheiros do computador. No VS Code, o duplo clique abre o ficheiro para o editares. A [fase 1 do laboratório](laboratorios/01-primeira-pagina-com-javascript-laboratorio.md#fase-1-a-estrutura-da-página-em-html) mostra como se chega a essa janela a partir do VS Code.
 
 Com a página aberta, o endereço começa por `file:///`, seguido do caminho do ficheiro. A palavra `file` (em inglês, ficheiro) quer dizer que o browser mostra um ficheiro deste computador. A página não foi para a internet, e mais ninguém a vê.
 
-A página aberta não muda sozinha. Cada alteração passa por três passos: mudar o ficheiro no editor, guardá-lo e recarregar a página no browser. Guarda-se com Ctrl+S (Cmd+S no macOS), e recarrega-se com F5 ou Ctrl+R (Cmd+R no macOS). No VS Code, o separador de um ficheiro por guardar tem uma bola no lugar da cruz.
+A página aberta não muda sozinha. Cada alteração passa por três passos: mudar o ficheiro no editor, guardá-lo e recarregar a página no browser.
 
 ### Os nomes e os caminhos dos ficheiros
 
@@ -228,7 +228,7 @@ Cada par de símbolos de uma cor é um número escrito em hexadecimal. O hexadec
 
 ### O inspetor mostra as regras de cada elemento
 
-Quando uma regra não faz o que esperavas, o browser mostra que regras se aplicam a cada elemento. Carrega com o botão direito num elemento e escolhe `Inspecionar` (num browser em inglês, `Inspect`). Abrem-se as **ferramentas do programador** (em inglês, *DevTools*), uma parte do browser feita para quem constrói páginas. Também se abrem com F12 no Windows, ou com Cmd+Option+I no macOS. De um lado fica o HTML da página, e do outro as regras de CSS do elemento escolhido.
+Quando uma regra não faz o que esperavas, o browser mostra que regras se aplicam a cada elemento. Mostra-as nas **ferramentas do programador** (em inglês, *DevTools*), uma parte do browser feita para quem constrói páginas, que abres na [fase 3 do laboratório](laboratorios/01-primeira-pagina-com-javascript-laboratorio.md#fase-3-a-apresentação-com-uma-folha-de-css). A parte que mostra um elemento e as suas regras é o inspetor. De um lado fica o HTML da página, e do outro as regras de CSS do elemento escolhido.
 
 No botão, aparece a regra `button`, com o texto branco. Mais abaixo, nas propriedades herdadas do `body` (`Inherited from body`), a cor quase preta aparece riscada. O `body` passa a sua cor aos elementos que estão dentro dele, e a isto chama-se **herança**. É a herança do CSS, que não tem nada que ver com a das classes do M10. A regra `button` escolhe o botão diretamente, e um valor dado diretamente ganha ao herdado.
 
