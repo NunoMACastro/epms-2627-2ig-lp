@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: Síntese
 
-Escreves operações que passam pelo inventário e pelo item, encontras o erro de um colega e fazes, a partir de uma descrição, um programa com três classes. Os exercícios 1 a 10 são obrigatórios. Trabalha na pasta `tema-06` do laboratório, com um ficheiro por assunto. As respostas por palavras ficam no `respostas-06.md`. Cada classe e cada método que escreveres leva uma docstring. Para rever: o [guia do tema](../06-sintese.md) e o [laboratório](../laboratorios/06-sintese-laboratorio.md).
+Escreves operações que passam pelo inventário e pelo item, encontras o erro de um colega e fazes, a partir de uma descrição, um programa com três classes. Os exercícios 1 a 10 são obrigatórios. Trabalha na pasta `tema-06` do laboratório, com um ficheiro por assunto, e as respostas por palavras no `respostas-06.md`. Cada classe e cada método que escreveres leva uma docstring. Para rever: o [guia do tema](../06-sintese.md) e o [laboratório](../laboratorios/06-sintese-laboratorio.md).
 
 ## O inventário do jogador
 
@@ -336,7 +336,7 @@ A regra dos vistos precisa de saber quantos episódios a série tem. Vê se, no 
 Escreve a classe `ListaDeSeries`, que se cria vazia. É ela que cria as suas séries, e a que fizeste no exercício 6, fora dela, não conta.
 
 - `acrescentar(titulo, episodios)` cria uma série e guarda-a. Um título não se repete.
-- `ver(titulo, quantos)` passa o pedido à série com esse título.
+- `ver(titulo, quantos)` passa o pedido à série com esse título. Se não a tiveres, recusa com uma mensagem como `Não tens a série Sem Sinal.`.
 - `faltam()` devolve quantos episódios faltam ver, ao todo, nas séries da lista.
 
 Cria uma lista e faz isto, por esta ordem:
@@ -347,17 +347,15 @@ Cria uma lista e faz isto, por esta ordem:
 | Acrescentas `Planeta Norte`, com 10 episódios, e `Turma 9B`, com 6 | Nada |
 | Acrescentas outra vez `Planeta Norte`, com 8 | `Já tens a série Planeta Norte.` |
 | Vês 2 de `Turma 9B` e mostras o que falta | `14` |
-| Pedes para ver 1 de `Sem Sinal` | `Não tens a série Sem Sinal.` |
-| Pedes para ver 0 de `Turma 9B` | `Tens de ver 1 episódio ou mais.` |
-| Pedes para ver 11 de `Planeta Norte` | `Os episódios vistos têm de ficar entre 0 e 10.` |
-| Mostras o que falta | `14` |
 
-Rever: [O inventário cria os itens e encontra-os pelo código](../04-composicao-modelacao.md#o-inventário-cria-os-itens-e-encontra-os-pelo-código) e [Quem sabe o quê: responsabilidades](../04-composicao-modelacao.md#quem-sabe-o-quê-responsabilidades).
+Faltam na tabela os pedidos que o `ver` da lista recusa. Há quatro razões para uma recusa, e pedir 0 ou pedir -2 é a mesma. Escolhe um pedido para cada uma e fá-los a seguir aos da tabela. Quando o enunciado não der a mensagem, escolhe-a tu. No fim, mostra outra vez o que falta: continua a ser `14`.
+
+Rever: [O inventário cria os itens e encontra-os pelo código](../04-composicao-modelacao.md#o-inventário-cria-os-itens-e-encontra-os-pelo-código), [Quem sabe o quê: responsabilidades](../04-composicao-modelacao.md#quem-sabe-o-quê-responsabilidades) e [Outros casos, cada um num ensaio](../06-sintese.md#outros-casos-cada-um-num-ensaio).
 
 <details>
 <summary>Pista</summary>
 
-A lista está para as séries como o inventário está para os itens. Antes de cada método, decide que parte é da lista e que parte é da série.
+A lista está para as séries como o inventário está para os itens. Antes de cada método, decide que parte é da lista e que parte é da série. As quatro razões também se dividem pelas duas classes.
 
 </details>
 
@@ -474,7 +472,7 @@ Em cada comparação e em cada `if` por onde o pedido passa, troca os nomes pelo
 
 - O `jogo.py` tem os três métodos novos, mostra o que os exercícios 1 e 2 pedem, e os pedidos do exercício 4 dão o que está na tabela.
 - O `colega.py` mostra as três linhas certas, com uma só linha mudada, e acaba com as três linhas sobre o erro.
-- O `series.py` tem as três classes e mostra o que as tabelas dos exercícios 6 a 9 pedem, sem nenhuma regra repetida.
+- O `series.py` tem as três classes e mostra o que as tabelas dos exercícios 6 a 9 pedem, sem nenhuma regra repetida. As quatro recusas do exercício 7, cada uma por uma razão diferente, não mudam nada na lista.
 - O `respostas-06.md` tem as respostas dos exercícios 1, 3, 4 e 10.
 - Entregas a pasta `tema-06`, pelo meio que o professor indicar.
 

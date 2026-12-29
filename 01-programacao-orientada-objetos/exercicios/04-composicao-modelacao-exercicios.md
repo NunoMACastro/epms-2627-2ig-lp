@@ -2,11 +2,11 @@
 
 # Ficha de exercícios: Composição e modelação
 
-Escreves uma classe que cria, guarda e procura outros objetos, descreves modelos por palavras e decides relações entre classes. Os exercícios 1 a 11 são obrigatórios. Trabalha na pasta `tema-04` do laboratório, com um ficheiro por assunto. As respostas por palavras ficam no `respostas-04.md`. Cada classe e cada método que escreveres leva uma docstring. Para rever: o [guia do tema](../04-composicao-modelacao.md) e o [laboratório](../laboratorios/04-composicao-modelacao-laboratorio.md).
+Escreves uma classe que cria, guarda e procura outros objetos, descreves modelos por palavras e decides relações entre classes. Os exercícios 1 a 12 são obrigatórios. Trabalha na pasta `tema-04` do laboratório, com um ficheiro por assunto, e as respostas por palavras no `respostas-04.md`. Cada classe e cada método que escreveres leva uma docstring. Para rever: o [guia do tema](../04-composicao-modelacao.md) e o [laboratório](../laboratorios/04-composicao-modelacao-laboratorio.md).
 
 ## O despertador
 
-Os exercícios 1 a 5 fazem-se no `despertador.py`. O despertador de um telemóvel guarda alarmes, e cada alarme tem uma hora, que é um texto como `"07:30"`, e um nome. Copia para lá a classe `Alarme`, que já está feita e não muda:
+Os exercícios 1 a 6 fazem-se no `despertador.py`. O despertador de um telemóvel guarda alarmes, e cada alarme tem uma hora, que é um texto como `"07:30"`, e um nome. Copia para lá a classe `Alarme`, que já está feita e não muda:
 
 ```python
 # despertador.py: o despertador de um telemóvel e os seus alarmes.
@@ -59,9 +59,17 @@ Recusado: Já existe um alarme às 17:00.
 
 Rever: [O inventário cria os itens e encontra-os pelo código](../04-composicao-modelacao.md#o-inventário-cria-os-itens-e-encontra-os-pelo-código).
 
-### Exercício 4: Desligar pela hora
+### Exercício 4: Que alarme é
 
-Acrescenta dois métodos ao `Despertador`. O `_procurar(hora)`, interno, devolve o alarme dessa hora, ou lança `ValueError` se não houver nenhum. O `desligar(hora)` encontra o alarme e passa-lhe o pedido.
+Acrescenta dois métodos ao `Despertador`. O `_procurar(hora)`, interno, devolve o alarme dessa hora, ou lança `ValueError` se não houver nenhum. O `nome_de(hora)` devolve o nome do alarme que o `_procurar` encontrar.
+
+`print(telemovel.nome_de("17:00"))` mostra `Treino`. O pedido com `"06:00"`, dentro de um `try`, mostra `Recusado: Não existe nenhum alarme às 06:00.`.
+
+Rever: [O inventário cria os itens e encontra-os pelo código](../04-composicao-modelacao.md#o-inventário-cria-os-itens-e-encontra-os-pelo-código) e [O inventário passa os pedidos aos itens](../04-composicao-modelacao.md#o-inventário-passa-os-pedidos-aos-itens).
+
+### Exercício 5: Desligar pela hora
+
+Acrescenta ao `Despertador` um método `desligar(hora)`, que encontra o alarme dessa hora e lhe passa o pedido.
 
 Faz estes três pedidos, cada um no seu `try`:
 
@@ -80,7 +88,7 @@ A segunda recusa já está escrita na classe `Alarme`. O despertador não a repe
 
 </details>
 
-### Exercício 5: Quantos vão tocar
+### Exercício 6: Quantos vão tocar
 
 Acrescenta ao `Despertador` um método `ligados()`, que devolve quantos alarmes estão ligados. Com o alarme das 17:00 desligado, `print(telemovel.ligados())` mostra `2`. No fim, cria um segundo despertador, sem alarmes, e mostra o `ligados()` dele: `0`.
 
@@ -95,9 +103,9 @@ O acumulador é aqui um número. Decide com que valor começa e em que voltas au
 
 ## Modelos por palavras
 
-As respostas dos exercícios 6 a 9 vão para o `respostas-04.md`, cada uma por baixo do número do exercício.
+Os exercícios 7 a 10 respondem-se no ficheiro de respostas, cada um por baixo do seu número.
 
-### Exercício 6: O modelo do despertador
+### Exercício 7: O modelo do despertador
 
 Descreve por palavras o programa que acabaste de escrever, como o guia faz com o inventário:
 
@@ -106,7 +114,7 @@ Descreve por palavras o programa que acabaste de escrever, como o guia faz com o
 
 Rever: [O inventário descrito por palavras](../04-composicao-modelacao.md#o-inventário-descrito-por-palavras).
 
-### Exercício 7: "Tem" ou "é um"
+### Exercício 8: "Tem" ou "é um"
 
 Para cada par, escreve a frase verdadeira: "A tem B" ou "A é um B". Se nenhuma das duas for verdadeira, escreve uma frase tua que diga como se relacionam.
 
@@ -132,7 +140,7 @@ Experimenta cada par nos dois sentidos, com as duas frases. Na resposta ao coleg
 
 </details>
 
-### Exercício 8: Descobrir a relação a partir do código
+### Exercício 9: Descobrir a relação a partir do código
 
 Este programa junta o horário de uma turma e os clubes da escola:
 
@@ -209,7 +217,7 @@ As duas classes guardam as partes numa lista, e por isso a lista não decide.
 
 </details>
 
-### Exercício 9: O evento e os convites
+### Exercício 10: O evento e os convites
 
 Uma aplicação de calendário tem eventos, como uma festa de anos. Cada evento tem um título e uma data, e é formado por convites. Cada convite diz o nome da pessoa convidada e a resposta dela. Quem organiza deve poder convidar uma pessoa pelo nome: é o evento que cria esse convite. Deve poder também cancelar o evento.
 
@@ -228,7 +236,7 @@ A resposta à segunda pergunta está no enunciado. Para a primeira, imagina um c
 
 ## Tudo junto
 
-### Exercício 10: Um erro no encaminhamento
+### Exercício 11: Um erro no encaminhamento
 
 Um colega escreveu esta versão do método `retirar` do `Inventario`:
 
@@ -276,7 +284,7 @@ Relê a docstring do `retirar` no teu `inventario.py`. Que pedidos promete recus
 
 </details>
 
-### Exercício 11: O placar
+### Exercício 12: O placar
 
 Num jogo de arcada, o placar guarda os pontos de cada jogador. No `placar.py`, escreve duas classes, de raiz.
 
@@ -383,8 +391,8 @@ Para a pergunta "quem cria a parte?", lembra-te de onde está, no programa do gu
 
 ## Critérios de conclusão
 
-- O `despertador.py` tem a classe `Despertador` com os seus métodos e mostra os resultados dos exercícios 1 a 5.
-- O `respostas-04.md` tem as respostas dos exercícios 6 a 9, com a razão de cada decisão.
+- O `despertador.py` tem a classe `Despertador` com os seus métodos e mostra os resultados dos exercícios 1 a 6, com cada recusa escrita uma só vez.
+- O `respostas-04.md` tem as respostas dos exercícios 7 a 10, com a razão de cada decisão.
 - No `encaminhamento.py`, o teu pedido é recusado depois da correção, os dois do colega continuam a dar o mesmo, e o ficheiro acaba com as três linhas.
 - O `placar.py` responde como a tabela diz, e a regra dos pontos está escrita uma só vez.
 - Entregas a pasta `tema-04`, pelo meio que o professor indicar.
