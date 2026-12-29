@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: O DOM e os elementos da página
 
-Praticas as propriedades dos elementos, as listas e os menus criados pelo script, e as páginas que mostram o que os objetos guardam. Os exercícios 1 a 12 são obrigatórios. Trabalha numa pasta `ficha-05`, com uma pasta para cada página, e as respostas escritas ficam no `respostas-05.md`. Cada classe, método e função que escreveres leva JSDoc. Para rever: o [guia do tema](../05-dom-e-elementos-da-pagina.md) e o [laboratório](../laboratorios/05-dom-e-elementos-da-pagina-laboratorio.md).
+Praticas as propriedades dos elementos, as listas e os menus criados pelo script, e as páginas que mostram o que os objetos guardam. Os exercícios 1 a 13 são obrigatórios. Trabalha numa pasta `ficha-05`, com uma pasta para cada página, e as respostas escritas ficam no `respostas-05.md`. Cada classe, método e função que escreveres leva JSDoc. Para rever: o [guia do tema](../05-dom-e-elementos-da-pagina.md) e o [laboratório](../laboratorios/05-dom-e-elementos-da-pagina-laboratorio.md).
 
 ## Quem está online
 
@@ -186,26 +186,36 @@ Rever: [Um elemento não é um item](../05-dom-e-elementos-da-pagina.md#um-eleme
 
 ### Exercício 9: O quadro guarda as missões
 
-Até aqui, qualquer linha do script mexe no array `missoes`. Escreve uma classe `Quadro`, que guarda as missões num array privado e só entrega textos e números:
+Até aqui, qualquer linha do script mexe no array `missoes`. A seguir à classe `Missao`, escreve uma classe `Quadro`, que guarda as missões num array privado, `#missoes`. O `juntar(missao)` guarda uma missão já criada, e o `descricoes()` devolve um array com a descrição de cada uma.
 
-- `juntar(missao)`: guarda uma missão já criada;
-- `descricoes()`: devolve um array com a descrição de cada missão;
-- `nomes()`: devolve um array com o nome de cada missão;
-- `recompensaDe(nome)`: devolve as moedas que a missão com esse nome dá, e lança um erro, com uma mensagem escrita por ti, se não houver nenhuma.
-
-O `const missoes` dá lugar a um `const quadro`, com as mesmas quatro missões lá dentro. As funções da página passam a pedir tudo ao `quadro`, e o que se vê na página não muda. Confirma na consola, por esta ordem:
+Por baixo do array, cria um `quadro` e junta-lhe as quatro missões. A página ainda não o usa, e não muda. Confirma na consola, por esta ordem:
 
 | Na consola | O que deve mostrar |
 | --- | --- |
 | `quadro.missoes` | `undefined` |
-| `quadro.recompensaDe("Limpar a gruta dos morcegos")` | `25` |
 | `quadro.descricoes().push("Voar, 99 moedas")` | `5` |
 | `quadro.descricoes().length` | `4` |
-| `quadro.recompensaDe("Voar")` | O teu erro |
 
 Rever: [O inventário dá os textos, e não os itens](../05-dom-e-elementos-da-pagina.md#o-inventário-dá-os-textos-e-não-os-itens).
 
-### Exercício 10: A missão surpresa
+### Exercício 10: A página pede ao quadro
+
+O array `missoes` sai do script, e as quatro missões juntam-se diretamente ao `quadro`. As funções da página passam a pedir-lhe tudo, e nenhuma linha do script usa mais o array. O que se vê na página não muda. Para isso, o `Quadro` precisa de mais dois métodos:
+
+- `nomes()`: devolve um array com o nome de cada missão;
+- `recompensaDe(nome)`: devolve as moedas que a missão com esse nome dá, e lança um erro, com uma mensagem escrita por ti, se não houver nenhuma.
+
+Confirma na consola:
+
+| Na consola | O que deve mostrar |
+| --- | --- |
+| `quadro.recompensaDe("Limpar a gruta dos morcegos")` | `25` |
+| `quadro.recompensaDe("Voar")` | O teu erro |
+| `missoes` | `Uncaught ReferenceError: missoes is not defined` |
+
+Rever: [O inventário dá os textos, e não os itens](../05-dom-e-elementos-da-pagina.md#o-inventário-dá-os-textos-e-não-os-itens) e [O inventário encontra o item e passa-lhe o pedido](../04-heranca-e-composicao.md#o-inventário-encontra-o-item-e-passa-lhe-o-pedido).
+
+### Exercício 11: A missão surpresa
 
 Ao carregar em Missão surpresa, o quadro ganha a missão `Guardar a ponte`, que dá 20 moedas. No fim, a lista tem cinco linhas e o menu cinco opções, sem nenhuma missão repetida, e o botão fica desativado. Escolhe-a depois no menu: Ver recompensa mostra `Guardar a ponte: 20 moedas`.
 
@@ -220,7 +230,7 @@ A `mostrarMissoes` já se podia chamar outra vez. E a `preencherMissoes`, o que 
 
 ## Tudo junto
 
-### Exercício 11: Três erros na lista das conquistas
+### Exercício 12: Três erros na lista das conquistas
 
 Um colega escreveu a página das conquistas do jogo. Na pasta `conquistas`, cria este `index.html`:
 
@@ -285,7 +295,7 @@ Um erro de cada vez: depois de cada correção, recarrega e vê o que muda. No �
 
 </details>
 
-### Exercício 12: A votação do torneio
+### Exercício 13: A votação do torneio
 
 Queremos uma página para a turma votar no jogo do próximo torneio. Para cada jogo, guardamos o nome e os votos que já recebeu, que começam em 0. Não há dois jogos com o mesmo nome.
 
