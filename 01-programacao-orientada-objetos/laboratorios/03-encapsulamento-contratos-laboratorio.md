@@ -695,5 +695,6 @@ Faz os dois num ficheiro novo, `desafios.py`, que começa por uma cópia do `ite
 - [ ] Sabes ler uma mensagem de erro de baixo para cima e dizer onde o erro aparece e onde está a causa.
 - [ ] Sabes dizer porque é que o setter guarda em `_quantidade` e o construtor escreve em `quantidade`.
 - [ ] Consegues explicar porque é que o item verifica cada pedido antes de mexer na quantidade, e o que fica igual quando recusa.
+- [ ] Entregaste a pasta `tema-03`, pelo meio que o professor indicar.
 
 ![Rodapé](../../imagens/rodape.png)

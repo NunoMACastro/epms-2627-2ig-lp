@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: Herança e polimorfismo
 
-Escreves classes derivadas, com e sem o `super()`, fazes o mesmo pedido a objetos de classes diferentes e verificas se cada variante cumpre o contrato. Os exercícios 1 a 12 são obrigatórios. Trabalha na pasta `tema-05` do laboratório, com um ficheiro por assunto. As respostas por palavras ficam no `respostas-05.md`. Cada classe e cada método que escreveres leva uma docstring. Para rever: o [guia do tema](../05-heranca-polimorfismo.md) e o [laboratório](../laboratorios/05-heranca-polimorfismo-laboratorio.md).
+Escreves classes derivadas, com e sem o `super()`, fazes o mesmo pedido a objetos de classes diferentes e verificas se cada variante cumpre o contrato. Os exercícios 1 a 12 são obrigatórios. Trabalha na pasta `tema-05` do laboratório, com um ficheiro por assunto, e as respostas por palavras no `respostas-05.md`. Cada classe e cada método que escreveres leva uma docstring. Para rever: o [guia do tema](../05-heranca-polimorfismo.md) e o [laboratório](../laboratorios/05-heranca-polimorfismo-laboratorio.md).
 
 ## As publicações
 
@@ -90,7 +90,7 @@ O `len` conta os elementos de uma lista e dá um número. Junta-se a um texto co
 
 ## Ler e descrever
 
-As respostas dos exercícios 6 a 9 vão para o `respostas-05.md`, cada uma por baixo do número do exercício.
+Os exercícios 6 a 9 respondem-se no ficheiro de respostas, cada um por baixo do seu número.
 
 ### Exercício 6: As publicações por palavras
 
@@ -279,7 +279,7 @@ Verifica as três partes do contrato em cada variante, uma de cada vez. Quando a
 
 ### Exercício 11: O contrato de uma classe abstrata
 
-Um programa de geometria tem uma classe `Forma`, para figuras planas como retângulos e quadrados. A qualquer forma se pode pedir a sua área. Responde no `respostas-05.md`.
+Um programa de geometria tem uma classe `Forma`, para figuras planas como retângulos e quadrados. A qualquer forma se pode pedir a sua área. Este exercício responde-se por palavras.
 
 1. Explica, numa frase, porque é que a `Forma` deve ser uma classe abstrata. Noutra, explica porque é que o `area` deve ser um método abstrato.
 2. Escreve o contrato da classe abstrata `Forma`, com o que todas as formas sabem fazer e o que cada uma tem de completar. O do `area` tem de estar por inteiro: o que recebe, o que devolve e o que não faz.
@@ -319,7 +319,7 @@ Antes de escreveres cada construtor, vê se a `Forma` tem um a quem passar valor
 
 ### Desafio 1: Um quadrado derivado do retângulo
 
-Um colega diz que, no exercício 12, o `Quadrado` devia herdar do `Retangulo`, porque "em Matemática, um quadrado é um retângulo". Responde no `respostas-05.md`.
+Um colega diz que, no exercício 12, o `Quadrado` devia herdar do `Retangulo`, porque "em Matemática, um quadrado é um retângulo". Responde por palavras.
 
 1. Na versão do colega, `Quadrado(5)` é um retângulo com largura 5 e altura 5. Enquanto o `Retangulo` só souber calcular a área, pode usar-se um quadrado onde se espera um retângulo, sem surpresas?
 2. Agora o `Retangulo` passa a ter um método `mudar_largura(nova)`, que muda só a largura e deixa a altura como estava. Um quadrado que herdasse este método continuaria a cumprir o que o retângulo promete, e a ser um quadrado? Explica o problema em duas ou três frases.

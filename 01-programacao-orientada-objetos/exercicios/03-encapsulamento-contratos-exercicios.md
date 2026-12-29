@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: Encapsulamento e contratos
 
-Praticas o `raise`, o `try` e o `except`, primeiro com funções e depois numa classe, a leitura de uma mensagem de erro, a propriedade e os métodos com contrato. Os exercícios 1 a 14 são obrigatórios. Trabalha na pasta `tema-03` do laboratório, com um ficheiro por assunto. As respostas que não têm programa ficam no `respostas-03.md`. Para rever: o [guia do tema](../03-encapsulamento-contratos.md) e o [laboratório](../laboratorios/03-encapsulamento-contratos-laboratorio.md).
+Praticas o `raise`, o `try` e o `except`, primeiro com funções e depois numa classe, a leitura de uma mensagem de erro, a propriedade e os métodos com contrato. Os exercícios 1 a 14 são obrigatórios. Trabalha na pasta `tema-03` do laboratório, com um ficheiro por assunto, e as respostas sem programa no `respostas-03.md`. Para rever: o [guia do tema](../03-encapsulamento-contratos.md) e o [laboratório](../laboratorios/03-encapsulamento-contratos-laboratorio.md).
 
 ## Funções que recusam
 
@@ -42,7 +42,7 @@ Rever: [Recusar a sério, com `raise`](../03-encapsulamento-contratos.md#recusar
 
 ## Ler antes de escrever
 
-As respostas dos exercícios 4 a 6 vão para o `respostas-03.md`, cada uma por baixo do número do exercício.
+Os exercícios 4 a 6 respondem-se no ficheiro de respostas, cada um por baixo do seu número.
 
 ### Exercício 4: Estado válido e pedido válido
 

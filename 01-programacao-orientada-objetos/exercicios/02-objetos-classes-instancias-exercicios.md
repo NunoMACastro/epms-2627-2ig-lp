@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: Objetos, classes e instâncias
 
-Escreves classes com um construtor e métodos, crias objetos com elas, e lês e corriges programas de outras pessoas. Os exercícios 1 a 13 são obrigatórios. Trabalha na pasta `tema-02` do laboratório, com um ficheiro por assunto. As respostas que não têm programa ficam no `respostas-02.md`. Um programa que usa a classe `Item` precisa dela por cima: copia-a do laboratório. Cada classe e cada método que escreveres leva uma docstring. Para rever: o [guia do tema](../02-objetos-classes-instancias.md) e o [laboratório](../laboratorios/02-objetos-classes-instancias-laboratorio.md).
+Escreves classes com um construtor e métodos, crias objetos com elas, e lês e corriges programas de outras pessoas. Os exercícios 1 a 13 são obrigatórios. Trabalha na pasta `tema-02` do laboratório, com um ficheiro por assunto, e as respostas sem programa no `respostas-02.md`. Um programa que usa a classe `Item` precisa dela por cima: copia-a do laboratório. Cada classe e cada método que escreveres leva uma docstring. Para rever: o [guia do tema](../02-objetos-classes-instancias.md) e o [laboratório](../laboratorios/02-objetos-classes-instancias-laboratorio.md).
 
 ## Os canais
 
@@ -61,7 +61,7 @@ Em Python, os números escrevem-se sem espaços: `100000`. Uma comparação, com
 
 ## Ler antes de executar
 
-As respostas dos exercícios 6 a 8 vão para o `respostas-02.md`, cada uma por baixo do número do exercício.
+Os exercícios 6 a 8 respondem-se no ficheiro de respostas, cada um por baixo do seu número.
 
 ### Exercício 6: Classe, variável ou valor de atributo
 
@@ -189,8 +189,7 @@ TypeError: Item.__init__() takes 3 positional arguments but 4 were given
 
 Em português: o construtor da classe `Item` aceita 3 argumentos, mas recebeu 4.
 
-1. Corrige o `colega.py`, mudando uma única linha, para mostrar `Flecha 6`.
-2. O colega só escreveu três valores. Num comentário no fim do ficheiro, explica de onde vem o quarto.
+O colega só escreveu três valores. Descobre de onde vem o quarto, e corrige o `colega.py`, mudando uma única linha, para mostrar `Flecha 6`.
 
 Rever: [Quando é que o construtor trabalha](../02-objetos-classes-instancias.md#quando-é-que-o-construtor-trabalha).
 
@@ -399,7 +398,7 @@ print("Teste 2:", flecha.quantidade, tocha.quantidade)
 
 1. Sem executar, que duas linhas mostra o programa? Em qual dos dois testes é que o método faz o que devia?
 2. Num programa com outros itens, e sem nenhuma variável `flecha`, o que acontecia na primeira chamada ao `retirar` do colega? Experimenta: sem mexeres na classe, põe uma maçã no lugar da flecha nas linhas de baixo. Depois repõe a flecha.
-3. Corrige o método no `desafio.py`. Num comentário no fim, explica o que estava errado, com a palavra `self`.
+3. Corrige o método no `desafio.py`, para os dois testes darem certo. Depois põe outra vez a maçã no lugar da flecha: o método tem de funcionar também num programa sem nenhuma variável `flecha`.
 
 Rever: [O método retirar em Python](../02-objetos-classes-instancias.md#o-método-retirar-em-python).
 
@@ -415,7 +414,7 @@ Em cada teste, vê que objeto é o `self` e que objeto o método altera.
 - O `canal.py` tem a classe com o construtor e três métodos, e mostra os resultados dos exercícios 1 a 5.
 - O `respostas-02.md` tem as respostas dos exercícios 6 a 8, e a folha tem o desenho do exercício 7.
 - O `etiquetas.py` confirma as duas linhas do exercício 7.
-- O `cacifo.py`, o `colega.py` e o `saida.py` têm a explicação num comentário no fim.
+- O `cacifo.py` e o `saida.py` têm a explicação num comentário no fim, e o `colega.py` mostra `Flecha 6`.
 - O `telemovel.py` mostra as duas linhas certas e acaba com as três linhas sobre o erro da bateria da Rita.
 - O `mascote.py` dá os oito resultados da tabela, e um pedido a uma mascote não muda a outra.
 - Entregas a pasta `tema-02` e a folha do desenho, pelo meio que o professor indicar.

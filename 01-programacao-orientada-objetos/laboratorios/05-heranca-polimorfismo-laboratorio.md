@@ -271,7 +271,7 @@ O programa mostra as três linhas, uma por variante.
 
 ## Fase 5: O contrato de uma classe abstrata
 
-Escreves o contrato da `Notificacao`, primeiro por palavras e depois nas docstrings da classe base, sem mudar nenhuma instrução. Rever: [O contrato de uma classe abstrata](../05-heranca-polimorfismo.md#o-contrato-de-uma-classe-abstrata) e [O contrato na docstring da classe base](../05-heranca-polimorfismo.md#o-contrato-na-docstring-da-classe-base).
+Escreves o contrato da `Notificacao` nas docstrings da classe base, sem mudar nenhuma instrução. Rever: [O contrato de uma classe abstrata](../05-heranca-polimorfismo.md#o-contrato-de-uma-classe-abstrata) e [O contrato na docstring da classe base](../05-heranca-polimorfismo.md#o-contrato-na-docstring-da-classe-base).
 
 1. Vê primeiro se o Python deixa criar uma notificação geral, que não é de nenhuma variante. No fim do ficheiro, encostadas à margem, acrescenta estas linhas:
 
@@ -282,18 +282,7 @@ Escreves o contrato da `Notificacao`, primeiro por palavras e depois nas docstri
 
    Guarda e executa. Aparece mais uma linha, `Olá`. Para o Python, a base é uma classe como as outras. No modelo, os objetos criam-se só das variantes: a `Notificacao` é uma classe abstrata. Apaga as duas linhas.
 
-2. Escreve o contrato no papel, ou de cabeça, a partir desta forma. Faltam três coisas:
-
-   ```text
-   Classe abstrata Notificacao
-       Todas têm: um texto, guardado quando a notificação é criada
-       Todas sabem: apresentar()   (abstrato: cada variante escreve como)
-           recebe: ?
-           devolve: ?
-           não faz: ?
-   ```
-
-3. Passa o contrato para o código, e confere-o com o teu. Troca a classe `Notificacao` por esta versão, em que só mudam duas docstrings:
+2. Passa o contrato para a classe base. Ele diz o que todas as variantes têm e, no `apresentar`, o que o método recebe, o que devolve e o que não pode fazer. Troca a classe `Notificacao` por esta versão, em que só mudam duas docstrings:
 
    ```python partial
    class Notificacao:
