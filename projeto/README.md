@@ -55,7 +55,7 @@ A receita de forno descreve-se como a notificação assinada, em [Passo 2: o pro
 
 Depois da ficha do tema 04, [Herança e composição em JavaScript](../02-javascript-orientado-a-objetos/04-heranca-e-composicao.md), escreves em JavaScript as três classes do teu modelo. Trabalhas numa página de treino, como a das fichas, e experimentas as classes na consola. A página com o formulário e a lista vem depois dos temas 05 e 06.
 
-- A receita protege as suas regras: o nome não fica vazio, e o tempo fica num campo privado, com a regra do tempo. Um valor que não cumpre a regra é recusado com um erro, como a quantidade do artigo no tema 03.
+- A receita protege as suas regras: o nome não fica vazio, e o tempo fica num campo privado, com a regra do tempo. Um valor que não cumpre a regra é recusado com um erro, como a quantidade do item no tema 03.
 - A receita de forno deriva da receita, com `extends`, e protege a temperatura da mesma maneira. Descreve-se com a temperatura no fim, como na lista de cima.
 - O livro guarda as receitas e recusa um código que já existe, como o inventário do tema 04.
 
