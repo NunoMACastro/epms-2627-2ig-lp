@@ -2,119 +2,111 @@
 
 # Entidades, estado e ações
 
-Neste guia vês que informação um programa guarda sobre os materiais de uma sala de aula, que operações se lhe podem pedir e que regras têm de cumprir. Depois comparas duas maneiras de organizar um programa, e vês em Python porque é que guardar cada material em variáveis separadas o torna frágil. No fim, segues os valores de um programa passo a passo, numa tabela.
+Neste guia decides que informação um programa guarda sobre os itens de um inventário, que operações se lhes podem pedir e que regras têm de cumprir. Depois vês, em Python, porque é que guardar cada item em variáveis separadas torna o programa frágil, e que outra maneira há de o organizar.
 
-Usa o Python do 10.º ano, sobretudo a atribuição com `=`, as funções com `return` e as condições com `if` e `and`. Para o rever, tens o [diagnóstico](../avaliacoes/diagnostico-inicial.md) e a [ficha de recuperação](exercicios/bridge-raciocinio.md), sem entrega. Para praticar: [laboratório](laboratorios/01-entidades-estado-acoes-laboratorio.md) e [ficha de exercícios](exercicios/01-entidades-estado-acoes-exercicios.md).
+Usa o Python do 10.º ano: a atribuição, as funções com `return` e as condições com `and`. Para o rever, tens o [diagnóstico](../avaliacoes/diagnostico-inicial.md) e a [ficha de recuperação](exercicios/bridge-raciocinio.md), sem entrega. Para praticar: [laboratório](laboratorios/01-entidades-estado-acoes-laboratorio.md) e [ficha de exercícios](exercicios/01-entidades-estado-acoes-exercicios.md).
 
 ## Neste guia
 
-1. [Parte 1: A informação e as operações de um artigo](#parte-1-a-informação-e-as-operações-de-um-artigo)
+1. [Parte 1: A informação e as operações de um item](#parte-1-a-informação-e-as-operações-de-um-item)
 2. [Parte 2: Duas maneiras de organizar um programa](#parte-2-duas-maneiras-de-organizar-um-programa)
 3. [Exemplo guiado: seguir os valores passo a passo](#exemplo-guiado-seguir-os-valores-passo-a-passo)
 
-## Parte 1: A informação e as operações de um artigo
+## Parte 1: A informação e as operações de um item
 
-Imagina que és responsável pelos materiais de uma sala de aula. No armário há cadernos, pastas e canetas. Durante a semana, umas unidades saem do armário, porque são usadas, e outras entram, porque chegou material novo. Quando alguém pergunta "ainda temos pastas?", queres responder sem abrir o armário e contar tudo outra vez.
+O exemplo das aulas é o inventário de um jogador no Minecraft: o que ele leva consigo, como flechas, tochas e pão. Cada vez que dispara o arco, sai uma flecha. Quando fabrica tochas, entram mais. Para o jogo mostrar quantas restam, um programa tem de manter um registo certo do que há.
 
-Para isso faz-se um inventário, isto é, um registo dos materiais, e mais tarde um programa que o mantém. Antes de escrever o programa, há duas escolhas a fazer: que informação se guarda sobre cada material, e que operações fazem sentido sobre essa informação.
+Antes de escrever esse programa, há duas escolhas a fazer: que informação se guarda sobre cada coisa, e que operações fazem sentido sobre essa informação.
 
 ### A informação que interessa guardar
 
-A ficha de um material pode ter este aspeto:
+Cada tipo de coisa do inventário, como a flecha ou a tocha, é um **item**. Cada item tem uma ficha, com o que se guarda sobre ele, e o registo é o conjunto das fichas. A da flecha pode ser esta:
 
 | Informação | O que guardámos |
 | --- | --- |
 | Código | A01 |
-| Nome | Caderno |
+| Nome | Flecha |
 | Quantidade | 6 |
 
-Cada linha serve para uma coisa diferente. O código identifica o material: nunca se repete, e por isso distingue-o de todos os outros, mesmo que haja nomes parecidos, como "Caderno" e "Caderno quadriculado". Na escola passa-se o mesmo contigo: pode haver dois alunos com o mesmo nome, mas não com o mesmo número.
+O código identifica o item e nunca se repete, mesmo que haja nomes parecidos. Na escola é igual: pode haver dois alunos com o mesmo nome, mas não com o mesmo número. O nome serve as pessoas, a quem o A01 não diz nada. A quantidade diz quantas unidades há agora, e é a informação que mais muda.
 
-O nome serve as pessoas. O código A01 não diz nada a quem abre o armário, e a palavra "Caderno" diz. A quantidade diz quantas unidades há neste momento, e é a informação que mais muda.
+Há seis flechas, mas uma só ficha, com o número 6 lá dentro. Se o jogador fabricar mais quatro, não se criam fichas novas: muda-se o 6 para 10.
 
-No inventário, chama-se **artigo** a cada tipo de material, como "Caderno" ou "Pasta", e cada artigo tem uma ficha, que é uma linha do registo. A ficha A01 é a do artigo "Caderno", de que há seis unidades. Não há seis fichas, uma por caderno: há uma ficha, com o número 6 lá dentro. Se chegarem mais quatro cadernos, não se criam fichas novas. Muda-se o 6 para 10.
-
-Esta é uma escolha de **representação**: decidir o que um programa guarda sobre um problema, e o que deixa de fora. Para acompanhar cada portátil da escola, com o número de série e o nome de quem o requisitou, era precisa uma ficha por portátil. Com os cadernos não faz sentido, porque ninguém quer saber qual dos seis foi usado, só quantos restam.
+Escolher o que um programa guarda sobre um problema, e o que deixa de fora, é escolher uma **representação**. As flechas são todas iguais, e basta saber quantas restam. Com as espadas não bastava: cada uma gasta-se com o uso, e o jogo tem de saber quanto falta a cada uma para se partir. Aí, era precisa uma ficha por espada.
 
 ### Entidade: aquilo que escolhemos representar
 
-No inventário da sala, o programa precisa do código, do nome e da quantidade de cada artigo. A parede e o quadro também existem, mas nenhuma pergunta do inventário precisa deles. Chama-se **entidade** a cada coisa sobre a qual o programa precisa de guardar informação: o artigo é uma entidade, e a parede não. Existir não chega para entrar no programa.
+Uma **entidade** é uma coisa sobre a qual o programa precisa de guardar informação. No inventário, o item é uma entidade. As árvores e os monstros também existem no jogo, mas nenhuma pergunta do inventário precisa deles. Existir não chega para entrar no programa. (Nos comandos do Minecraft, "entidade" quer dizer outra coisa. Aqui, a palavra tem o sentido da programação.)
 
-Uma entidade também pode ser uma coisa em que não se toca, como uma reserva de sala, uma tarefa por fazer ou uma encomenda. Uma encomenda é um pedido de compra feito a uma loja. Na caixa que chega pega-se, mas na encomenda não, e mesmo assim ela tem informação própria: a data em que foi feita e o que se encomendou.
+O que decide é a pergunta a que o programa tem de responder. Por isso, a mesma coisa pode ser entidade num programa e não ser noutro. No que desenha o mapa do jogo, as árvores já são entidades, porque é preciso saber onde está cada uma.
 
-O que decide é a pergunta a que o programa tem de responder. Por isso, a mesma coisa pode ser entidade num problema e não ser noutro. Num programa para a biblioteca da escola, as entidades seriam os livros, os leitores e os empréstimos. As estantes só entravam se o programa tivesse de dizer em que estante está cada livro.
+Uma entidade também pode ser uma coisa em que não se toca. Uma mensagem de um grupo de amigos é um exemplo: tem quem a enviou, a hora e o texto.
 
-O inventário da sala tem duas entidades: os artigos e o próprio inventário, que guarda os artigos todos e não deixa haver dois com o mesmo código.
+Um programa de inventário tem dois tipos de entidades. Uns são os itens, como a flecha e a tocha. O outro é o próprio inventário, que guarda os itens todos e não deixa haver dois com o mesmo código.
 
 ### Estado: como está a informação neste momento
 
-A ficha A01 diz que há 6 cadernos, e depois de alguém retirar 2 passa a dizer 4. Chama-se **estado** ao conjunto dos valores de uma entidade num certo momento. O estado é como uma fotografia: mostra como as coisas estão agora, e daqui a cinco minutos pode ser outra.
+O **estado** de uma entidade é o conjunto dos valores que ela tem num certo momento. Quando o jogador dispara 2 flechas, o estado da ficha A01 muda:
 
 | Informação | Antes de retirar | Depois de retirar 2 |
 | --- | --- | --- |
 | Código | A01 | A01 |
-| Nome | Caderno | Caderno |
+| Nome | Flecha | Flecha |
 | Quantidade | 6 | 4 |
 
-O estado mudou, mas o artigo continua a ser o A01, e não passou a ser outro material. A **identidade** é o que faz dele o mesmo artigo, mesmo quando o estado muda, e no inventário é o código que a mostra. No futebol é igual: o marcador está 1-0 ao intervalo e 2-1 no fim, e o jogo é o mesmo. O marcador mostra o estado do jogo.
+O estado mudou, mas o item é o mesmo, o A01. A **identidade** é o que faz dele o mesmo item, mesmo quando o estado muda, e no inventário é o código que a mostra. No futebol é igual: o marcador está 1-0 ao intervalo e 2-1 no fim, e o jogo é o mesmo.
 
 ### Comportamento: o que podemos pedir que aconteça
 
-Guardar dados não chega, porque um inventário serve para ser consultado e atualizado. A um artigo faz sentido pedir três coisas: consultar a quantidade, adicionar unidades quando chega material e retirar unidades quando o material é usado. Cada uma destas ações é uma **operação**. O conjunto das operações que se podem pedir a uma entidade é o seu **comportamento**.
+Uma **operação** é uma ação que se pode pedir a uma entidade. A um item faz sentido pedir três: consultar a quantidade, adicionar unidades e retirar unidades. O conjunto das operações de uma entidade é o seu **comportamento**.
 
-"Quantidade 6" descreve o estado, isto é, como as coisas estão. "Retirar 2" é um pedido: uma operação com o número de unidades, que pede que alguma coisa aconteça.
-
-Consultar também é uma operação, mas não muda a quantidade, tal como ver as horas não muda as horas. Há operações que só leem o estado e operações que o mudam, e muitos erros vêm de confundir as duas.
+"Quantidade 6" é estado, porque diz como as coisas estão. "Retirar 2" é um pedido, porque manda fazer uma operação. Para adicionar ou retirar, o pedido leva também o número de unidades.
 
 ```mermaid
 flowchart LR
-    adicionar["adicionar unidades"] -- "muda a quantidade" --> ficha["ficha A01<br>código A01<br>nome Caderno<br>quantidade 6"]
+    adicionar["adicionar unidades"] -- "muda a quantidade" --> ficha["ficha A01<br>código A01<br>nome Flecha<br>quantidade 6"]
     retirar["retirar unidades"] -- "muda a quantidade" --> ficha
     ficha -. "mostra a quantidade" .-> consultar["consultar a quantidade"]
 ```
 
-A consulta só lê: a quantidade vai da ficha para quem pergunta, e a ficha fica igual. As outras duas operações mudam a quantidade.
+Adicionar e retirar mudam o estado. Consultar só o lê, e a ficha fica igual, tal como ver as horas não muda as horas. Confundir as operações que leem com as que mudam é a causa de muitos erros.
 
-As operações dependem da informação que se guarda. "Pintar o artigo de azul" não é uma operação do inventário, porque não se guardam cores. E, se uma operação precisa de uma informação que não está na ficha, falta alguma coisa na ficha.
+As operações dependem da informação que se guarda. "Pintar a flecha de azul" não é uma operação deste inventário, porque a ficha não guarda cores. E, se uma operação precisa de uma informação que não está na ficha, falta alguma coisa na ficha.
 
 ### Uma operação tem de respeitar regras
 
-Com 6 cadernos, podes retirar 2. Não podes retirar 9, porque não há unidades que cheguem: a ficha ficaria com -3 cadernos, um número que não corresponde a nada no armário. O programa deve recusar o pedido, e recusar é não mexer. A quantidade fica em 6.
+Com 6 flechas, podes retirar 2, mas não 9: a ficha ficava com -3 flechas, o que não existe. O programa recusa o pedido, e recusar é não mexer. A quantidade continua em 6.
 
 Para saber quando aceitar e quando recusar, escrevem-se as regras que cada ficha tem de cumprir. O inventário tem três:
 
-1. Cada código identifica um único artigo.
-2. O nome do artigo está preenchido.
-3. A quantidade é um número inteiro **não negativo**.
+1. Cada código identifica um único item.
+2. O nome do item está preenchido.
+3. A quantidade é um número inteiro não negativo, isto é, 0 ou mais.
 
-Inteiro quer dizer sem parte decimal: não há quatro cadernos e meio. Não negativo quer dizer zero ou mais: 0, 1, 2, 3 e assim por diante. Ter zero unidades é um estado válido. O material esgotou, mas continua no inventário.
+Um pedido só é aceite se, depois dele, a ficha continuar a cumprir estas regras. O pedido tem ainda uma regra própria: o número de unidades a adicionar ou a retirar é um inteiro positivo, isto é, 1 ou mais. Retirar 0 não corresponde a nenhuma ação do jogador, e quase sempre é um engano no programa que o pediu. Adicionar nunca deixa a quantidade negativa, e por isso não tem máximo.
 
-Uma operação só é aceite se, depois dela, a ficha continuar a cumprir estas regras. Os pedidos têm ainda uma regra própria. O número de unidades de um pedido para adicionar ou para retirar tem de ser inteiro e **positivo**, isto é, 1 ou mais. Pedir para retirar 0 é recusado, porque não corresponde a nenhuma ação real e quase sempre é um engano de quem o fez.
-
-As duas regras do zero não se contradizem, porque respondem a perguntas diferentes: "este estado é válido?" e "este pedido é válido?". Com 6 unidades:
+"Este estado é válido?" e "este pedido é válido?" são duas perguntas diferentes, e o zero tem uma resposta em cada uma. Com 6 unidades:
 
 | Pedido | O que decide | O que acontece |
 | --- | --- | --- |
 | Retirar 6 | 6 é positivo e não passa de 6 | Aceite: fica 0, que é um estado válido |
 | Retirar 0 | 0 não é positivo | Recusado: fica 6 |
-| Retirar 9 | 9 passa de 6, e a quantidade ficaria negativa | Recusado: fica 6 |
+| Retirar 9 | 9 passa de 6, e a quantidade ficava negativa | Recusado: fica 6 |
 
-O zero da primeira linha é o do estado, e é válido. O da segunda é o do pedido, e não é.
+O zero da primeira linha é o do estado, e é válido. O da segunda é o do pedido, e não é. No Minecraft, um item que chega a 0 desaparece do inventário. No nosso programa a ficha continua lá, com a quantidade 0.
 
 ## Parte 2: Duas maneiras de organizar um programa
 
-Agora a ficha A01 passa para um programa em Python, escrito da maneira que já conheces. No fim, vês o que muda na outra maneira, ainda sem código.
-
-Uma maneira de pensar e de organizar um programa chama-se um **paradigma de programação**. Um paradigma não é uma linguagem: em Python, por exemplo, pode escrever-se em mais do que um. É como arrumar um armário com os materiais numa prateleira e as ferramentas noutra, ou com cada material numa caixa, junto das ferramentas que servem para ele. As coisas são as mesmas, e muda a maneira de as arrumar.
+Uma maneira de pensar e de organizar um programa é um **paradigma de programação**. Não é uma linguagem: em Python podes usar mais do que um. Nesta parte, a ficha A01 passa para um programa no paradigma que já conheces, e no fim vês o que muda noutro.
 
 ### A maneira habitual nos primeiros programas: programação estruturada
 
-Nos primeiros programas, os dados ficam em variáveis, e as operações são funções que recebem dados e devolvem resultados. O programa é uma sequência de passos, e as condições e os ciclos decidem que passos se executam. Esta maneira de organizar chama-se **programação estruturada**.
+Na **programação estruturada**, os dados ficam em variáveis, e as operações são funções que recebem dados e devolvem resultados. O programa é uma sequência de passos, com condições e ciclos. É assim que tens programado até agora.
 
-Este programa guarda assim a ficha A01 e faz dois pedidos ao caderno: retirar 2 e, a seguir, retirar 5. Para o experimentares, guarda-o num ficheiro `.py` e executa-o no editor das aulas, com o Python 3.10 ou mais recente.
+Este programa guarda a ficha A01 e faz dois pedidos: retirar 2 e, a seguir, retirar 5. Para o experimentares, usa o Python 3.10 ou mais recente.
 
 ```python
-# inventario.py: o artigo A01 e uma função que retira unidades de uma quantidade.
+# inventario.py: o item A01 e uma função que retira unidades de uma quantidade.
 
 
 def retirar(quantidade, unidades):
@@ -128,149 +120,131 @@ def retirar(quantidade, unidades):
     return quantidade
 
 
-# O artigo A01 fica guardado em três variáveis separadas.
-codigo_caderno = "A01"
-nome_caderno = "Caderno"
-quantidade_caderno = 6
+# O item A01 fica guardado em três variáveis separadas.
+codigo_flecha = "A01"
+nome_flecha = "Flecha"
+quantidade_flecha = 6
 
-quantidade_caderno = retirar(quantidade_caderno, 2)
-print(nome_caderno, quantidade_caderno)
+quantidade_flecha = retirar(quantidade_flecha, 2)
+print(nome_flecha, quantidade_flecha)
 
-quantidade_caderno = retirar(quantidade_caderno, 5)
-print(nome_caderno, quantidade_caderno)
+quantidade_flecha = retirar(quantidade_flecha, 5)
+print(nome_flecha, quantidade_flecha)
 ```
 
 O programa mostra:
 
 ```text
-Caderno 4
-Caderno 4
+Flecha 4
+Flecha 4
 ```
 
-Leitura guiada: o programa tem duas partes. A primeira, do `def` ao último `return`, define a função `retirar`, e as linhas indentadas (mais afastadas da margem) por baixo do `def` pertencem-lhe. Definir a função não a executa: só a deixa pronta para ser usada. A segunda parte guarda o caderno em três variáveis e faz os dois pedidos, e é aí que a função corre.
+O texto entre três aspas é uma **docstring** (do inglês, texto de documentação). Diz a quem lê o que a função faz e o que devolve, e neste módulo todas as funções levam uma.
 
-O texto entre três aspas, logo a seguir ao `def`, é uma **docstring** (do inglês, texto de documentação). Explica a pessoas o que a função faz e o que devolve. O Python não a trata como uma instrução, mas alguns editores, como o VS Code, mostram-na quando passas o rato por cima do nome da função. Neste módulo, cada função leva uma docstring, porque obriga quem a escreve a dizer o que a função promete.
+O `if` junta duas condições. A primeira, `unidades > 0`, é a regra do pedido. Sem ela, retirar -3 era aceite e juntava 3 flechas, porque 6 - (-3) dá 9. A segunda, `unidades <= quantidade`, garante que a quantidade não fica negativa. Nos dois pedidos, a função faz isto:
 
-A linha do `if` junta as duas condições de um pedido de retirada: `unidades > 0` é a regra dos pedidos, e `unidades <= quantidade` garante que a quantidade não fica negativa. O `and` (em português, "e") exige as duas. Na primeira chamada, a função recebe 6 e 2, as duas condições são verdadeiras, e o primeiro `return` devolve 4. A função termina aí, sem chegar à última linha. Na segunda chamada, recebe 4 e 5, e a condição é falsa, porque 5 passa de 4. O Python salta o primeiro `return`, e o segundo devolve o 4 que recebeu. Por isso aparece `Caderno 4` duas vezes.
+| Pedido | `quantidade` | `unidades` | `unidades > 0` | `unidades <= quantidade` | Devolve |
+| --- | ---: | ---: | --- | --- | ---: |
+| O primeiro | 6 | 2 | `True` | `True` | 4 |
+| O segundo | 4 | 5 | `True` | `False` | 4 |
+
+O segundo pedido chega quando já só há 4 flechas. É recusado, e a função devolve a quantidade que recebeu. Por isso aparece `Flecha 4` duas vezes.
 
 <details>
 <summary>Para ires mais longe: o que a função retirar ainda não faz</summary>
 
-A função tem duas limitações. Quem a chama não fica a saber se o pedido foi recusado, porque recebe só um número. E não verifica se o pedido é inteiro, por isso aceitaria retirar 1.5 unidades. O Python escreve os números com parte decimal com um ponto, `1.5`, onde em português se escreve 1,5. As duas limitações resolvem-se no guia [Encapsulamento e contratos](03-encapsulamento-contratos.md).
+A função tem duas limitações. Quem a chama não fica a saber se o pedido foi recusado, porque recebe só um número. E não verifica se o pedido é inteiro: aceitava retirar 1.5 flechas. As duas limitações resolvem-se no guia [Encapsulamento e contratos](03-encapsulamento-contratos.md).
 
 </details>
 
 ### A função devolve um valor, e a atribuição guarda-o
 
-Na linha `quantidade_caderno = retirar(quantidade_caderno, 2)` acontecem duas coisas, e lê-se da direita para a esquerda. Primeiro, o Python chama a função com os valores 6 e 2, e a função devolve 4. Só depois a atribuição guarda esse 4 em `quantidade_caderno`. A função, sozinha, não muda a variável: recebe um número e devolve outro. Quem muda a variável é a atribuição.
+A linha `quantidade_flecha = retirar(quantidade_flecha, 2)` faz duas coisas, e lê-se da direita para a esquerda. Primeiro, a função recebe 6 e 2 e devolve 4. Só depois a atribuição guarda esse 4 em `quantidade_flecha`.
 
-```mermaid
-flowchart LR
-    antes["quantidade_caderno vale 6"] -- "entrega o 6" --> funcao["retirar(6, 2)"]
-    funcao -- "devolve 4" --> atribuicao["a atribuição guarda o 4"]
-    atribuicao --> depois["quantidade_caderno vale 4"]
-```
-
-A variável entrega o seu valor, 6, à função, e continua com ele. A função devolve 4, e só a atribuição o guarda na variável.
-
-Se a linha fosse só `retirar(quantidade_caderno, 2)`, sem `quantidade_caderno =` à esquerda, que valor ficava na variável? Ficava 6. A função recebia 6 e 2 e devolvia 4, mas esse 4 não ia para lado nenhum e perdia-se. Não aparece nenhuma mensagem de erro, porque para o Python chamar uma função e não guardar o resultado é uma instrução como outra qualquer. O pedido era verificado e a conta era feita, mas a ficha não mudava.
+A função, sozinha, não muda a variável: recebe dois números e devolve um. Se a linha fosse só `retirar(quantidade_flecha, 2)`, o 4 perdia-se, e a variável continuava com 6. Não aparecia nenhum erro, porque chamar uma função sem guardar o que ela devolve é uma instrução válida.
 
 ### O problema das variáveis soltas
 
-Agora o programa ganha o artigo A02, "Pasta", com 2 unidades, e tem um engano pequeno, do género que acontece a toda a gente.
+Agora o programa ganha o item A02, a tocha, com 2 unidades, e tem um engano pequeno num pedido. A função é a mesma. Estas linhas ficam no lugar das que estavam por baixo dela:
 
-```python
-# inventario.py: o caderno e a pasta, cada um guardado em três variáveis soltas.
+```python partial
+codigo_flecha = "A01"
+nome_flecha = "Flecha"
+quantidade_flecha = 6
 
+codigo_tocha = "A02"
+nome_tocha = "Tocha"
+quantidade_tocha = 2
 
-def retirar(quantidade, unidades):
-    """Devolve a quantidade que fica depois de um pedido de retirada.
+# Queríamos retirar 1 tocha, mas escrevemos a variável da flecha no pedido.
+quantidade_tocha = retirar(quantidade_flecha, 1)
 
-    Se o pedido for possível, devolve a quantidade menos as unidades pedidas.
-    Se não for possível, devolve a quantidade que recebeu, sem mudanças.
-    """
-    if unidades > 0 and unidades <= quantidade:
-        return quantidade - unidades
-    return quantidade
-
-
-codigo_caderno = "A01"
-nome_caderno = "Caderno"
-quantidade_caderno = 6
-
-codigo_pasta = "A02"
-nome_pasta = "Pasta"
-quantidade_pasta = 2
-
-# Queríamos retirar 1 pasta, mas escrevemos a variável do caderno no pedido.
-quantidade_pasta = retirar(quantidade_caderno, 1)
-
-print(nome_caderno, quantidade_caderno)
-print(nome_pasta, quantidade_pasta)
+print(nome_flecha, quantidade_flecha)
+print(nome_tocha, quantidade_tocha)
 ```
 
-A pasta tinha 2 unidades, e o pedido era para retirar 1. Com quantas fica? Segue os valores que a linha do pedido usa de facto, e não o que o comentário diz que se queria.
+O programa mostra:
 
 ```text
-Caderno 6
-Pasta 5
+Flecha 6
+Tocha 5
 ```
 
-A pasta ficou com 5, e não apareceu nenhuma mensagem de erro. O diagrama segue o engano:
+Havia 2 tochas, o pedido era para retirar 1, e ficaram 5. Não apareceu nenhuma mensagem de erro. O diagrama segue o engano:
 
 ```mermaid
 flowchart LR
-    cc["codigo_caderno<br>A01"]
-    nc["nome_caderno<br>Caderno"]
-    qc["quantidade_caderno<br>6"]
-    cp["codigo_pasta<br>A02"]
-    npa["nome_pasta<br>Pasta"]
-    qp["quantidade_pasta<br>era 2, fica 5"]
-    qc -- "entrega o 6" --> f["retirar(6, 1)"]
-    f -- "devolve 5" --> qp
+    cf["codigo_flecha<br>A01"]
+    nf["nome_flecha<br>Flecha"]
+    qf["quantidade_flecha<br>6"]
+    ct["codigo_tocha<br>A02"]
+    nt["nome_tocha<br>Tocha"]
+    qt["quantidade_tocha<br>era 2, fica 5"]
+    qf -- "entrega o 6" --> f["retirar(6, 1)"]
+    f -- "devolve 5" --> qt
 ```
 
-A quantidade do caderno, 6, entrou na função, e o resultado, 6 - 1, foi parar à variável da pasta. Cada instrução fez o que estava escrito.
+A quantidade da flecha entrou na função, e o resultado foi parar à variável da tocha. O Python fez o que estava escrito.
 
-Para o Python, as seis variáveis são caixas soltas. A ligação entre `codigo_pasta`, `nome_pasta` e `quantidade_pasta` só existe nos nomes que lhes demos. O programa não sabe que as três descrevem a mesma pasta, nem que `quantidade_caderno` é de outro artigo. A função `retirar` também não sabe nada de artigos: recebe dois números e devolve um terceiro. Chamam-se **variáveis soltas** a estas variáveis, que guardam cada uma um pedaço de um artigo, sem nada no programa que as ligue às outras.
+Para ele, as seis variáveis não têm nada a ver umas com as outras. A ligação entre `codigo_tocha`, `nome_tocha` e `quantidade_tocha` só existe nos nomes que lhes demos. Chama-se **variáveis soltas** a estas variáveis, que guardam cada uma um pedaço de um item, sem nada no programa que as ligue. A função também não sabe nada de itens, porque só recebe números.
 
-Com dois artigos já são seis variáveis, e com cinquenta seriam cento e cinquenta. Cada pedido teria de levar a variável certa, escrita à mão, e nada no programa ajudava a dar por uma troca.
+Com dois itens já são seis variáveis. O inventário do Minecraft tem 36 espaços, e com um item em cada um eram 108. Cada pedido tinha de levar a variável certa, escrita à mão, e nada no programa ajudava a dar por uma troca. Uma lista por item, como `["A02", "Tocha", 2]`, juntava os dados. Mas nada dizia o que é cada posição, e as operações continuavam fora dela.
 
 ### A outra maneira: programação orientada a objetos
 
-Na **programação orientada a objetos**, os dados de um artigo e as operações sobre ele ficam juntos. O código, o nome e a quantidade do caderno ficam num **objeto**, e esse objeto sabe consultar, adicionar e retirar. Também se diz programação orientada por objetos, e abrevia-se POO. Em vez de "chama a função `retirar` com a quantidade do caderno", passa a dizer-se "pede ao caderno que retire 2".
+Na **programação orientada a objetos** (POO), os dados de um item e as operações sobre ele ficam juntos, num **objeto**. O objeto da flecha guarda o código, o nome e a quantidade, e sabe consultar, adicionar e retirar. Em vez de "chama a função `retirar` com a quantidade da flecha", diz-se "pede à flecha que retire 2".
 
 ```mermaid
 flowchart LR
-    pedido["pede à pasta que retire 1"] --> pasta
-    subgraph caderno["objeto caderno"]
+    pedido["pede à tocha que retire 1"] --> tocha
+    subgraph flecha["objeto flecha"]
         direction TB
-        dc["guarda: código A01, nome Caderno, quantidade 6"] ~~~ oc["sabe: consultar, adicionar, retirar"]
+        df["guarda: código A01, nome Flecha, quantidade 6"] ~~~ of["sabe: consultar, adicionar, retirar"]
     end
-    subgraph pasta["objeto pasta"]
+    subgraph tocha["objeto tocha"]
         direction TB
-        dp["guarda: código A02, nome Pasta, quantidade 2, fica 1"] ~~~ op["sabe: consultar, adicionar, retirar"]
+        dt["guarda: código A02, nome Tocha, quantidade 2, fica 1"] ~~~ ot["sabe: consultar, adicionar, retirar"]
     end
 ```
 
-Cada objeto junta os seus dados e as suas operações, e um pedido só mexe na quantidade do objeto a quem é feito. A pasta fica com 1, e o caderno continua com 6. Já não se pode entregar a quantidade de um artigo a outro, porque cada objeto só mexe na sua. Ainda se pode pedir ao artigo errado, mas lê-se logo: "pede ao caderno", quando se queria a pasta.
+Um pedido só mexe na quantidade do objeto a quem é feito: a tocha fica com 1, e a flecha continua com 6. Ainda se pode pedir ao item errado, mas lê-se logo: "pede à flecha", quando se queria a tocha.
 
 As ideias da Parte 1 têm um nome próprio em programação orientada a objetos:
 
 | Ideia deste guia | Nome em programação orientada a objetos | Onde volta |
 | --- | --- | --- |
-| Entidade, como o artigo | Objeto | [Guia 02](02-objetos-classes-instancias.md) |
-| Estado: código, nome e quantidade | Atributos do objeto, os valores que ele guarda | [Guia 02](02-objetos-classes-instancias.md) |
+| Entidade, como o item | Objeto | [Guia 02](02-objetos-classes-instancias.md) |
+| Informação da ficha: código, nome e quantidade | Atributos do objeto; os valores deles são o estado | [Guia 02](02-objetos-classes-instancias.md) |
 | Comportamento: consultar, adicionar, retirar | Métodos do objeto, as operações que ele sabe fazer | Guias [02](02-objetos-classes-instancias.md) e [03](03-encapsulamento-contratos.md) |
 | Regras: quantidade inteira não negativa | Proteção do estado do objeto | [Guia 03](03-encapsulamento-contratos.md) |
 
-A programação orientada a objetos não deita fora o que já sabes. As variáveis, as condições, os ciclos e as funções continuam, e muitas das funções passam a estar arrumadas junto dos dados a que dizem respeito. A programação estruturada também não está errada: para um cálculo pequeno, uma função solta é muitas vezes o mais simples. A POO ajuda quando há muitas entidades, cada uma com o seu estado e as suas regras, como num inventário.
+A POO não deita fora o que já sabes. As variáveis, as condições, os ciclos e as funções continuam, e muitas das funções passam a estar junto dos dados a que dizem respeito. A programação estruturada também não está errada: para um cálculo pequeno, uma função solta é muitas vezes o mais simples. A POO ajuda quando há muitas entidades, cada uma com o seu estado e as suas regras, como num inventário.
 
 ## Exemplo guiado: seguir os valores passo a passo
 
-O problema: o artigo A01 tem 6 unidades e recebe três pedidos, por esta ordem: consultar a quantidade, retirar 2 e retirar 5. Depois de cada pedido, queremos saber o que aconteceu e com quantas unidades ficou a ficha.
+O problema: o item A01 tem 6 unidades e recebe quatro pedidos, por esta ordem: consultar a quantidade, retirar 2, retirar 5 e adicionar 3. O que acontece a cada pedido, e com quantas unidades fica a ficha?
 
-O raciocínio faz-se numa tabela, com uma linha por pedido. Em cada linha, verificam-se as regras antes de mexer na ficha.
+O raciocínio faz-se num **traço**, uma tabela que regista o que acontece em cada passo, com o estado depois de cada um. Em cada linha, verificam-se as regras antes de mexer na ficha.
 
 | Passo | Pedido | O que acontece | Quantidade depois |
 | --- | --- | --- | ---: |
@@ -278,68 +252,54 @@ O raciocínio faz-se numa tabela, com uma linha por pedido. Em cada linha, verif
 | 1 | Consultar | Respondemos que existem 6; a ficha não muda | 6 |
 | 2 | Retirar 2 | 2 é um inteiro positivo e não passa de 6; fazemos 6 - 2 | 4 |
 | 3 | Retirar 5 | 5 é um inteiro positivo, mas só existem 4; o pedido é recusado | 4 |
+| 4 | Adicionar 3 | 3 é um inteiro positivo; fazemos 4 + 3 | 7 |
 
-A linha de início regista o ponto de partida, sem o qual não se saberia de onde parte o passo 1. No passo 1, a consulta não muda a ficha, e o 6 repetido diz isso mesmo: houve uma operação, e o estado ficou igual.
+A linha de início diz de onde parte o passo 1. No passo 1 houve uma operação, mas o estado ficou igual, porque consultar só lê.
 
-No passo 2, as regras verificam-se antes da conta: 2 é positivo e não passa de 6. Só depois se faz 6 - 2 e se escreve 4 na ficha.
+O passo 3 já não parte de 6, parte de 4: cada linha começa na quantidade deixada pela anterior. Como 5 passa de 4, o pedido é recusado, e a ficha fica com 4. Recusar não é pôr a ficha a zero nem apagá-la.
 
-No passo 3, o ponto de partida já não é 6, é 4, porque cada linha começa na quantidade deixada pela anterior. Como 5 é maior do que 4, o pedido é recusado, e a ficha fica com 4. Recusar não é pôr a ficha a zero nem apagá-la. É não mexer.
+O resultado: a ficha acaba com 7 unidades, e só o pedido de 5 foi recusado. Os passos 2 e 3 são os dois pedidos do primeiro programa da Parte 2, que mostrou `Flecha 4` duas vezes.
 
-O resultado: a ficha acaba com 4 unidades, e só o último pedido foi recusado. Uma tabela assim chama-se um **traço**: regista o que acontece em cada passo de uma sequência de instruções, com o estado depois de cada um. Serve para perceber o que um programa faz e, sobretudo, para encontrar erros. Obriga a olhar para o estado antes e depois de cada instrução, e não só para o resultado final.
-
-Para confirmar o traço, compara-o com o primeiro programa de [A maneira habitual nos primeiros programas: programação estruturada](#a-maneira-habitual-nos-primeiros-programas-programação-estruturada). O programa faz os pedidos dos passos 2 e 3 e mostra `Caderno 4` duas vezes, as quantidades da última coluna nesses passos. As 6 unidades do início estão na linha `quantidade_caderno = 6`, e a consulta do passo 1 não tem linha no programa.
+Um traço serve para perceber o que um programa faz e, sobretudo, para encontrar erros. Obriga a olhar para o estado antes e depois de cada instrução, e não só para o resultado final.
 
 ## Erros frequentes
 
 ### Guardar na ficha o que nenhuma pergunta usa
 
-A ficha tem informação de que o programa nunca precisa, como a cor de um caderno ou a das paredes da sala. Acontece porque, ao princípio, se quer representar tudo o que existe na situação. A ficha fica maior, e o programa mais difícil de escrever e de corrigir, sem responder a nenhuma pergunta nova. Para cada informação, pergunta a que pergunta do programa responde e que operação a usa. Se a resposta for "nenhuma", tira-a da ficha.
+A ficha tem informação de que o programa nunca precisa, como a cor da flecha. Acontece porque, ao princípio, se quer representar tudo o que existe. A ficha fica maior, e o programa mais difícil de escrever, sem responder a nenhuma pergunta nova. Para cada informação, procura a pergunta ou a operação que a usa. Se não houver nenhuma, tira-a.
 
 ### Criar uma ficha nova quando a quantidade muda
 
-Depois de um pedido, aparece no registo outra linha para o mesmo material, como "A01, Caderno, 4" por baixo de "A01, Caderno, 6". Acontece quando se confunde uma mudança de estado com uma coisa nova. Ao fim de um mês haveria dezenas de linhas para o mesmo caderno, e ninguém saberia qual estava certa. Muda o valor na ficha que já existe: o código continua a identificar o mesmo artigo, e só a quantidade muda.
+Depois de um pedido, aparece no registo "A01, Flecha, 4" por baixo de "A01, Flecha, 6". Acontece quando se confunde uma mudança de estado com uma coisa nova. Ao fim de uma tarde de jogo haveria dezenas de linhas para a mesma flecha, e ninguém saberia qual estava certa. Muda o valor na ficha que já existe.
 
 ### Começar cada linha do traço na quantidade inicial
 
-No traço do exemplo guiado, o pedido de 5 aparece aceite, com a conta 6 - 5 e a quantidade 1. Acontece quando se volta à quantidade do início em cada linha, como se cada pedido fosse o primeiro. Antes do pedido de 5 já só há 4, porque cada linha parte da quantidade deixada pela de cima. Refaz o traço linha a linha, e começa cada uma no número com que a anterior acabou.
+Num traço com este erro, o pedido de 5 do exemplo guiado aparecia aceite, com a conta 6 - 5 e a quantidade 1. Acontece quando se volta à quantidade do início em cada linha, como se cada pedido fosse o primeiro. Começa cada linha no número com que a anterior acabou.
 
 ### `NameError: name 'retirar' is not defined`
 
-Ao executar, aparece uma mensagem de erro que acaba nesta linha. Se copiares o primeiro programa só a partir do comentário do artigo A01, sem a função, o Python mostra:
-
-```text
-Traceback (most recent call last):
-  File ".../inventario.py", line 6, in <module>
-    quantidade_caderno = retirar(quantidade_caderno, 2)
-                         ^^^^^^^
-NameError: name 'retirar' is not defined
-```
-
-A primeira linha anuncia o rasto do erro (em inglês, *traceback*). A segunda diz o ficheiro e a linha onde o Python parou, e no lugar dos três pontos aparece a pasta do teu ficheiro. A terceira mostra essa linha. Nas versões recentes do Python, os `^` apontam o nome que ele não conhece. A última explica o erro: `NameError` quer dizer erro de nome, e o nome `retirar` não está definido.
-
-Acontece quando se copia só uma parte do programa, sem a função, ou quando a função fica escrita depois das linhas que a usam. O Python executa o ficheiro de cima para baixo, e, quando chega à chamada, ainda não conhece a função. Copia o programa completo, com a função no início, antes de todas as chamadas.
+O programa para na primeira linha que usa a `retirar`. Acontece quando se copia só uma parte do programa, sem a função, ou quando ela fica escrita depois das linhas que a usam. O Python executa o ficheiro de cima para baixo, e por isso a função tem de estar antes de todas as chamadas.
 
 ## Palavras novas deste guia
 
-- Artigo: cada tipo de material do inventário, com o código, o nome e a quantidade.
+- Item: cada tipo de coisa do inventário, com o código, o nome e a quantidade.
 - Representação: a escolha do que um programa guarda sobre um problema, e do que deixa de fora.
-- Entidade: uma coisa sobre a qual o programa precisa de guardar informação, como um artigo ou uma encomenda.
-- Estado: o conjunto dos valores de uma entidade num certo momento, como uma fotografia.
-- Identidade: o que faz de um artigo o mesmo artigo, mesmo quando o estado muda; no inventário, é o código que a mostra.
+- Entidade: uma coisa sobre a qual o programa precisa de guardar informação, como um item ou uma mensagem.
+- Estado: o conjunto dos valores de uma entidade num certo momento.
+- Identidade: o que faz de um item o mesmo item, mesmo quando o estado muda; no inventário, é o código que a mostra.
 - Operação: uma ação que se pode pedir a uma entidade, como consultar, adicionar ou retirar.
+- Pedido: manda fazer uma operação num certo momento, como "retirar 2".
 - Comportamento: o conjunto das operações que se podem pedir a uma entidade.
-- Não negativo: zero ou mais.
-- Positivo: maior do que zero, isto é, 1 ou mais, num número inteiro.
 - Paradigma de programação: uma maneira de pensar e de organizar um programa; não é uma linguagem.
 - Programação estruturada: a maneira de organizar em que os dados ficam em variáveis e as operações são funções.
-- Docstring (do inglês, texto de documentação): o texto entre três aspas, logo a seguir ao `def`, que explica a pessoas o que a função faz e o que devolve.
-- Variáveis soltas: variáveis que guardam cada uma um pedaço de um artigo, sem nada no programa que as ligue às outras.
+- Docstring (do inglês, texto de documentação): o texto entre três aspas, logo a seguir ao `def`, que diz o que a função faz e o que devolve.
+- Variáveis soltas: variáveis que guardam cada uma um pedaço de um item, sem nada no programa que as ligue às outras.
 - Programação orientada a objetos (POO): a maneira de organizar em que os dados de cada entidade e as operações sobre eles ficam juntos, num objeto.
-- Objeto: junta os dados de uma entidade e as operações sobre ela; o objeto caderno guarda o código, o nome e a quantidade, e sabe consultar, adicionar e retirar.
-- Traço: a tabela que regista o que acontece em cada passo de uma sequência de instruções, com o estado depois de cada um.
+- Objeto: junta os dados de uma entidade e as operações sobre ela.
+- Traço: a tabela que regista o que acontece em cada passo, com o estado depois de cada um.
 
 ## O que vem a seguir
 
-No tema seguinte, [Objetos, classes e instâncias](02-objetos-classes-instancias.md), o Python passa a juntar os dados e as operações de cada artigo num objeto.
+No tema seguinte, [Objetos, classes e instâncias](02-objetos-classes-instancias.md), o Python passa a juntar os dados e as operações de cada item num objeto.
 
 ![Rodapé](../imagens/rodape.png)
