@@ -15,13 +15,19 @@ Todas as páginas começam assim:
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Título do separador</title>
+    <link rel="stylesheet" href="estilos.css">
+    <script src="pagina.js" defer></script>
   </head>
   <body>
-    <h1>Título da página</h1>
-    <p>O primeiro parágrafo.</p>
+    <main>
+      <h1>Título da página</h1>
+      <p>O primeiro parágrafo.</p>
+    </main>
   </body>
 </html>
 ```
+
+Se a página não tiver CSS ou JavaScript, tira a linha do `<link>` ou a do `<script>`.
 
 - `<!doctype html>`: diz ao browser que a página usa o HTML atual. Vai sempre na primeira linha.
 - `<html>`: contém a página inteira. O `lang="pt-PT"` diz que a página está em português de Portugal.
@@ -29,7 +35,10 @@ Todas as páginas começam assim:
 - `<meta charset="utf-8">`: faz os acentos aparecerem bem. Não tem etiqueta de fecho.
 - `<meta name="viewport" ...>`: faz o telemóvel mostrar a página à largura do ecrã. Não tem etiqueta de fecho.
 - `<title>`: o texto que aparece no separador do browser.
+- `<link rel="stylesheet" href="estilos.css">`: carrega a folha de CSS. O `href` é o caminho do ficheiro. Não tem etiqueta de fecho.
+- `<script src="pagina.js" defer></script>`: carrega o JavaScript. O `src` é o caminho do ficheiro. O `defer` manda correr o script só depois de o browser ler a página toda. Leva sempre etiqueta de fecho, mesmo vazio.
 - `<body>`: contém tudo o que aparece na página.
+- `<main>`: contém o conteúdo principal.
 
 ## Texto
 
@@ -167,6 +176,66 @@ Atributos:
 - `src`: o caminho da imagem.
 - `alt`: o texto que diz o que a imagem mostra. Aparece se a imagem não carregar, e os leitores de ecrã leem-no em voz alta.
 - `width` e `height`: a largura e a altura da imagem, em píxeis.
+
+## Os controlos
+
+São as partes da página com que se interage. Os que o JavaScript usa levam um `id`, um nome único na página.
+
+### `<label>` e `<input>`
+
+O `<input>` é um campo, a caixa onde se escreve. O `<label>` é o rótulo, o texto que diz o que se escreve lá. O `<input>` não tem etiqueta de fecho.
+
+Exemplo:
+
+```html
+<label for="nome-jogador">Nome do jogador</label>
+<input id="nome-jogador" type="text">
+```
+
+Atributos:
+
+- `for`: no `<label>`, o `id` do campo a que o rótulo pertence. Têm de ser iguais, letra a letra. Clicar no rótulo põe o cursor no campo.
+- `type`: o tipo do campo. Com `type="text"`, aceita qualquer texto.
+- `value`: o texto com que o campo abre, se levar algum, como `value="Nia"`.
+
+### `<button>`
+
+Cria um botão. O texto entre as etiquetas é o que aparece nele.
+
+Exemplo:
+
+```html
+<button id="botao-entrar" type="button">Entrar no mundo</button>
+```
+
+Com `type="button"`, o botão só faz o que o JavaScript mandar.
+
+### `<output>`
+
+Marca o sítio onde a página mostra um resultado. Começa vazio, e o JavaScript escreve lá o texto.
+
+Exemplo:
+
+```html
+<output id="mensagem"></output>
+```
+
+### `<select>` e `<option>`
+
+O `<select>` cria um menu, que se abre com um clique. Cada `<option>` é uma opção. O menu leva um `<label>`, como o campo.
+
+Exemplo:
+
+```html
+<label for="dificuldade">Dificuldade</label>
+<select id="dificuldade">
+  <option value="facil">Fácil</option>
+  <option value="normal">Normal</option>
+  <option value="dificil">Difícil</option>
+</select>
+```
+
+O `value` de uma opção é o valor que o JavaScript recebe quando ela está escolhida, e o texto entre as etiquetas é o que se vê no menu. Ao abrir, fica escolhida a primeira.
 
 ## A estrutura da página
 
