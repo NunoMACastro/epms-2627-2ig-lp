@@ -1,8 +1,8 @@
 # 2-get-e-set.py: um set que verifica o valor, mas recusa só com um print.
 # Exemplo da aula do tema 03.
 
-class Artigo:
-    """Artigo do inventário, com um método get e um método set para a quantidade."""
+class Item:
+    """Item do inventário do jogo, com um método get e um método set para a quantidade."""
 
     def __init__(self, nome, quantidade):
         """Guarda o nome (texto) e a quantidade inicial (número), sem os verificar."""
@@ -25,13 +25,13 @@ class Artigo:
             self.quantidade = valor
 
 
-caderno = Artigo("Caderno", 6)
+flecha = Item("Flecha", 6)
 
 # Problema 1: o set recusa, mas quem o chamou não fica a saber.
-caderno.set_quantidade(-3)
+flecha.set_quantidade(-3)
 print("O programa continua como se nada fosse.")
-print("Quantidade:", caderno.get_quantidade())
+print("Quantidade:", flecha.get_quantidade())
 
 # Problema 2: nada obriga a usar o set.
-caderno.quantidade = -3
-print("Quantidade:", caderno.get_quantidade())
+flecha.quantidade = -3
+print("Quantidade:", flecha.get_quantidade())

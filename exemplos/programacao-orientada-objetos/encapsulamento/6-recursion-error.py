@@ -1,8 +1,8 @@
 # 6-recursion-error.py: um setter com um erro de propósito, que se chama a si próprio.
 # Exemplo da aula do tema 03. Acaba com um RecursionError, de propósito.
 
-class Artigo:
-    """Artigo do inventário, com uma propriedade quantidade mal escrita, de propósito."""
+class Item:
+    """Item do inventário do jogo, com uma propriedade quantidade mal escrita, de propósito."""
 
     def __init__(self, nome, quantidade):
         """Guarda o nome (texto) e a quantidade inicial, que passa pelo setter."""
@@ -23,4 +23,4 @@ class Artigo:
         self.quantidade = valor
 
 
-caderno = Artigo("Caderno", 6)
+flecha = Item("Flecha", 6)

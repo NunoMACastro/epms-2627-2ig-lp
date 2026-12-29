@@ -1,8 +1,8 @@
-# 1-o-problema.py: um artigo sem regras aceita quantidades impossíveis.
+# 1-o-problema.py: um item sem regras aceita quantidades impossíveis.
 # Exemplo da aula do tema 03. Acaba com uma mensagem de erro, de propósito.
 
-class Artigo:
-    """Artigo do inventário, só com nome e quantidade, ainda sem nenhuma regra."""
+class Item:
+    """Item do inventário do jogo, só com nome e quantidade, ainda sem nenhuma regra."""
 
     def __init__(self, nome, quantidade):
         """Guarda o nome (texto) e a quantidade inicial (número), sem os verificar."""
@@ -14,16 +14,16 @@ class Artigo:
         self.quantidade = self.quantidade - unidades
 
 
-caderno = Artigo("Caderno", 6)
+flecha = Item("Flecha", 6)
 
-caderno.retirar(9)
-print("Depois de retirar 9:", caderno.quantidade)
+flecha.retirar(9)
+print("Depois de retirar 9:", flecha.quantidade)
 
-caderno.quantidade = 2.5
-print("Depois de escrever 2.5:", caderno.quantidade)
+flecha.quantidade = 2.5
+print("Depois de escrever 2.5:", flecha.quantidade)
 
-caderno.quantidade = "muitos"
-print("Depois de escrever muitos:", caderno.quantidade)
+flecha.quantidade = "muitas"
+print("Depois de escrever muitas:", flecha.quantidade)
 
-# O erro só aparece aqui, mas a causa está mais acima, na linha que guardou "muitos".
-caderno.retirar(1)
+# O erro só aparece aqui, mas a causa está mais acima, na linha que guardou "muitas".
+flecha.retirar(1)

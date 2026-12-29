@@ -1,8 +1,8 @@
 # 3-raise.py: o atributo com sublinhado e um set que recusa a sério, com raise.
 # Exemplo da aula do tema 03. Acaba com uma mensagem de erro, de propósito.
 
-class Artigo:
-    """Artigo do inventário; a quantidade fica num atributo interno, _quantidade."""
+class Item:
+    """Item do inventário do jogo; a quantidade fica num atributo interno, _quantidade."""
 
     def __init__(self, nome, quantidade):
         """Guarda o nome (texto) e a quantidade inicial (número), sem os verificar."""
@@ -27,10 +27,10 @@ class Artigo:
         self._quantidade = valor
 
 
-caderno = Artigo("Caderno", 6)
+flecha = Item("Flecha", 6)
 
-caderno.set_quantidade(4)
-print("Quantidade:", caderno.get_quantidade())
+flecha.set_quantidade(4)
+print("Quantidade:", flecha.get_quantidade())
 
-caderno.set_quantidade(-3)
+flecha.set_quantidade(-3)
 print("Esta linha já não corre.")

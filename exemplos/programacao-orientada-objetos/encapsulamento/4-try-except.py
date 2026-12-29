@@ -1,8 +1,8 @@
 # 4-try-except.py: o programa apanha cada recusa com try e except, e continua.
 # Exemplo da aula do tema 03.
 
-class Artigo:
-    """Artigo do inventário; a quantidade fica num atributo interno, _quantidade."""
+class Item:
+    """Item do inventário do jogo; a quantidade fica num atributo interno, _quantidade."""
 
     def __init__(self, nome, quantidade):
         """Guarda o nome (texto) e a quantidade inicial (número), sem os verificar."""
@@ -25,13 +25,13 @@ class Artigo:
         self._quantidade = valor
 
 
-caderno = Artigo("Caderno", 6)
+flecha = Item("Flecha", 6)
 
 for valor in [4, -3, 2.5, 10]:
     try:
-        caderno.set_quantidade(valor)
+        flecha.set_quantidade(valor)
         print("Aceite:", valor)
     except ValueError as erro:
         print("Recusado:", valor, "->", erro)
 
-print("Quantidade no fim:", caderno.get_quantidade())
+print("Quantidade no fim:", flecha.get_quantidade())

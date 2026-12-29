@@ -2,17 +2,17 @@
 
 # Programas da aula do encapsulamento
 
-São sete programas curtos, mostrados na aula. Começam num artigo que aceita quantidades impossíveis e acabam na propriedade que as recusa. Os programas 6 e 7 mostram dois enganos frequentes nas propriedades. São mais curtos do que os do guia: o artigo tem só um nome e uma quantidade, e cada programa mostra uma ideia só. São usados no tema [03 Encapsulamento e contratos](../../../01-programacao-orientada-objetos/03-encapsulamento-contratos.md).
+São sete programas curtos, mostrados na aula. Começam num item que aceita quantidades impossíveis e acabam na propriedade que as recusa. Os programas 6 e 7 mostram dois enganos frequentes nas propriedades. São mais curtos do que os do guia: o item tem só um nome e uma quantidade, e cada programa mostra uma ideia só. São usados no tema [03 Encapsulamento e contratos](../../../01-programacao-orientada-objetos/03-encapsulamento-contratos.md).
 
-Nos sete, a regra que se quer garantir é a mesma: a quantidade de um artigo é um número inteiro, 0 ou mais. Os programas usam o que o guia do tema explica e, no programa 4, um `for` sobre uma lista, do 10.º ano.
+Nos sete, a regra que se quer garantir é a mesma: a quantidade de um item é um número inteiro, 0 ou mais. Os programas usam o que o guia do tema explica e, no programa 4, um `for` sobre uma lista, do 10.º ano.
 
 ## O que está nesta pasta
 
-- [`1-o-problema.py`](1-o-problema.py): sem regras, o artigo aceita -3, 2.5 e "muitos". O erro só aparece no último pedido do programa, longe da linha que o causou. No guia: [Nada impede uma quantidade impossível](../../../01-programacao-orientada-objetos/03-encapsulamento-contratos.md#nada-impede-uma-quantidade-impossível).
+- [`1-o-problema.py`](1-o-problema.py): sem regras, o item aceita -3, 2.5 e "muitas". O erro só aparece no último pedido do programa, longe da linha que o causou. No guia: [Nada impede uma quantidade impossível](../../../01-programacao-orientada-objetos/03-encapsulamento-contratos.md#nada-impede-uma-quantidade-impossível).
 - [`2-get-e-set.py`](2-get-e-set.py): um set que recusa com um `print`. Quem o chamou não fica a saber da recusa, e nada obriga a usar o set. No guia: [Um set que verifica, mas não obriga](../../../01-programacao-orientada-objetos/03-encapsulamento-contratos.md#um-set-que-verifica-mas-não-obriga).
 - [`3-raise.py`](3-raise.py): o atributo com sublinhado e o `raise`. A recusa faz parar o programa, com uma mensagem. No guia: [O sublinhado: um atributo privado por convenção](../../../01-programacao-orientada-objetos/03-encapsulamento-contratos.md#o-sublinhado-um-atributo-privado-por-convenção) e [Recusar a sério, com `raise`](../../../01-programacao-orientada-objetos/03-encapsulamento-contratos.md#recusar-a-sério-com-raise).
 - [`4-try-except.py`](4-try-except.py): o `try` e o `except`. Um `for` percorre uma lista de quatro valores, e o programa apanha cada recusa e continua. No guia: [Tratar a recusa com `try` e `except`](../../../01-programacao-orientada-objetos/03-encapsulamento-contratos.md#tratar-a-recusa-com-try-e-except).
-- [`5-propriedade.py`](5-propriedade.py): a propriedade a recusar valores, também quando o artigo é criado. No guia: [A propriedade `quantidade`](../../../01-programacao-orientada-objetos/03-encapsulamento-contratos.md#a-propriedade-quantidade) e [O construtor também passa pelo setter](../../../01-programacao-orientada-objetos/03-encapsulamento-contratos.md#o-construtor-também-passa-pelo-setter).
+- [`5-propriedade.py`](5-propriedade.py): a propriedade a recusar valores, também quando o item é criado. No guia: [A propriedade `quantidade`](../../../01-programacao-orientada-objetos/03-encapsulamento-contratos.md#a-propriedade-quantidade) e [O construtor também passa pelo setter](../../../01-programacao-orientada-objetos/03-encapsulamento-contratos.md#o-construtor-também-passa-pelo-setter).
 - [`6-recursion-error.py`](6-recursion-error.py): um engano de propósito. O setter guarda o valor em `self.quantidade`, sem o sublinhado. No guia, nos erros frequentes: [`RecursionError: maximum recursion depth exceeded`](../../../01-programacao-orientada-objetos/03-encapsulamento-contratos.md#recursionerror-maximum-recursion-depth-exceeded).
 - [`7-construtor-sem-setter.py`](7-construtor-sem-setter.py): o engano contrário, também de propósito. O construtor guarda em `self._quantidade` e salta a regra. No guia: [O construtor também passa pelo setter](../../../01-programacao-orientada-objetos/03-encapsulamento-contratos.md#o-construtor-também-passa-pelo-setter).
 
@@ -37,7 +37,7 @@ O que deves ver: os programas 2, 4, 5 e 7 acabam normalmente. Os programas 1, 3 
    ```text
    Depois de retirar 9: -3
    Depois de escrever 2.5: 2.5
-   Depois de escrever muitos: muitos
+   Depois de escrever muitas: muitas
    ```
 
    A última linha da mensagem é `TypeError: unsupported operand type(s) for -: 'str' and 'int'`.
@@ -69,12 +69,12 @@ O que deves ver: os programas 2, 4, 5 e 7 acabam normalmente. Os programas 1, 3 
    Quantidade: 4
    Recusado: A quantidade não pode ser negativa.
    Quantidade: 4
-   A caneta não chegou a ser criada: A quantidade não pode ser negativa.
+   O pão não chegou a ser criado: A quantidade não pode ser negativa.
    ```
 
 6. `6-recursion-error.py` não mostra nenhuma linha antes da mensagem de erro. Na mensagem, a linha `self.quantidade = valor` aparece várias vezes. Depois vem uma linha que começa por `[Previous line repeated` e diz quantas vezes mais se repetiu. A última linha é `RecursionError: maximum recursion depth exceeded`. No Python 3.9, acaba em `RecursionError: maximum recursion depth exceeded in comparison`.
 
-7. `7-construtor-sem-setter.py` mostra uma linha: `A caneta nasceu com: -5`.
+7. `7-construtor-sem-setter.py` mostra uma linha: `O pão nasceu com: -5`.
 
 ## Versões e compatibilidade
 

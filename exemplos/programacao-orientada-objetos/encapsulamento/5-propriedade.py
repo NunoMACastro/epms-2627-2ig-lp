@@ -1,8 +1,8 @@
-# 5-propriedade.py: a propriedade quantidade, que recusa valores, também ao criar o artigo.
+# 5-propriedade.py: a propriedade quantidade, que recusa valores, também ao criar o item.
 # Exemplo da aula do tema 03.
 
-class Artigo:
-    """Artigo do inventário; a quantidade é uma propriedade que recusa valores inválidos."""
+class Item:
+    """Item do inventário do jogo; a quantidade é uma propriedade que recusa valores inválidos."""
 
     def __init__(self, nome, quantidade):
         """Guarda o nome (texto) e a quantidade inicial, que passa pelo setter.
@@ -28,17 +28,17 @@ class Artigo:
         self._quantidade = valor
 
 
-caderno = Artigo("Caderno", 6)
-caderno.quantidade = 4
-print("Quantidade:", caderno.quantidade)
+flecha = Item("Flecha", 6)
+flecha.quantidade = 4
+print("Quantidade:", flecha.quantidade)
 
 try:
-    caderno.quantidade = -3
+    flecha.quantidade = -3
 except ValueError as erro:
     print("Recusado:", erro)
-print("Quantidade:", caderno.quantidade)
+print("Quantidade:", flecha.quantidade)
 
 try:
-    caneta = Artigo("Caneta", -5)
+    pao = Item("Pão", -5)
 except ValueError as erro:
-    print("A caneta não chegou a ser criada:", erro)
+    print("O pão não chegou a ser criado:", erro)

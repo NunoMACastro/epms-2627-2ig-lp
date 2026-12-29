@@ -1,8 +1,8 @@
 # 7-construtor-sem-setter.py: um construtor com um erro de propósito, que salta o setter.
 # Exemplo da aula do tema 03.
 
-class Artigo:
-    """Artigo do inventário, com um construtor mal escrito, de propósito."""
+class Item:
+    """Item do inventário do jogo, com um construtor mal escrito, de propósito."""
 
     def __init__(self, nome, quantidade):
         """Guarda o nome (texto) e a quantidade inicial, mas tem um erro de propósito."""
@@ -25,5 +25,5 @@ class Artigo:
         self._quantidade = valor
 
 
-caneta = Artigo("Caneta", -5)
-print("A caneta nasceu com:", caneta.quantidade)
+pao = Item("Pão", -5)
+print("O pão nasceu com:", pao.quantidade)
