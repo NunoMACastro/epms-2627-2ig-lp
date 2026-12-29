@@ -2,7 +2,7 @@
 
 # Ficha de exercícios: Herança e composição em JavaScript
 
-Praticas as classes derivadas, com `extends` e `super`, e as classes que guardam outros objetos e lhes passam os pedidos. Os exercícios 1 a 13 são obrigatórios. Trabalha numa pasta `ficha-04`, com um ficheiro de JavaScript por assunto. Cada classe e cada método que escreveres leva JSDoc. Para rever: o [guia do tema](../04-heranca-e-composicao.md) e o [laboratório](../laboratorios/04-heranca-e-composicao-laboratorio.md).
+Praticas as classes derivadas, com `extends` e `super`, e as classes que guardam outros objetos e lhes passam os pedidos. Os exercícios 1 a 14 são obrigatórios. Trabalha numa pasta `ficha-04`, com um ficheiro de JavaScript por assunto. Cada classe e cada método que escreveres leva JSDoc. Para rever: o [guia do tema](../04-heranca-e-composicao.md) e o [laboratório](../laboratorios/04-heranca-e-composicao-laboratorio.md).
 
 ## O cenário
 
@@ -170,7 +170,7 @@ Por onde passa a criação de uma arma, e a de uma peça rara? E como leem elas 
 
 </details>
 
-## Composição
+## Classes que guardam objetos
 
 ### Exercício 8: Ver mais tarde
 
@@ -196,9 +196,27 @@ Na consola, `verMaisTarde.descreverVideo("Montar um PC")` dá `'Montar um PC, 12
 
 Rever: [O inventário encontra o item e passa-lhe o pedido](../04-heranca-e-composicao.md#o-inventário-encontra-o-item-e-passa-lhe-o-pedido).
 
-### Exercício 11: A mochila
+### Exercício 11: O canal
 
-Queremos uma mochila que guarda o equipamento que a personagem encontra, até 10 kg no total. As peças já existem antes de entrarem na mochila.
+Quem tem um canal publica vídeos, e é o canal que os cria. No `videos.js`, escreve a classe `Canal`, que guarda os seus vídeos num array privado, `#videos`. Um canal nasce vazio, e tem dois métodos:
+
+- `publicar(titulo, minutos)` cria um vídeo, guarda-o e devolve a descrição dele;
+- `quantos()` devolve quantos vídeos o canal tem.
+
+A regra do título vazio já está escrita, e não se escreve outra vez. Um canal pode ter dois vídeos com o mesmo título. Cria um `canal` e experimenta na consola, pela ordem da tabela:
+
+| Na consola | O que deve dar |
+| --- | --- |
+| `canal.publicar("Fazer um bolo", 8)` | `'Fazer um bolo, 8 min'` |
+| `canal.publicar("Os anéis de Saturno", 20)` | `'Os anéis de Saturno, 20 min'` |
+| `canal.publicar("", 5)` | O erro do título vazio |
+| `canal.quantos()` | `2` |
+
+Rever: [O inventário guarda os itens num campo privado](../04-heranca-e-composicao.md#o-inventário-guarda-os-itens-num-campo-privado).
+
+### Exercício 12: A mochila
+
+Queremos uma mochila que guarda o equipamento que a personagem encontra, até 10 kg no total.
 
 Deves poder:
 
@@ -230,7 +248,7 @@ Antes de guardar uma peça, a mochila precisa de saber quanto pesaria com ela l�
 
 ## Tudo junto
 
-### Exercício 12: Três erros nas classes dos inimigos
+### Exercício 13: Três erros nas classes dos inimigos
 
 Um colega escreveu as classes dos inimigos do jogo: um inimigo tem nome e ataque, e um chefe é um inimigo com escudo. O código tem três erros. Copia-o para o `inimigos.js`:
 
@@ -310,7 +328,7 @@ Corrige um erro de cada vez: cada correção pode deixar ver o seguinte. Quando 
 
 </details>
 
-### Exercício 13: O abrigo das mascotes
+### Exercício 14: O abrigo das mascotes
 
 Queremos um programa para um jogo em que se cuida de mascotes. Para cada mascote, guardamos o nome e a energia. O nome não pode ficar vazio, e a energia é um número inteiro de 0 a 100. As mascotes vivem num abrigo, onde não há duas com o mesmo nome.
 
@@ -374,19 +392,19 @@ Para cada par, decide se a frase certa é "é um" ou "tem", e se a primeira clas
 - o jogador e o inventário;
 - o baú e o item, num jogo em que o baú guarda itens e não se pode levar;
 - a espada de ouro e a arma, quando a espada de ouro só tem outro nome e outro dano;
-- o chefe e o inimigo, do exercício 12.
+- o chefe e o inimigo, do exercício 13.
 
 Rever: [Um inventário não é um item](../04-heranca-e-composicao.md#um-inventário-não-é-um-item) e [Heranças sem sentido](../../01-programacao-orientada-objetos/05-heranca-polimorfismo.md#heranças-sem-sentido).
 
 ### Desafio 2: A peça mais pesada
 
-Acrescenta à mochila um método `pecaMaisPesada()`, que devolve a descrição da peça mais pesada. Com duas peças com o mesmo peso, fica a que foi guardada primeiro. Com a mochila vazia, o método lança um erro com a mensagem `A mochila está vazia.`. Com a mochila do exercício 11, dá `'Espada, 3 kg, dano 12'`: o martelo pesa o mesmo, mas entrou depois. Testa-o também com uma mochila vazia.
+Acrescenta à mochila um método `pecaMaisPesada()`, que devolve a descrição da peça mais pesada. Com duas peças com o mesmo peso, fica a que foi guardada primeiro. Com a mochila vazia, o método lança um erro com a mensagem `A mochila está vazia.`. Com a mochila do exercício 12, dá `'Espada, 3 kg, dano 12'`: o martelo pesa o mesmo, mas entrou depois. Testa-o também com uma mochila vazia.
 
 Rever: [Os ciclos `for` do JavaScript](../01-primeira-pagina-com-javascript.md#os-ciclos-for-do-javascript).
 
 ### Desafio 3: O `super` noutros métodos
 
-Reescreve o `descrever` da `Arma` e o do `EquipamentoRaro` com o `super.descrever()`, para aproveitarem a descrição do `Equipamento`. Os resultados dos exercícios 4, 5, 7 e 11 não podem mudar.
+Reescreve o `descrever` da `Arma` e o do `EquipamentoRaro` com o `super.descrever()`, para aproveitarem a descrição do `Equipamento`. Os resultados dos exercícios 4, 5, 7 e 12 não podem mudar.
 
 Rever: [O `super` chama o `constructor` da base](../04-heranca-e-composicao.md#o-super-chama-o-constructor-da-base), no bloco "Para ires mais longe".
 
@@ -395,9 +413,10 @@ Rever: [O `super` chama o `constructor` da base](../04-heranca-e-composicao.md#o
 - O `VideoCurto` e o `VideoPatrocinado` derivam do `Video`, e só escrevem o que muda. Nenhum vídeo se cria com o título vazio.
 - A `Arma` e o `EquipamentoRaro` derivam do `Equipamento`, que guarda o peso num campo privado e recusa os pesos impossíveis.
 - A `ListaDeVideos` recusa um título repetido e descreve um vídeo pelo título, com um método privado que o procura.
-- A `Mochila` dá os sete resultados do exercício 11, e o JSDoc dela diz que relação tem com as peças.
+- O `Canal` cria os seus vídeos, e recusa um título vazio sem repetir a regra.
+- A `Mochila` dá os sete resultados do exercício 12, e o JSDoc dela diz que relação tem com as peças.
 - O `inimigos.js` corre sem erros e acaba com as três linhas sobre o erro que não dá mensagem.
-- O `mascotes.js` dá os resultados da tabela do exercício 13.
+- O `mascotes.js` dá os resultados da tabela do exercício 14.
 - Entregas a pasta `ficha-04`, pelo meio que o professor indicar.
 
 ![Rodapé](../../imagens/rodape.png)
