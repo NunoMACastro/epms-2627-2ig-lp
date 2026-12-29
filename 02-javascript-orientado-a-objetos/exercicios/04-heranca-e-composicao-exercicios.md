@@ -2,13 +2,11 @@
 
 # Ficha de exercícios: Herança e composição em JavaScript
 
-Praticas a classe derivada, com `extends` e `super`, o mesmo pedido a itens de classes diferentes, uma classe que guarda outros objetos e a procura de erros. Os exercícios 1 a 5 são obrigatórios. Entregas a pasta `ficha-04` pelo meio que o professor indicar. As respostas por palavras ficam em comentários no fim do `exercicios.js`, com o número do exercício à frente. Para rever: o [guia do tema](../04-heranca-e-composicao.md) e o [laboratório](../laboratorios/04-heranca-e-composicao-laboratorio.md).
+Praticas as classes derivadas, com `extends` e `super`, e as classes que guardam outros objetos e lhes passam os pedidos. Os exercícios 1 a 13 são obrigatórios. Trabalha numa pasta `ficha-04`, com um ficheiro de JavaScript por assunto. Cada classe e cada método que escreveres leva JSDoc. Para rever: o [guia do tema](../04-heranca-e-composicao.md) e o [laboratório](../laboratorios/04-heranca-e-composicao-laboratorio.md).
 
 ## O cenário
 
-Continua o jogo de aventura das fichas anteriores. A personagem leva na mochila os itens que encontra pelo caminho, como uma corda ou uma espada. Cada item tem um nome e um peso, em quilos. O resultado certo de cada caso tira-se sempre das regras do enunciado, e não do teu código.
-
-Cria a pasta `ficha-04`, com este `index.html`, a página de treino:
+Na pasta `ficha-04`, cria a página de treino da ficha anterior, com outro título. A linha do `script` começa por apontar para o `videos.js`, e mudas o nome quando mudares de ficheiro:
 
 ```html
 <!doctype html>
@@ -17,7 +15,7 @@ Cria a pasta `ficha-04`, com este `index.html`, a página de treino:
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Ficha do tema 04</title>
-    <script src="exercicios.js" defer></script>
+    <script src="videos.js" defer></script>
   </head>
   <body>
     <main>
@@ -28,19 +26,48 @@ Cria a pasta `ficha-04`, com este `index.html`, a página de treino:
 </html>
 ```
 
-E um `exercicios.js` que começa por esta classe:
+O `videos.js` é sobre os vídeos de uma aplicação, e começa por esta classe:
 
 ```js
-// exercicios.js: a ficha do tema 04.
+// videos.js: os vídeos de uma aplicação.
 
 /**
- * Um item do jogo, que a personagem pode levar na mochila.
+ * Um vídeo, com título e duração.
  */
-class Item {
+class Video {
   /**
-   * Cria um item com o nome e o peso que recebe.
-   * @param {string} nome o nome do item, como "Corda"
-   * @param {number} peso o peso do item, em quilos, como 2
+   * Cria um vídeo com o título e os minutos que recebe.
+   * @param {string} titulo o título do vídeo, como "Montar um PC"
+   * @param {number} minutos a duração, em minutos, como 12
+   */
+  constructor(titulo, minutos) {
+    this.titulo = titulo;
+    this.minutos = minutos;
+  }
+
+  /**
+   * Devolve o texto que descreve o vídeo, com o título e a duração.
+   * @returns {string} o texto do vídeo, como "Montar um PC, 12 min"
+   */
+  descrever() {
+    return this.titulo + ", " + this.minutos + " min";
+  }
+}
+```
+
+O `mochila.js` é sobre o jogo de aventura das fichas anteriores. A personagem leva na mochila o equipamento que encontra, e cada peça tem um nome e um peso, em quilos:
+
+```js
+// mochila.js: o equipamento que a personagem leva na mochila.
+
+/**
+ * Uma peça de equipamento do jogo, com nome e peso.
+ */
+class Equipamento {
+  /**
+   * Cria uma peça de equipamento com o nome e o peso que recebe.
+   * @param {string} nome o nome da peça, como "Corda"
+   * @param {number} peso o peso, em quilos, como 2
    */
   constructor(nome, peso) {
     this.nome = nome;
@@ -48,8 +75,8 @@ class Item {
   }
 
   /**
-   * Devolve o texto que descreve o item, com o nome e o peso.
-   * @returns {string} o texto do item, como "Corda, 2 kg"
+   * Devolve o texto que descreve a peça, com o nome e o peso.
+   * @returns {string} o texto da peça, como "Corda, 2 kg"
    */
   descrever() {
     return this.nome + ", " + this.peso + " kg";
@@ -57,91 +84,158 @@ class Item {
 }
 ```
 
-As classes dos exercícios 1 a 4 ficam no início do ficheiro, por baixo da classe `Item`. O código de teste vai por baixo de todas as classes, pela ordem dos exercícios. Fica todo, porque os exercícios 2 e 4 usam a corda e a espada do exercício 1.
+Em cada ficheiro, as classes ficam em cima e o código de teste por baixo de todas elas. O teste de um exercício pode ficar lá quando passas ao seguinte.
 
-## Exercício 1: A arma
+## Herança
 
-Uma arma é um item com dano, um número inteiro de pontos. Escreve a classe `Arma`, derivada de `Item`, com JSDoc. Uma arma cria-se com o nome, o peso e o dano, e descreve-se com o dano no fim: a espada, com 3 kg e dano 12, descreve-se como `Espada, 3 kg, dano 12`.
+### Exercício 1: Um vídeo curto
 
-Cria a espada e uma corda, um item com 2 kg, e mostra a descrição de cada uma. Depois, mostra o resultado de `espada instanceof Item`, de `espada instanceof Arma` e de `corda instanceof Arma`. Num comentário, explica cada um dos três resultados, numa frase.
+Um vídeo curto é um vídeo que se descreve com `Curto: ` antes. No `videos.js`, escreve a classe `VideoCurto`, derivada de `Video`. Cria um `curto`, com o título `Golo de bicicleta` e 1 minuto: a descrição dele é `Curto: Golo de bicicleta, 1 min`.
+
+Rever: [Uma classe derivada, com `extends`](../04-heranca-e-composicao.md#uma-classe-derivada-com-extends) e [A variante redefine o método](../04-heranca-e-composicao.md#a-variante-redefine-o-método).
+
+### Exercício 2: Quem pagou o vídeo
+
+Um vídeo patrocinado é um vídeo que diz também a marca que o pagou. Escreve a classe `VideoPatrocinado`, derivada de `Video`, que se cria com o título, os minutos e a marca. Com o título `Montar um PC`, 12 minutos e a marca `Volt`, descreve-se como `Montar um PC, 12 min, pago por Volt`.
+
+Cria esse vídeo, com o nome `patrocinado`, e mostra a descrição dele.
+
+Rever: [O `super` chama o `constructor` da base](../04-heranca-e-composicao.md#o-super-chama-o-constructor-da-base).
+
+### Exercício 3: Os três vídeos
+
+Junta num array um vídeo normal, `O mundo dos polvos`, com 45 minutos, o `curto` e o `patrocinado`. Com um só `for...of`, mostra a descrição dos três, sem perguntares de que classe é cada um.
+
+Rever: [O mesmo pedido a todas as variantes](../04-heranca-e-composicao.md#o-mesmo-pedido-a-todas-as-variantes).
+
+### Exercício 4: A arma
+
+Uma arma é uma peça de equipamento com dano, em pontos. No `mochila.js`, escreve a classe `Arma`, derivada de `Equipamento`. Uma arma cria-se com o nome, o peso e o dano, e descreve-se com o dano no fim: a espada, com 3 kg e dano 12, descreve-se como `Espada, 3 kg, dano 12`.
+
+Cria a `espada` e uma `corda`, uma peça de equipamento com 2 kg, e mostra a descrição de cada uma. Decide depois o que dão `espada instanceof Equipamento`, `espada instanceof Arma` e `corda instanceof Arma`, e confirma na consola.
 
 Rever: [Uma classe derivada, com `extends`](../04-heranca-e-composicao.md#uma-classe-derivada-com-extends) e [O `super` chama o `constructor` da base](../04-heranca-e-composicao.md#o-super-chama-o-constructor-da-base).
 
 <details>
 <summary>Pista</summary>
 
-O nome e o peso são o que um item já sabe guardar. Que parte da arma tem de os passar a quem já sabe?
+O nome e o peso são o que o `Equipamento` já sabe guardar. Que parte da arma tem de os passar a quem já sabe?
 
 </details>
 
-## Exercício 2: Os itens da mochila
+### Exercício 5: O equipamento raro
 
-Um item raro é um item que se descreve com `Raro: ` antes, como `Raro: Amuleto, 1 kg`, e não guarda mais nada. Escreve a classe `ItemRaro`, com JSDoc.
+Uma peça rara descreve-se com `Raro: ` antes, como `Raro: Amuleto, 1 kg`, e não guarda mais nada. No `mochila.js`, escreve a classe `EquipamentoRaro`.
 
-Depois, cria um amuleto raro com 1 kg, `amuleto`, e uma lanterna, `lanterna`, um item com 1 kg. Junta num array `itens` a corda e a espada do exercício 1, o amuleto e a lanterna, por esta ordem. Com um só `for...of`, mostra a descrição de cada item e, no fim, o peso total de todos, numa linha começada por `Peso total: ` e acabada em ` kg`.
+Cria um `amuleto` raro com 1 kg e uma `lanterna`, uma peça normal com 1 kg. Junta num array a corda, a espada, o amuleto e a lanterna, por esta ordem. Com um só `for...of`, mostra a descrição de cada peça e, no fim, o peso de todas: `Peso total: 7 kg`.
 
-Rever: [A variante redefine o método](../04-heranca-e-composicao.md#a-variante-redefine-o-método) e [O mesmo pedido a todas as variantes](../04-heranca-e-composicao.md#o-mesmo-pedido-a-todas-as-variantes).
+Rever: [O mesmo pedido a todas as variantes](../04-heranca-e-composicao.md#o-mesmo-pedido-a-todas-as-variantes).
 
 <details>
 <summary>Pista</summary>
 
-O ciclo não precisa de saber de que classe é cada item. O que têm todos os itens, sejam de que classe forem?
+O ciclo não precisa de saber de que classe é cada peça. O que têm todas, sejam de que classe forem?
 
 </details>
 
-## Exercício 3: O peso protegido
+### Exercício 6: Um vídeo sem título
 
-O peso de um item tem de ser um número inteiro de 1 a 20. Protege-o na classe `Item`: guarda-o num campo privado `#peso`, com um getter `peso`. O peso não muda depois de o item ser criado. Para um peso impossível, o `constructor` lança um erro com a mensagem `O peso tem de ser um número inteiro de 1 a 20.`, e o item não chega a existir. Atualiza o JSDoc da classe e do `constructor`, e escreve o do getter.
+No `videos.js`, um vídeo não pode ter o título vazio. Põe essa regra num só sítio, de maneira que valha para as três classes: quem criar um vídeo com o título `""` recebe um erro com a mensagem `O título não pode ficar vazio.`.
 
-Os exercícios 1 e 2 têm de continuar a dar o mesmo. Por baixo dos testes deles, tenta criar estes itens, cada um no seu `try`:
+Na consola, `new Video("", 5)`, `new VideoCurto("", 1)` e `new VideoPatrocinado("", 5, "Volt")` são os três recusados. Os exercícios 1 a 3 continuam a dar o mesmo.
 
-- um martelo, arma com 0 kg e dano 15;
-- uma pena rara, com 21 kg;
-- um machado, arma com 20 kg e dano 18;
-- uma pedra, item com 1 kg;
-- um bastão, arma com 2.5 kg e dano 6.
+Rever: [A regra da base vale para as variantes](../04-heranca-e-composicao.md#a-regra-da-base-vale-para-as-variantes).
 
-Num item criado, mostra `Criado: ` seguido da descrição; num item recusado, `Recusado: ` seguido da mensagem do erro. Num comentário, diz se mudaste alguma linha da `Arma` ou do `ItemRaro`, e porquê.
+### Exercício 7: O peso protegido
+
+No `mochila.js`, o peso de uma peça de equipamento é um número inteiro de 1 a 20, e não muda depois de a peça ser criada. Protege-o na classe `Equipamento`, num campo privado `#peso`, com um getter. Para um peso impossível, o `constructor` lança um erro com a mensagem `O peso tem de ser um número inteiro de 1 a 20.`. Se a tua `Arma` só guarda o dano, nem ela nem o `EquipamentoRaro` precisam de mudar. Os exercícios 4 e 5 continuam a dar o mesmo.
+
+Experimenta na consola, um de cada vez:
+
+| Na consola | O que deve acontecer |
+| --- | --- |
+| `new Arma("Martelo", 0, 15)` | Recusado |
+| `new EquipamentoRaro("Pena", 21)` | Recusado |
+| `new Arma("Bastão", 2.5, 6)` | Recusado |
+| `new Arma("Machado", 20, 18).descrever()` | `'Machado, 20 kg, dano 18'` |
+| `new Equipamento("Pedra", 1).descrever()` | `'Pedra, 1 kg'` |
+| `espada.peso = 1`, e depois `espada.peso` | A espada continua com `3` |
 
 Rever: [A regra da base vale para as variantes](../04-heranca-e-composicao.md#a-regra-da-base-vale-para-as-variantes) e [A variante lê o texto pelo getter](../04-heranca-e-composicao.md#a-variante-lê-o-texto-pelo-getter).
 
 <details>
 <summary>Pista</summary>
 
-Por onde passa a criação de uma arma e a de um item raro? E como leem eles o peso, se o `#peso` é privado do `Item`?
+Por onde passa a criação de uma arma, e a de uma peça rara? E como leem elas o peso, se o `#peso` é privado do `Equipamento`?
 
 </details>
 
-## Exercício 4: A mochila
+## Composição
 
-Queremos uma mochila que guarda os itens que a personagem encontra pelo caminho. Os itens já existem antes de entrarem na mochila. A mochila aguenta no máximo 10 kg.
+### Exercício 8: Ver mais tarde
+
+No `videos.js`, escreve a classe `ListaDeVideos`, que guarda vídeos num array privado `#videos`. Uma lista nasce vazia. O método `guardar(video)` junta-lhe um vídeo que já existe, e o `quantos()` devolve quantos vídeos a lista tem.
+
+Cria a lista `verMaisTarde` e guarda nela o `curto` e o vídeo patrocinado. Na consola, `verMaisTarde.quantos()` dá `2`.
+
+Rever: [O inventário guarda os itens num campo privado](../04-heranca-e-composicao.md#o-inventário-guarda-os-itens-num-campo-privado).
+
+### Exercício 9: O vídeo repetido
+
+No `videos.js`, a lista não pode ter dois vídeos com o mesmo título. Muda o `guardar` da classe `ListaDeVideos`: com um título que já lá está, lança um erro com a mensagem `Esse vídeo já está na lista.`, e a lista fica como estava.
+
+Na consola, `verMaisTarde.guardar(new Video("Golo de bicicleta", 3))` é recusado, e `verMaisTarde.quantos()` continua a dar `2`.
+
+Rever: [O inventário guarda os itens num campo privado](../04-heranca-e-composicao.md#o-inventário-guarda-os-itens-num-campo-privado).
+
+### Exercício 10: Procurar na lista
+
+Dá à classe `ListaDeVideos` um método `descreverVideo(titulo)`, que devolve a descrição do vídeo com esse título. Quem procura é um método privado, `#procurar(titulo)`. Se não houver nenhum vídeo com esse título, lança um erro com a mensagem `Não há nenhum vídeo com esse título.`.
+
+Na consola, `verMaisTarde.descreverVideo("Montar um PC")` dá `'Montar um PC, 12 min, pago por Volt'`, e `verMaisTarde.descreverVideo("Polvos")` é recusado.
+
+Rever: [O inventário encontra o item e passa-lhe o pedido](../04-heranca-e-composicao.md#o-inventário-encontra-o-item-e-passa-lhe-o-pedido).
+
+### Exercício 11: A mochila
+
+Queremos uma mochila que guarda o equipamento que a personagem encontra, até 10 kg no total. As peças já existem antes de entrarem na mochila.
 
 Deves poder:
 
-- guardar um item na mochila, com `guardar(item)`;
-- saber o peso total dos itens guardados, com `pesoTotal()`.
+- guardar uma peça, com `guardar(peca)`;
+- saber o peso total das peças guardadas, com `pesoTotal()`.
 
-A mochila recusa um item que faça o peso total passar de 10 kg, com a mensagem `A mochila não aguenta mais peso.`, e fica como estava.
+A mochila recusa uma peça que faça o peso passar de 10 kg, com a mensagem `A mochila não aguenta mais peso.`, e fica como estava.
 
-Escreve a classe `Mochila`, com JSDoc, com os itens num campo privado. Depois, cria uma mochila vazia. Tenta guardar nela, por esta ordem, a corda e a espada do exercício 1, uma tenda com 4 kg, e a lanterna e o amuleto do exercício 2. Cada pedido vai num `try`, e os cinco podem ir num `for...of`, com o `try` lá dentro. Num item guardado, mostra `Guardado: `, o nome e o peso total, como `Guardado: Corda. Peso total: 2 kg`; num item recusado, `Recusado: `, o nome, um ponto e a mensagem do erro. No fim, mostra o peso total.
+No `mochila.js`, escreve a classe `Mochila`. No JSDoc dela, diz se a mochila e as peças são uma composição ou uma agregação, e porquê. Cria uma mochila, vazia. Tenta guardar nela, por esta ordem, a corda, a espada, uma tenda com 6 kg, a lanterna, o amuleto e um martelo, uma arma com 3 kg e dano 15. Uma recusa apanha-se com um `try`, e não impede as peças seguintes. Os resultados são estes:
 
-Num comentário, responde: a relação entre a mochila e os itens é "tem" ou "é um"? É uma composição ou uma agregação? Porquê?
+```text
+Guardado: Corda. Peso total: 2 kg
+Guardado: Espada. Peso total: 5 kg
+Recusado: Tenda. A mochila não aguenta mais peso.
+Guardado: Lanterna. Peso total: 6 kg
+Guardado: Amuleto. Peso total: 7 kg
+Guardado: Martelo. Peso total: 10 kg
+No fim: 10 kg
+```
 
-Rever: [O inventário guarda os artigos num campo privado](../04-heranca-e-composicao.md#o-inventário-guarda-os-artigos-num-campo-privado), [Dois graus de "tem": composição e agregação](../../01-programacao-orientada-objetos/04-composicao-modelacao.md#dois-graus-de-tem-composição-e-agregação) e [Passo 3: o construtor e o método receber](../../01-programacao-orientada-objetos/05-heranca-polimorfismo.md#passo-3-o-construtor-e-o-método-receber).
+Rever: [O inventário guarda os itens num campo privado](../04-heranca-e-composicao.md#o-inventário-guarda-os-itens-num-campo-privado), [Quem faz o pedido apanha a recusa](../03-interface-publica-e-campos-privados.md#quem-faz-o-pedido-apanha-a-recusa) e [Dois graus de "tem": composição e agregação](../../01-programacao-orientada-objetos/04-composicao-modelacao.md#dois-graus-de-tem-composição-e-agregação).
 
 <details>
 <summary>Pista</summary>
 
-Antes de guardar um item, a mochila precisa de saber quanto pesaria com ele lá dentro.
+Antes de guardar uma peça, a mochila precisa de saber quanto pesaria com ela lá dentro.
 
 </details>
 
-## Exercício 5: Três erros nas classes dos inimigos
+## Tudo junto
 
-Um colega escreveu as classes dos inimigos do jogo: um inimigo tem nome e ataque, e um chefe é um inimigo com escudo. O código tem três erros. Copia-o para o fim do `exercicios.js`.
+### Exercício 12: Três erros nas classes dos inimigos
+
+Um colega escreveu as classes dos inimigos do jogo: um inimigo tem nome e ataque, e um chefe é um inimigo com escudo. O código tem três erros. Copia-o para o `inimigos.js`:
 
 ```js partial
-// Ficha 04, exercício 5: as classes dos inimigos do colega, que têm três erros.
+// inimigos.js: as classes que o colega escreveu, com três erros.
 
 /**
  * Um inimigo do jogo, com nome e ataque.
@@ -197,18 +291,76 @@ for (const inimigo in inimigos) {
 }
 ```
 
-Corrige o código sem mudares o que ele faz. No fim, a consola não mostra nenhum erro e, depois dos resultados dos exercícios anteriores, mostra `Goblin, ataque 4` e `Dragão, ataque 15, escudo 30`. O comentário do fim do ficheiro diz, para cada erro:
+Corrige o código sem mudares o que ele faz. No fim, a consola mostra `Goblin, ataque 4` e `Dragão, ataque 15, escudo 30`, sem erros.
 
-- o que a consola mostrou, com a linha, ou "nenhuma mensagem", e o tipo de erro: de escrita, de execução ou de lógica;
-- a causa, numa frase;
-- a linha que mudaste, e como ficou.
+Um dos três erros não dá mensagem nenhuma. Sobre esse, escreve três linhas num comentário, no fim do ficheiro:
+
+```js
+// Caso: o que devia aparecer e o que apareceu.
+// Causa: porque é que acontece.
+// Mudei: a linha, antes e depois.
+```
 
 Rever: [Uma classe derivada, com `extends`](../04-heranca-e-composicao.md#uma-classe-derivada-com-extends) e [Quando a página não faz o que devia](../01-primeira-pagina-com-javascript.md#quando-a-página-não-faz-o-que-devia).
 
 <details>
 <summary>Pista</summary>
 
-Corrige um erro de cada vez: cada correção pode deixar ver o seguinte. Enquanto houver um erro de escrita, o browser não corre nenhuma linha do ficheiro, nem as dos exercícios anteriores.
+Corrige um erro de cada vez: cada correção pode deixar ver o seguinte. Quando a consola deixar de mostrar erros, compara o que aparece com o que o enunciado pede.
+
+</details>
+
+### Exercício 13: O abrigo das mascotes
+
+Queremos um programa para um jogo em que se cuida de mascotes. Para cada mascote, guardamos o nome e a energia. O nome não pode ficar vazio, e a energia é um número inteiro de 0 a 100. As mascotes vivem num abrigo, onde não há duas com o mesmo nome.
+
+Uma mascote voadora tem tudo o que uma mascote tem e também a altura a que voa, em metros. Cria-se com o nome, a energia e a altura.
+
+As três classes são a `Mascote`, a `MascoteVoadora` e o `Abrigo`. Cada mascote descreve-se com `descrever()`, assim:
+
+```text
+Bolacha, energia 40
+Faísca, energia 70, voa a 30 metros
+```
+
+Deves poder:
+
+- acolher no abrigo uma mascote já criada, com `acolher(mascote)`;
+- ver a descrição de uma mascote, pelo nome, com `descreverMascote(nome)`;
+- alimentar uma mascote, pelo nome, com `alimentar(nome, pontos)`. A mascote ganha esses pontos de energia, sem passar dos 100, e o método devolve a energia que fica.
+
+O programa recusa, com um erro e uma mensagem escrita por ti:
+
+- um nome vazio, ou uma energia que não seja um número inteiro de 0 a 100, ao criar uma mascote;
+- uma mascote com um nome que já está no abrigo;
+- um nome que não está no abrigo, ao ver a descrição ou ao alimentar;
+- pontos que não sejam um número inteiro, 1 ou mais.
+
+Quando recusa, nada muda. No `mascotes.js`, cria um `abrigo` e acolhe nele a Bolacha e a Faísca. Depois, experimenta na consola, pela ordem da tabela:
+
+| Na consola | O que deve dar |
+| --- | --- |
+| `abrigo.alimentar("Bolacha", 25)` | `65` |
+| `abrigo.alimentar("Faísca", 50)` | `100` |
+| `abrigo.descreverMascote("Faísca")` | `'Faísca, energia 100, voa a 30 metros'` |
+| `abrigo.alimentar("Bolacha", 0)` | Recusado |
+| `abrigo.alimentar("Bolacha", 2.5)` | Recusado |
+| `abrigo.alimentar("Trovão", 10)` | Recusado |
+| `abrigo.acolher(new Mascote("Bolacha", 10))` | Recusado |
+| `new MascoteVoadora("", 50, 10)` | Recusado |
+| `new MascoteVoadora("Nuvem", 101, 10)` | Recusado |
+| `new Mascote("Nuvem", -1)` | Recusado |
+| `new Mascote("Nuvem", 50.5)` | Recusado |
+| `new Mascote("Nuvem", 100).descrever()` | `'Nuvem, energia 100'` |
+| `new Mascote("Nuvem", 0).descrever()` | `'Nuvem, energia 0'` |
+| `abrigo.descreverMascote("Bolacha")` | `'Bolacha, energia 65'` |
+
+Rever: [A regra da base vale para as variantes](../04-heranca-e-composicao.md#a-regra-da-base-vale-para-as-variantes) e [O inventário encontra o item e passa-lhe o pedido](../04-heranca-e-composicao.md#o-inventário-encontra-o-item-e-passa-lhe-o-pedido).
+
+<details>
+<summary>Pista</summary>
+
+Para cada recusa, pergunta quem tem a informação para a decidir: uma mascote sozinha, ou só o abrigo?
 
 </details>
 
@@ -216,34 +368,36 @@ Corrige um erro de cada vez: cada correção pode deixar ver o seguinte. Enquant
 
 ### Desafio 1: Herança ou composição
 
-Para cada par, escreve num comentário se a frase certa é "é um" ou "tem". Diz também se a classe da esquerda deve derivar da da direita, com a razão numa frase:
+Para cada par, decide se a frase certa é "é um" ou "tem", e se a primeira classe deve derivar da segunda. Escreve a razão, numa frase por par, num ficheiro `respostas-04.md`, na pasta da ficha:
 
-- o arco e a arma, num jogo em que o arco tem também o número de flechas;
-- a personagem e a mochila;
-- o baú do tesouro e o item, num jogo em que o baú guarda itens e não se pode levar;
+- a picareta e a ferramenta, num jogo em que só a picareta se gasta, e guarda os usos que lhe restam;
+- o jogador e o inventário;
+- o baú e o item, num jogo em que o baú guarda itens e não se pode levar;
 - a espada de ouro e a arma, quando a espada de ouro só tem outro nome e outro dano;
-- o chefe e o inimigo do exercício 5.
+- o chefe e o inimigo, do exercício 12.
 
-Rever: [Um inventário não é um artigo](../04-heranca-e-composicao.md#um-inventário-não-é-um-artigo) e [Heranças sem sentido](../../01-programacao-orientada-objetos/05-heranca-polimorfismo.md#heranças-sem-sentido).
+Rever: [Um inventário não é um item](../04-heranca-e-composicao.md#um-inventário-não-é-um-item) e [Heranças sem sentido](../../01-programacao-orientada-objetos/05-heranca-polimorfismo.md#heranças-sem-sentido).
 
-### Desafio 2: O item mais pesado
+### Desafio 2: A peça mais pesada
 
-Acrescenta à mochila um método `itemMaisPesado()`, com JSDoc, que devolve a descrição do item mais pesado. Com dois itens com o mesmo peso, fica o que foi guardado primeiro. Com a mochila vazia, o método lança um erro com a mensagem `A mochila está vazia.`. Testa-o com a mochila do exercício 4 e com uma mochila nova.
+Acrescenta à mochila um método `pecaMaisPesada()`, que devolve a descrição da peça mais pesada. Com duas peças com o mesmo peso, fica a que foi guardada primeiro. Com a mochila vazia, o método lança um erro com a mensagem `A mochila está vazia.`. Com a mochila do exercício 11, dá `'Espada, 3 kg, dano 12'`: o martelo pesa o mesmo, mas entrou depois. Testa-o também com uma mochila vazia.
 
-Rever: [O mesmo pedido a todas as variantes](../04-heranca-e-composicao.md#o-mesmo-pedido-a-todas-as-variantes).
+Rever: [Os ciclos `for` do JavaScript](../01-primeira-pagina-com-javascript.md#os-ciclos-for-do-javascript).
 
 ### Desafio 3: O `super` noutros métodos
 
-Reescreve o `descrever` da `Arma` e o do `ItemRaro` com o `super.descrever()`, para aproveitarem a descrição do `Item`. Os resultados dos exercícios 1 a 4 não podem mudar.
+Reescreve o `descrever` da `Arma` e o do `EquipamentoRaro` com o `super.descrever()`, para aproveitarem a descrição do `Equipamento`. Os resultados dos exercícios 4, 5, 7 e 11 não podem mudar.
 
 Rever: [O `super` chama o `constructor` da base](../04-heranca-e-composicao.md#o-super-chama-o-constructor-da-base), no bloco "Para ires mais longe".
 
 ## Critérios de conclusão
 
-- A `Arma` e o `ItemRaro` derivam de `Item`, cada uma com o seu JSDoc, e só escrevem o que muda. O comentário do exercício 1 explica os três `instanceof`.
-- O ciclo do exercício 2 mostra as quatro descrições e o peso total.
-- O `Item` guarda o peso num campo privado, só com getter, e recusa os pesos impossíveis. Os cinco casos do exercício 3 mostram o que as regras pedem, e o comentário diz o que mudou nas classes derivadas.
-- A `Mochila` tem JSDoc, guarda os itens num campo privado e recusa o item que passa dos 10 kg, sem mudar nada. O comentário do exercício 4 diz que relação é e porquê.
-- O código do exercício 5 corre sem erros e mostra as duas descrições certas. O comentário do fim do ficheiro diz, para cada um dos três erros, o que a consola mostrou, o tipo, a causa e a correção.
+- O `VideoCurto` e o `VideoPatrocinado` derivam do `Video`, e só escrevem o que muda. Nenhum vídeo se cria com o título vazio.
+- A `Arma` e o `EquipamentoRaro` derivam do `Equipamento`, que guarda o peso num campo privado e recusa os pesos impossíveis.
+- A `ListaDeVideos` recusa um título repetido e descreve um vídeo pelo título, com um método privado que o procura.
+- A `Mochila` dá os sete resultados do exercício 11, e o JSDoc dela diz que relação tem com as peças.
+- O `inimigos.js` corre sem erros e acaba com as três linhas sobre o erro que não dá mensagem.
+- O `mascotes.js` dá os resultados da tabela do exercício 13.
+- Entregas a pasta `ficha-04`, pelo meio que o professor indicar.
 
 ![Rodapé](../../imagens/rodape.png)
