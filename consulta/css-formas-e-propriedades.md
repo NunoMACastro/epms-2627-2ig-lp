@@ -46,7 +46,7 @@ Exemplo:
 ```html
 <head>
   <meta charset="utf-8">
-  <title>Inventário da sala</title>
+  <title>Inventário</title>
   <style>
     p {
       color: #1f4e8c;
@@ -64,7 +64,7 @@ Exemplo, no `index.html`:
 ```html
 <head>
   <meta charset="utf-8">
-  <title>Inventário da sala</title>
+  <title>Inventário</title>
   <link rel="stylesheet" href="estilos.css">
 </head>
 ```
@@ -460,10 +460,10 @@ Exemplo, no HTML:
 
 ```html
 <div class="grelha">
-  <div class="caixa">Caderno</div>
-  <div class="caixa">Caneta</div>
-  <div class="caixa">Borracha</div>
-  <div class="caixa">Régua</div>
+  <div class="caixa">Flecha</div>
+  <div class="caixa">Tocha</div>
+  <div class="caixa">Pão</div>
+  <div class="caixa">Osso</div>
 </div>
 ```
 
@@ -482,7 +482,7 @@ No CSS:
 }
 ```
 
-Ficam duas colunas com a mesma largura. O caderno e a caneta ficam na primeira linha; a borracha e a régua, na segunda.
+Ficam duas colunas com a mesma largura. A flecha e a tocha ficam na primeira linha; o pão e o osso, na segunda.
 
 O browser cria as linhas necessárias à medida que entram mais elementos. O `gap` deixa `1rem` entre as linhas e entre as colunas.
 
@@ -635,7 +635,7 @@ No HTML:
 ```html
 <div class="cartao">
   <p class="etiqueta">Novo</p>
-  <p>Caderno azul de capa dura.</p>
+  <p>Flecha com ponta de pedra.</p>
 </div>
 ```
 

@@ -40,8 +40,8 @@ Cria um título. O `<h1>` é o título principal da página, e os outros são su
 Exemplo:
 
 ```html
-<h1>Inventário da sala</h1>
-<h2>Material em falta</h2>
+<h1>Inventário</h1>
+<h2>Itens em falta</h2>
 ```
 
 ### `<p>`
@@ -61,7 +61,7 @@ Marca um texto como importante. Aparece em negrito.
 Exemplo:
 
 ```html
-<p>O caderno está <strong>esgotado</strong>.</p>
+<p>As tochas estão <strong>esgotadas</strong>.</p>
 ```
 
 ### `<em>`
@@ -106,8 +106,8 @@ Exemplo:
 
 ```html
 <ul>
-  <li>Caderno</li>
-  <li>Caneta</li>
+  <li>Flecha</li>
+  <li>Tocha</li>
 </ul>
 ```
 
@@ -131,7 +131,7 @@ Cria um item de uma lista. Vai sempre dentro de um `<ul>` ou de um `<ol>`.
 Exemplo:
 
 ```html
-<li>Caderno</li>
+<li>Flecha</li>
 ```
 
 ## Ligações e imagens
@@ -159,7 +159,7 @@ Mostra uma imagem. Não tem etiqueta de fecho.
 Exemplo:
 
 ```html
-<img src="imagens/caderno.png" alt="Caderno azul de capa dura" width="300" height="200">
+<img src="imagens/flecha.png" alt="Flecha com ponta de pedra" width="300" height="200">
 ```
 
 Atributos:
@@ -178,8 +178,8 @@ Exemplo:
 
 ```html
 <div class="aviso">
-  <p><strong>Material em falta</strong></p>
-  <p>Faltam 3 canetas.</p>
+  <p><strong>Itens em falta</strong></p>
+  <p>Faltam 3 tochas.</p>
 </div>
 ```
 
@@ -197,7 +197,7 @@ Exemplo:
 
 ```html
 <header>
-  <h1>Inventário da sala</h1>
+  <h1>Inventário</h1>
 </header>
 ```
 
@@ -210,7 +210,7 @@ Exemplo:
 ```html
 <nav>
   <a href="index.html">Início</a>
-  <a href="material.html">Material</a>
+  <a href="itens.html">Itens</a>
 </nav>
 ```
 
@@ -222,8 +222,8 @@ Exemplo:
 
 ```html
 <main>
-  <h2>Material da sala</h2>
-  <p>A sala tem 12 cadernos.</p>
+  <h2>O que tenho</h2>
+  <p>Tenho 12 flechas.</p>
 </main>
 ```
 
@@ -235,21 +235,21 @@ Exemplo:
 
 ```html
 <section>
-  <h2>Material em falta</h2>
-  <p>Faltam 3 canetas.</p>
+  <h2>Itens em falta</h2>
+  <p>Faltam 3 tochas.</p>
 </section>
 ```
 
 ### `<article>`
 
-Cria um conteúdo que faz sentido sozinho, como uma notícia ou o cartão de um produto.
+Cria um conteúdo que faz sentido sozinho, como uma notícia ou o cartão de um item.
 
 Exemplo:
 
 ```html
 <article>
-  <h3>Caderno A01</h3>
-  <p>Caderno azul de capa dura. Restam 6 unidades.</p>
+  <h3>Flecha</h3>
+  <p>Código A01. Restam 6 unidades.</p>
 </article>
 ```
 
@@ -261,7 +261,7 @@ Exemplo:
 
 ```html
 <footer>
-  <p>Inventário da sala, 2026/2027</p>
+  <p>Inventário do jogador, 2026/2027</p>
 </footer>
 ```
 
@@ -285,7 +285,7 @@ Exemplo:
   <tbody>
     <tr>
       <td>A01</td>
-      <td>Caderno</td>
+      <td>Flecha</td>
       <td>6</td>
     </tr>
   </tbody>
@@ -317,7 +317,7 @@ Exemplo:
 <tbody>
   <tr>
     <td>A01</td>
-    <td>Caderno</td>
+    <td>Flecha</td>
   </tr>
 </tbody>
 ```
@@ -331,7 +331,7 @@ Exemplo:
 ```html
 <tr>
   <td>A01</td>
-  <td>Caderno</td>
+  <td>Flecha</td>
 </tr>
 ```
 
@@ -352,7 +352,7 @@ Cria uma célula de dados.
 Exemplo:
 
 ```html
-<td>Caderno</td>
+<td>Flecha</td>
 ```
 
 ![Rodapé](../imagens/rodape.png)
