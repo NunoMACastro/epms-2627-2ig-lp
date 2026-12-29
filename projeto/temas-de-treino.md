@@ -2,7 +2,7 @@
 
 # Temas para treinar em casa
 
-Estes seis temas têm a mesma estrutura do [livro de receitas](README.md): três classes, com as suas regras e recusas. Servem para treinares em casa, em Python, as classes que vais descrever no modelo. São opcionais e não contam para a nota.
+Estes seis temas têm a mesma estrutura do [livro de receitas](README.md): três classes, com as suas regras e recusas. Servem para treinares em casa, em Python, as classes que descreveste no modelo. São opcionais e não contam para a nota.
 
 Escolhe um tema e escreve o programa em Python, com classes, como nos guias de [Programação orientada a objetos](../01-programacao-orientada-objetos/README.md). Podes recusar com exceções, como nos guias, ou devolvendo a mensagem da recusa, como nas resoluções.
 

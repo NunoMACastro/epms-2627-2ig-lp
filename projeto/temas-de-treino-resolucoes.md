@@ -774,7 +774,7 @@ No princípio, o T02 fica de fora do filtro. Depois da correção para 35 minuto
 
 ## Playlist
 
-A playlist recebe músicas que já existem, como a playlist do guia 04: a mesma música pode estar em várias playlists. Se a tua playlist cria as músicas e tens uma razão para isso, a composição também está certa, mas aqui a agregação é a resposta mais natural. O nome da playlist não é pedido no enunciado. Serve para mostrar, no fim, a mesma música em duas playlists.
+A playlist recebe músicas que já existem, como o [grupo e as pessoas do guia 04](../01-programacao-orientada-objetos/04-composicao-modelacao.md#agregação-em-python-o-grupo-e-as-pessoas): a mesma música pode estar em várias playlists. Se a tua playlist cria as músicas e tens uma razão para isso, a composição também está certa, mas aqui a agregação é a resposta mais natural. O nome da playlist não é pedido no enunciado. Serve para mostrar, no fim, a mesma música em duas playlists.
 
 ### O programa
 
@@ -782,7 +782,7 @@ A playlist recebe músicas que já existem, como a playlist do guia 04: a mesma 
 # Playlist: a resolução em Python do tema de treino.
 # A música guarda a duração em segundos, a música de um álbum é uma música com o
 # número da faixa, e a playlist reúne músicas que já existem: é uma agregação, como
-# a playlist do guia 04. Não há exceções: cada pedido devolve "" quando é aceite,
+# a do grupo do guia 04. Não há exceções: cada pedido devolve "" quando é aceite,
 # ou a mensagem da recusa. No fim, o programa principal experimenta as operações
 # aceites, todas as recusas do enunciado e a mesma música em duas playlists.
 
