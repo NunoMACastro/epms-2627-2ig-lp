@@ -2,41 +2,148 @@
 
 # Ficha de exercícios: Objetos, classes e instâncias
 
-Praticas a diferença entre classe, instância e valor de atributo, e treinas o construtor, o `self`, o valor devolvido e os nomes que apontam para o mesmo objeto. Os exercícios 1 a 6 são obrigatórios. Cada exercício faz-se num script novo, na pasta `tema-02` do laboratório, com o nome que o enunciado indica, e as respostas escritas ficam em comentários nesse script. Entregas os scripts e a folha do desenho do exercício 3 pelo meio que o professor indicar. Para rever: o [guia do tema](../02-objetos-classes-instancias.md) e o [laboratório](../laboratorios/02-objetos-classes-instancias-laboratorio.md).
+Escreves classes com um construtor e métodos, crias objetos com elas, e lês e corriges programas de outras pessoas. Os exercícios 1 a 13 são obrigatórios. Trabalha na pasta `tema-02` do laboratório, com um ficheiro por assunto. As respostas que não têm programa ficam no `respostas-02.md`. Um programa que usa a classe `Item` precisa dela por cima: copia-a do laboratório. Cada classe e cada método que escreveres leva uma docstring. Para rever: o [guia do tema](../02-objetos-classes-instancias.md) e o [laboratório](../laboratorios/02-objetos-classes-instancias-laboratorio.md).
 
-## Exercício 1: Classe, instância ou valor de atributo
+## Os canais
 
-Cada uma destas três linhas vem de um programa diferente, com uma classe que não aparece aqui. O construtor de cada classe guarda em atributos os valores que recebe, como o da classe `Artigo`.
+Os exercícios 1 a 5 fazem-se no `canal.py`. Uma aplicação de vídeos guarda, de cada canal, o nome e o número de subscritores. O que cada exercício acrescenta no fim do ficheiro fica lá para os seguintes.
 
-```python partial
-regua = Artigo("A06", "Régua", 10)
-livro = Livro("L12", "Atlas escolar", 3)
-cacifo_b = Cacifo(14, "Piso 1")
-```
+### Exercício 1: A classe Canal
 
-Cria o script `classificar.py` e responde só com comentários.
+Escreve uma classe `Canal`, com um construtor que guarda o nome e o número de subscritores nos atributos `nome` e `subscritores`. Por baixo, cria o canal `skate`, com o nome `Quedas de Skate` e 3 subscritores, e mostra os dois atributos numa linha: `Quedas de Skate 3`.
 
-1. Classifica cada um destes nove itens como classe, nome de uma instância ou valor de atributo: `Livro`, `"Régua"`, `cacifo_b`, `14`, `Artigo`, `livro`, `"Atlas escolar"`, `regua` e `Cacifo`.
-2. Escolhe uma das três linhas e descreve o que ela faz numa frase com as palavras classe, instância e valor de atributo.
+Rever: [Uma classe e dois objetos](../02-objetos-classes-instancias.md#uma-classe-e-dois-objetos).
 
-Rever: [Classe e instância](../02-objetos-classes-instancias.md#classe-e-instância), [Um objeto reúne dados e operações](../02-objetos-classes-instancias.md#um-objeto-reúne-dados-e-operações) e [Cada instância é um objeto diferente](../02-objetos-classes-instancias.md#cada-instância-é-um-objeto-diferente).
+### Exercício 2: Mais dois canais
+
+Cria outros dois canais, sem mudares a classe: `gatos`, com o nome `Gatos a Cair` e 120 subscritores, e `jogos`, com o nome `Jogos da Nia` e 45. Mostra o nome e os subscritores de cada um. Na última linha, mostra o total de subscritores dos três canais, calculado a partir dos atributos: `168`.
+
+Rever: [Quando é que o construtor trabalha](../02-objetos-classes-instancias.md#quando-é-que-o-construtor-trabalha).
+
+### Exercício 3: Subscrever
+
+Acrescenta à classe um método `subscrever()`, que soma 1 aos subscritores deste canal e devolve o número que fica. No fim do ficheiro, `print(skate.subscrever())` mostra `4`, e `print(gatos.subscritores)` continua a mostrar `120`.
+
+Rever: [O método retirar em Python](../02-objetos-classes-instancias.md#o-método-retirar-em-python).
+
+### Exercício 4: Muitos de uma vez
+
+Um vídeo que se torna viral traz muitos subscritores de uma vez. Acrescenta à classe um método `ganhar(quantos)`, que os soma e devolve o número que fica. Os pedidos são sempre de números inteiros positivos.
+
+| Por esta ordem | O que mostra |
+| --- | ---: |
+| `print(gatos.ganhar(80))` | `200` |
+| `print(jogos.ganhar(5))` | `50` |
+| `print(skate.subscritores)` | `4` |
+
+Rever: [O método retirar em Python](../02-objetos-classes-instancias.md#o-método-retirar-em-python).
+
+### Exercício 5: A placa
+
+A aplicação oferece uma placa aos canais com 100 000 subscritores ou mais. Acrescenta à classe um método `tem_placa()`, que devolve `True` ou `False` e não muda nada.
+
+| Por esta ordem | O que mostra |
+| --- | ---: |
+| `print(gatos.ganhar(99799))` | `99999` |
+| `print(gatos.tem_placa())` | `False` |
+| `print(gatos.subscrever())` | `100000` |
+| `print(gatos.tem_placa())` | `True` |
+| `print(jogos.tem_placa())` | `False` |
+
+Rever: [Método: uma operação que pertence ao objeto](../02-objetos-classes-instancias.md#método-uma-operação-que-pertence-ao-objeto).
 
 <details>
 <summary>Pista</summary>
 
-Para cada item, decide se é a descrição comum, o nome que fica a apontar para um objeto acabado de criar, ou um valor que fica guardado dentro desse objeto. Uma variável não é o objeto: é a etiqueta colada nele.
+Em Python, os números escrevem-se sem espaços: `100000`. Uma comparação, como `6 > 2`, já dá `True` ou `False`.
 
 </details>
 
-## Exercício 2: Atributo ou parâmetro
+## Ler antes de executar
 
-A escola regista os cacifos dos alunos, com o número e o piso de cada um. Um colega escreveu a classe `Cacifo` com nomes curtos nos parâmetros do construtor:
+As respostas dos exercícios 6 a 8 vão para o `respostas-02.md`, cada uma por baixo do número do exercício.
+
+### Exercício 6: Classe, variável ou valor de atributo
+
+Cada uma destas três linhas vem de um programa diferente. O construtor de cada classe guarda em atributos os valores que recebe.
+
+```python partial
+trigo = Item("A06", "Trigo", 10)
+filme = Filme("A Noite dos Zombies", 95)
+cacifo_b = Cacifo(14, "Piso 1")
+```
+
+1. Classifica cada um destes nove elementos como classe, variável que aponta para uma instância ou valor de atributo: `Filme`, `"Trigo"`, `cacifo_b`, `14`, `Item`, `filme`, `"A Noite dos Zombies"`, `trigo` e `Cacifo`.
+2. Escolhe uma das três linhas e descreve o que ela faz numa frase com as palavras classe, instância e valor de atributo.
+
+Rever: [Classe e instância](../02-objetos-classes-instancias.md#classe-e-instância) e [Um objeto reúne dados e operações](../02-objetos-classes-instancias.md#um-objeto-reúne-dados-e-operações).
+
+### Exercício 7: Quantos objetos, quantos nomes
+
+Este programa usa a classe `Item` do laboratório, com o método `retirar`:
+
+```python partial
+a = Item("A13", "Bola de neve", 10)
+b = Item("A14", "Ovo", 8)
+c = a
+d = c
+d.retirar(3)
+b.retirar(1)
+
+print(a.quantidade, b.quantidade, c.quantidade, d.quantidade)
+print(a is d, b is c)
+```
+
+1. Sem executar, quantos objetos da classe `Item` existem no fim do programa, e quantos nomes apontam para eles?
+2. Desenha numa folha como ficam no fim: uma caixa por objeto, com a quantidade lá dentro, e uma etiqueta por nome, colada na caixa para onde o nome aponta.
+3. Que duas linhas mostra o programa? Descobre-as a partir do desenho. Depois confirma, com o programa num ficheiro `etiquetas.py`.
+
+Rever: [Cada instância é um objeto diferente](../02-objetos-classes-instancias.md#cada-instância-é-um-objeto-diferente).
+
+<details>
+<summary>Pista</summary>
+
+Desenha primeiro as caixas, uma por cada `Item(...)`. Depois segue as linhas pela ordem e cola cada etiqueta na caixa para onde o nome aponta nesse momento.
+
+</details>
+
+### Exercício 8: O valor devolvido e o estado
+
+Este programa usa a mesma classe `Item`:
+
+```python partial
+carvao = Item("A07", "Carvão", 12)
+restam = carvao.retirar(4)
+carvao.retirar(2)
+print(restam, carvao.quantidade)
+print(carvao.retirar(1))
+print(carvao.quantidade)
+```
+
+1. Sem executar, diz que três linhas mostra o programa.
+2. Explica os dois números da primeira linha, com as palavras "devolve" e "atributo".
+3. O que acontece na linha `print(carvao.retirar(1))`, por ordem, até o número aparecer no ecrã?
+
+Rever: [O método retirar em Python](../02-objetos-classes-instancias.md#o-método-retirar-em-python).
+
+<details>
+<summary>Pista</summary>
+
+Segue o programa linha a linha com duas colunas: o atributo `quantidade` do carvão e a variável `restam`. Em cada linha, vê qual das duas muda.
+
+</details>
+
+## Programas de outras pessoas
+
+### Exercício 9: Atributo ou parâmetro
+
+A escola regista os cacifos dos alunos. Um colega escreveu a classe `Cacifo` com nomes curtos nos parâmetros do construtor:
 
 ```python
-# Ficha 02, exercício 2: a classe Cacifo do colega, com nomes curtos.
+# cacifo.py: a classe Cacifo do colega, com nomes curtos.
 
 class Cacifo:
-    """Descreve um cacifo da escola: o número e o piso onde está."""
+    """Um cacifo da escola, com o número e o piso onde está."""
 
     def __init__(self, n, p):
         """Prepara um cacifo acabado de criar, guardando os dois dados recebidos."""
@@ -49,203 +156,167 @@ print(cacifo.numero)
 print(cacifo.n)
 ```
 
-Copia o programa para o script `cacifo.py`. As respostas deste exercício ficam num comentário no fim do script.
-
-1. Sem executar, diz o que acontece em cada uma das duas linhas do fim, e explica porquê numa frase. Executa depois para confirmares.
-2. Com nomes compridos, o construtor seria `def __init__(self, numero, piso):`, com as linhas `self.numero = numero` e `self.piso = piso`, e faria o mesmo trabalho. Qual dos dois construtores preferias encontrar num programa escrito por outra pessoa, e porquê?
+Prevê o que acontece em cada uma das duas linhas do fim, e confirma no `cacifo.py`. Num comentário no fim do ficheiro, explica porque é que uma funciona e a outra não.
 
 Rever: [O `self.` decide o que fica no objeto](../02-objetos-classes-instancias.md#o-self-decide-o-que-fica-no-objeto).
 
-<details>
-<summary>Pista</summary>
+### Exercício 10: Um construtor que não aceita os valores
 
-Em cada linha do construtor do colega, compara o que está à esquerda do `=` com o que está à direita. Qual dos dois fica no objeto quando o construtor acaba?
-
-</details>
-
-## Exercício 3: Quantos objetos, quantos nomes
-
-Este programa usa a classe `Artigo` com o método `retirar`, como o segundo programa do guia.
+Outro colega escreveu este programa, e o Python parou na linha que cria a flecha:
 
 ```python
-# Ficha 02, exercício 3: quantos objetos e quantos nomes.
+# colega.py: um construtor com um engano.
 
-class Artigo:
-    """Descreve um artigo do inventário: um material com código, nome e quantidade."""
-
-    def __init__(self, codigo, nome, quantidade):
-        """Prepara um artigo acabado de criar, guardando os três dados recebidos."""
-        self.codigo = codigo
-        self.nome = nome
-        self.quantidade = quantidade
-
-    def retirar(self, unidades):
-        """Retira unidades a este artigo e devolve a quantidade que fica.
-
-        Esta primeira versão ainda não verifica se o pedido é possível.
-        Nos programas deste tema só fazemos pedidos que sabemos serem válidos.
-        """
-        self.quantidade = self.quantidade - unidades
-        return self.quantidade
-
-
-a = Artigo("A13", "Compasso", 10)
-b = Artigo("A14", "Esquadro", 4)
-c = a
-d = c
-d.retirar(3)
-b.retirar(1)
-
-print(a.quantidade, b.quantidade, c.quantidade, d.quantidade)
-print(a is d, b is c)
-```
-
-Copia o programa para o script `etiquetas.py`.
-
-1. Sem executar, quantos objetos do tipo `Artigo` existem no fim do programa, e quantos nomes apontam para eles? Escreve os dois números num comentário no início do script. Depois desenha numa folha como ficam no fim do programa: uma caixa por objeto e uma etiqueta por nome, colada na caixa para onde o nome aponta.
-2. A linha `d = c` não tem `Artigo(...)` e não usa o nome `a`. Para que objeto fica a apontar o nome `d`? Explica numa frase, num comentário junto dessa linha.
-3. Que duas linhas mostra o programa? Descobre-as de cabeça, sem as escrever, e executa para confirmares.
-
-Rever: [Cada instância é um objeto diferente](../02-objetos-classes-instancias.md#cada-instância-é-um-objeto-diferente) e [O método retirar em Python](../02-objetos-classes-instancias.md#o-método-retirar-em-python).
-
-<details>
-<summary>Pista</summary>
-
-Desenha primeiro as caixas, uma por cada `Artigo(...)` do programa. Depois segue as linhas pela ordem e cola cada etiqueta na caixa para onde o nome aponta nesse momento.
-
-</details>
-
-## Exercício 4: O valor devolvido e o estado
-
-Este programa usa a mesma classe do exercício 3, com um só artigo, o marcador.
-
-```python
-# Ficha 02, exercício 4: o marcador e o valor que o método devolve.
-
-class Artigo:
-    """Descreve um artigo do inventário: um material com código, nome e quantidade."""
-
-    def __init__(self, codigo, nome, quantidade):
-        """Prepara um artigo acabado de criar, guardando os três dados recebidos."""
-        self.codigo = codigo
-        self.nome = nome
-        self.quantidade = quantidade
-
-    def retirar(self, unidades):
-        """Retira unidades a este artigo e devolve a quantidade que fica.
-
-        Esta primeira versão ainda não verifica se o pedido é possível.
-        Nos programas deste tema só fazemos pedidos que sabemos serem válidos.
-        """
-        self.quantidade = self.quantidade - unidades
-        return self.quantidade
-
-
-marcador = Artigo("A07", "Marcador", 12)
-restam = marcador.retirar(5)
-marcador.retirar(2)
-print(restam, marcador.quantidade)
-print(marcador.retirar(1))
-print(marcador.quantidade)
-```
-
-Copia o programa para o script `marcador.py`.
-
-1. Descobre de cabeça as três linhas que o programa mostra, e confirma-as a executar; não precisas de as escrever.
-2. Explica os dois números da primeira linha do ecrã numa ou duas frases, num comentário no início do script, com as palavras "devolve" e "atributo".
-3. A linha `print(marcador.retirar(1))` faz duas coisas. Diz quais, pela ordem em que acontecem, num comentário junto dessa linha.
-
-Rever: [O método retirar em Python](../02-objetos-classes-instancias.md#o-método-retirar-em-python).
-
-<details>
-<summary>Pista</summary>
-
-Segue o programa linha a linha com duas colunas: o atributo `quantidade` do marcador e a variável `restam`. Em cada linha, pergunta-te se ela muda o atributo, a variável `restam`, ou as duas.
-
-</details>
-
-## Exercício 5: Da saída para o código
-
-Neste programa faltam as duas linhas que criam os artigos `primeiro` e `segundo`:
-
-```python partial
-# Ficha 02, exercício 5: da saída para o código.
-
-class Artigo:
-    """Descreve um artigo do inventário: um material com código, nome e quantidade."""
-
-    def __init__(self, codigo, nome, quantidade):
-        """Prepara um artigo acabado de criar, guardando os três dados recebidos."""
-        self.codigo = codigo
-        self.nome = nome
-        self.quantidade = quantidade
-
-
-# Aqui faltam as duas linhas que criam os artigos primeiro e segundo.
-
-print(primeiro.nome, primeiro.quantidade)
-print(segundo.codigo, segundo.nome)
-```
-
-Copia-o para o script `agrafador.py`. Com as duas linhas que faltam, o programa tem de mostrar exatamente isto:
-
-```text
-Agrafador 2
-A08 Furador
-```
-
-1. Escreve as duas linhas. A saída não mostra todos os valores de que o construtor precisa. Os que faltam escolhes tu, com um código que ainda não exista e uma quantidade possível. Num comentário no início do script, explica numa frase porque é que tens de os escrever, se não aparecem no ecrã.
-2. Um colega escreveu a primeira linha assim: `primeiro = Artigo("Agrafador", "A09", 2)`. Sem mudares o teu programa, diz o que mostraria a primeira linha do ecrã com a linha dele. No mesmo comentário, explica porque é que o Python não se queixou.
-
-Rever: [Quando é que o construtor trabalha](../02-objetos-classes-instancias.md#quando-é-que-o-construtor-trabalha).
-
-<details>
-<summary>Pista</summary>
-
-Para cada valor do ecrã, vê no `print` de que atributo ele vem. Depois procura no construtor o parâmetro que dá o valor a esse atributo, e em que lugar da linha do `def` está.
-
-</details>
-
-## Exercício 6: Um construtor que não aceita os valores
-
-Um colega escreveu este programa, e o Python parou logo na linha que cria o caderno:
-
-```python
-# Ficha 02, exercício 6: o programa do colega.
-
-class Artigo:
-    """Descreve um artigo do inventário: um material com código, nome e quantidade."""
+class Item:
+    """Um item do inventário do jogo, com código, nome e quantidade."""
 
     def __init__(codigo, nome, quantidade):
-        """Prepara um artigo acabado de criar, guardando os três dados recebidos."""
+        """Prepara um item acabado de criar, guardando os três dados recebidos."""
         self.codigo = codigo
         self.nome = nome
         self.quantidade = quantidade
 
 
-caderno = Artigo("A01", "Caderno", 6)
-print(caderno.nome, caderno.quantidade)
+flecha = Item("A01", "Flecha", 6)
+print(flecha.nome, flecha.quantidade)
 ```
 
 A última linha da mensagem de erro foi esta:
 
 ```text
-TypeError: Artigo.__init__() takes 3 positional arguments but 4 were given
+TypeError: Item.__init__() takes 3 positional arguments but 4 were given
 ```
 
-Em português: o construtor da classe `Artigo` aceita 3 argumentos, mas recebeu 4. No Python 3.9 e nas versões anteriores, a mensagem começa por `__init__()`, sem `Artigo.` à frente.
+Em português: o construtor da classe `Item` aceita 3 argumentos, mas recebeu 4.
 
-Copia o programa para o script `colega.py`.
-
-1. A mensagem diz que o construtor recebeu 4 valores, e o colega só escreveu três. De onde vem o quarto, e porque é que este construtor não tem lugar para ele? Responde num comentário no fim do script.
-2. Corrige o programa mudando uma única linha, para mostrar `Caderno 6`.
+1. Corrige o `colega.py`, mudando uma única linha, para mostrar `Flecha 6`.
+2. O colega só escreveu três valores. Num comentário no fim do ficheiro, explica de onde vem o quarto.
 
 Rever: [Quando é que o construtor trabalha](../02-objetos-classes-instancias.md#quando-é-que-o-construtor-trabalha).
 
 <details>
 <summary>Pista</summary>
 
-Conta os lugares que a linha do `def __init__` do colega tem. Depois conta os valores que o Python entrega ao construtor, sem esqueceres o que ele entrega sozinho, e que não está escrito na chamada.
+Conta os lugares que a linha do `def __init__` do colega tem. Depois conta os valores que o Python entrega ao construtor, com o que ele entrega sozinho.
+
+</details>
+
+### Exercício 11: Da saída para o código
+
+A este programa faltam as duas linhas que criam os itens `primeiro` e `segundo`. A classe é a `Item` do laboratório.
+
+```python partial
+print(primeiro.nome, primeiro.quantidade)
+print(segundo.codigo, segundo.nome)
+```
+
+Com elas, num ficheiro `saida.py`, tem de aparecer exatamente isto:
+
+```text
+Escudo 1
+A08 Osso
+```
+
+1. Escreve as duas linhas. A saída não mostra todos os valores de que o construtor precisa. Os que faltam escolhes tu, dentro das regras do inventário.
+2. Um colega escreveu, noutro programa, `primeiro = Item("Pão", "A03", 5)`. Num comentário no fim do ficheiro, diz o que mostrava `print(primeiro.nome, primeiro.quantidade)`, e porque é que o Python não se queixou.
+
+Rever: [Quando é que o construtor trabalha](../02-objetos-classes-instancias.md#quando-é-que-o-construtor-trabalha).
+
+<details>
+<summary>Pista</summary>
+
+Para cada valor do ecrã, vê no `print` de que atributo ele vem. Depois procura em que lugar da linha `def __init__` está o parâmetro que lhe dá o valor.
+
+</details>
+
+### Exercício 12: Três erros na bateria
+
+Este programa segue a bateria de dois telemóveis, em percentagem. A Rita tinha 80%, e o Leo 30%. Cada um viu um vídeo, que gastou 15%. O programa tem três erros:
+
+```python
+# telemovel.py: a bateria de dois telemóveis. O programa tem três erros.
+
+class Telemovel:
+    """Um telemóvel, com a pessoa que o usa e a bateria, em percentagem."""
+
+    def __init__(self, dono, bateria):
+        """Prepara um telemóvel acabado de criar, guardando os dois dados recebidos."""
+        self.dono = dono
+        self.bateria = bateria
+
+    def gastar(self, percentagem):
+        """Gasta bateria a este telemóvel e devolve a que fica."""
+        self.bateria = percentagem
+        return self.bateria
+
+    def esta_fraco(self):
+        """Devolve True se a bateria for menor do que 20, e não muda nada."""
+        return self.bateria < 20
+
+
+rita = Telemovel("Rita")
+leo = Telemovel("Leo", 30)
+
+rita.gastar(15)
+leo.gastar(15)
+
+print(rita.dono, rita.bateria, rita.esta_fraco)
+print(leo.dono, leo.bateria, leo.esta_fraco())
+```
+
+O programa certo mostra isto:
+
+```text
+Rita 65 False
+Leo 15 True
+```
+
+Corrige o `telemovel.py`, um erro de cada vez, e executa depois de cada correção. No fim do ficheiro, escreve três linhas sobre o erro que faz a bateria da Rita ficar com o número errado:
+
+```python partial
+# Caso: o que devia aparecer e o que apareceu.
+# Causa: porque é que acontece.
+# Mudei: a linha, antes e depois.
+```
+
+Rever: [O método retirar em Python](../02-objetos-classes-instancias.md#o-método-retirar-em-python) e [Erros frequentes](../02-objetos-classes-instancias.md#erros-frequentes).
+
+<details>
+<summary>Pista</summary>
+
+A linha do Leo parece certa, mas não prova nada. Segue os valores da Rita dentro do `gastar`.
+
+</details>
+
+## De raiz
+
+### Exercício 13: As mascotes
+
+Num jogo, cada mascote tem um nome e um nível de fome, que é um número inteiro, 0 ou mais. Quanto maior o número, mais fome tem. No `mascote.py`, escreve a classe `Mascote`, com três métodos:
+
+- `brincar()` soma 2 à fome e devolve a que fica;
+- `comer(quanto)` tira à fome o que recebe e devolve a que fica. Se receber mais do que a fome que há, a fome fica em 0;
+- `tem_fome()` devolve `True` quando a fome é 5 ou mais, e não muda nada.
+
+Cria duas mascotes: `bolota`, com o nome `Bolota` e fome 3, e `trovao`, com o nome `Trovão` e fome 6. Depois, mostra o resultado destes pedidos:
+
+| Por esta ordem | O que mostra |
+| --- | ---: |
+| `bolota.tem_fome()` | `False` |
+| `bolota.brincar()` | `5` |
+| `bolota.tem_fome()` | `True` |
+| `trovao.comer(4)` | `2` |
+| `trovao.tem_fome()` | `False` |
+| `bolota.comer(9)` | `0` |
+| `bolota.fome` | `0` |
+| `trovao.fome` | `2` |
+
+Rever: [Uma classe e dois objetos](../02-objetos-classes-instancias.md#uma-classe-e-dois-objetos) e [O método retirar em Python](../02-objetos-classes-instancias.md#o-método-retirar-em-python).
+
+<details>
+<summary>Pista</summary>
+
+Escreve primeiro a classe só com o construtor e cria as duas mascotes. Junta os métodos um a um, e testa cada um antes de escreveres o seguinte.
 
 </details>
 
@@ -253,58 +324,37 @@ Conta os lugares que a linha do `def __init__` do colega tem. Depois conta os va
 
 ### Desafio 1: Um nome que muda de objeto
 
-Este programa usa a mesma classe do exercício 3, com dois artigos e um nome a mais, `escolhido`.
+Este programa usa a classe `Item` do laboratório, com dois itens e um nome a mais, `escolhido`:
 
-```python
-# Ficha 02, desafio 1: um nome que muda de objeto.
-
-class Artigo:
-    """Descreve um artigo do inventário: um material com código, nome e quantidade."""
-
-    def __init__(self, codigo, nome, quantidade):
-        """Prepara um artigo acabado de criar, guardando os três dados recebidos."""
-        self.codigo = codigo
-        self.nome = nome
-        self.quantidade = quantidade
-
-    def retirar(self, unidades):
-        """Retira unidades a este artigo e devolve a quantidade que fica.
-
-        Esta primeira versão ainda não verifica se o pedido é possível.
-        Nos programas deste tema só fazemos pedidos que sabemos serem válidos.
-        """
-        self.quantidade = self.quantidade - unidades
-        return self.quantidade
-
-
-caneta = Artigo("A03", "Caneta", 8)
-borracha = Artigo("A04", "Borracha", 3)
-escolhido = borracha
-caneta.retirar(2)
+```python partial
+maca = Item("A04", "Maçã", 8)
+osso = Item("A08", "Osso", 3)
+escolhido = osso
+maca.retirar(2)
 escolhido.retirar(1)
-escolhido = caneta
+escolhido = maca
 escolhido.retirar(3)
-print(caneta.quantidade, borracha.quantidade)
+print(maca.quantidade, osso.quantidade)
 ```
 
-Copia o programa para o script `escolhido.py`. Descobre de cabeça a linha que o programa mostra. Depois, num comentário no fim do script, explica por palavras o que mudou na linha `escolhido = caneta` e o que não mudou.
+Descobre a linha que o programa mostra, e confirma-a num ficheiro `escolhido.py`. Num comentário no fim, explica o que mudou na linha `escolhido = maca`, e o que não mudou.
 
 Rever: [Cada instância é um objeto diferente](../02-objetos-classes-instancias.md#cada-instância-é-um-objeto-diferente).
 
 <details>
 <summary>Pista</summary>
 
-Segue o programa linha a linha. Depois de cada linha, vê a quantidade da caneta, a da borracha e a caixa para onde aponta a etiqueta `escolhido`. Um pedido feito através desse nome chega a essa caixa.
+Desenha as duas caixas e segue a etiqueta `escolhido`, linha a linha. Um pedido feito através dela chega à caixa onde está colada nesse momento.
 
 </details>
 
-### Desafio 2: Um método novo, adicionar
+### Desafio 2: Devolver ou não devolver
 
-Copia para o script `adicionar.py` o segundo programa do guia, em [O método retirar em Python](../02-objetos-classes-instancias.md#o-método-retirar-em-python). Acrescenta à classe `Artigo` um método `adicionar`, que junta unidades à quantidade de um artigo. Como o `retirar`, o método ainda não precisa de verificar se o pedido é possível.
+Copia a classe `Item` do laboratório para um ficheiro `adicionar.py` e acrescenta-lhe um método `adicionar(unidades)`, que junta unidades à quantidade. Como o `retirar`, ainda não verifica o pedido.
 
-Decide o que o `adicionar` devolve: a quantidade que fica, como o `retirar`, ou nada. Justifica a escolha numa frase, num comentário por cima do método, e diz na docstring o que o método devolve.
+Decide se o `adicionar` devolve a quantidade que fica ou não devolve nada. Di-lo na docstring, e justifica a escolha num comentário no fim do ficheiro.
 
-No fim do programa, adiciona 4 unidades à pasta, retira-lhe 1 a seguir e mostra as quantidades dos dois artigos. Têm de aparecer 4 para o caderno e 5 para a pasta.
+Para o testares, cria a flecha, com 6, e a tocha, com 2. Adiciona 4 tochas, retira 1 tocha e retira 2 flechas. No fim, mostra as duas quantidades: 4 para a flecha e 5 para a tocha.
 
 Rever: [O método retirar em Python](../02-objetos-classes-instancias.md#o-método-retirar-em-python).
 
@@ -320,51 +370,38 @@ Pensa em quem vai usar o método. Precisa do valor logo a seguir à chamada, ou 
 Um colega escreveu o método `retirar` de outra maneira e testou-o com este programa:
 
 ```python
-# Ficha 02, desafio 3: o método retirar do colega.
+# desafio.py: o método retirar do colega.
 
-class Artigo:
-    """Descreve um artigo do inventário: um material com código, nome e quantidade."""
+class Item:
+    """Um item do inventário do jogo, com código, nome e quantidade."""
 
     def __init__(self, codigo, nome, quantidade):
-        """Prepara um artigo acabado de criar, guardando os três dados recebidos."""
+        """Prepara um item acabado de criar, guardando os três dados recebidos."""
         self.codigo = codigo
         self.nome = nome
         self.quantidade = quantidade
 
     def retirar(self, unidades):
-        """Retira unidades a este artigo e devolve a quantidade que fica."""
-        caderno.quantidade = caderno.quantidade - unidades
-        return caderno.quantidade
+        """Retira unidades a este item e devolve a quantidade que fica."""
+        flecha.quantidade = flecha.quantidade - unidades
+        return flecha.quantidade
 
 
-caderno = Artigo("A01", "Caderno", 6)
-pasta = Artigo("A02", "Pasta", 2)
+flecha = Item("A01", "Flecha", 6)
+tocha = Item("A02", "Tocha", 2)
 
-caderno.retirar(2)
-print("Teste 1:", caderno.quantidade, pasta.quantidade)
+flecha.retirar(2)
+print("Teste 1:", flecha.quantidade, tocha.quantidade)
 
-pasta.retirar(1)
-print("Teste 2:", caderno.quantidade, pasta.quantidade)
+tocha.retirar(1)
+print("Teste 2:", flecha.quantidade, tocha.quantidade)
 ```
 
-Copia o programa para o script `desafio.py`.
-
 1. Sem executar, que duas linhas mostra o programa? Em qual dos dois testes é que o método faz o que devia?
-2. Explica num comentário no fim do script, com a palavra `self`, o que está errado no método. Depois corrige-o.
-3. Sem a correção, o colega usou a mesma classe noutro programa, em que os artigos se chamam `regua` e `esquadro` e não há nenhum nome `caderno`. Prevê o que acontece na primeira chamada a `retirar`. Para confirmares, copia outra vez o programa do colega, sem a correção, para o script `desafio_regua.py`, e troca as linhas que vêm depois da classe por estas:
+2. Num programa com outros itens, e sem nenhuma variável `flecha`, o que acontecia na primeira chamada ao `retirar` do colega? Experimenta: sem mexeres na classe, põe uma maçã no lugar da flecha nas linhas de baixo. Depois repõe a flecha.
+3. Corrige o método no `desafio.py`. Num comentário no fim, explica o que estava errado, com a palavra `self`.
 
-   ```python partial
-   regua = Artigo("A06", "Régua", 10)
-   esquadro = Artigo("A14", "Esquadro", 4)
-
-   regua.retirar(2)
-   print("Teste 1:", regua.quantidade, esquadro.quantidade)
-
-   esquadro.retirar(1)
-   print("Teste 2:", regua.quantidade, esquadro.quantidade)
-   ```
-
-Rever: [O método retirar em Python](../02-objetos-classes-instancias.md#o-método-retirar-em-python) e [Quando é que o construtor trabalha](../02-objetos-classes-instancias.md#quando-é-que-o-construtor-trabalha).
+Rever: [O método retirar em Python](../02-objetos-classes-instancias.md#o-método-retirar-em-python).
 
 <details>
 <summary>Pista</summary>
@@ -375,9 +412,12 @@ Em cada teste, vê que objeto é o `self` e que objeto o método altera.
 
 ## Critérios de conclusão
 
-- Fizeste os exercícios 1 a 6, cada um no seu script, com as respostas escritas em comentários, e o desenho do exercício 3 numa folha.
-- Nas respostas por palavras, usaste as palavras que cada alínea pede.
-- O programa do exercício 5 mostra exatamente `Agrafador 2` e `A08 Furador`.
-- O programa do exercício 6 mostra `Caderno 6`, com uma só linha mudada.
+- O `canal.py` tem a classe com o construtor e três métodos, e mostra os resultados dos exercícios 1 a 5.
+- O `respostas-02.md` tem as respostas dos exercícios 6 a 8, e a folha tem o desenho do exercício 7.
+- O `etiquetas.py` confirma as duas linhas do exercício 7.
+- O `cacifo.py`, o `colega.py` e o `saida.py` têm a explicação num comentário no fim.
+- O `telemovel.py` mostra as duas linhas certas e acaba com as três linhas sobre o erro da bateria da Rita.
+- O `mascote.py` dá os oito resultados da tabela, e um pedido a uma mascote não muda a outra.
+- Entregas a pasta `tema-02` e a folha do desenho, pelo meio que o professor indicar.
 
 ![Rodapé](../../imagens/rodape.png)
