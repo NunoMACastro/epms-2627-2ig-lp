@@ -1,11 +1,20 @@
 /* estilos.css: a apresentação da página do inventário. */
 
 body {
-  font-family: system-ui, sans-serif;
+  font-family: "Lucida Console", Monaco, monospace;
   line-height: 1.5;
   color: #1f1f1f;
-  background-color: #ffffff;
+  background-color: #6b4a2f;
+  border-top: 3rem solid #5a8a34;
+  margin: 0;
+}
+
+main {
+  background-color: #c6c6c6;
+  border: 4px outset #dcdcdc;
+  max-width: 44rem;
   margin: 2rem;
+  padding: 1rem 1.5rem;
 }
 
 input,
@@ -16,11 +25,12 @@ button {
 
 button {
   color: #ffffff;
-  background-color: #1f4e8c;
+  background-color: #5c5c5c;
+  border: 3px outset #9a9a9a;
 }
 
 input:focus-visible,
 button:focus-visible {
-  outline: 3px solid #b35c00;
+  outline: 3px solid #a33c00;
   outline-offset: 2px;
 }

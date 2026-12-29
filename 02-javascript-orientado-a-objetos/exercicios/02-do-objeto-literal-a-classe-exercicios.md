@@ -2,13 +2,11 @@
 
 # Ficha de exercícios: Do objeto literal à classe
 
-Praticas o objeto literal, a classe com o `constructor` e o `new`, o `this` de cada pedido e a procura de erros numa classe. Os exercícios 1 a 5 são obrigatórios. Entregas a pasta `ficha-02` pelo meio que o professor indicar. As respostas escritas vão para comentários no fim do `exercicios.js`, cada uma começada pelo número do exercício. Para rever: o [guia do tema](../02-do-objeto-literal-a-classe.md) e o [laboratório](../laboratorios/02-do-objeto-literal-a-classe-laboratorio.md).
+Praticas o objeto literal, o `this`, a classe com o `constructor` e o `new`, e a ligação de um objeto a um botão. Os exercícios 1 a 14 são obrigatórios. Trabalha numa pasta `ficha-02`, com um ficheiro de JavaScript por assunto. Cada classe, método e função leva JSDoc. Para rever: o [guia do tema](../02-do-objeto-literal-a-classe.md) e o [laboratório](../laboratorios/02-do-objeto-literal-a-classe-laboratorio.md).
 
 ## O cenário
 
-É o jogo de aventura da ficha anterior. A personagem tem pontos de vida, de 0 a 100, e apanha moedas pelo caminho, que guarda numa bolsa com lugar para 20. A vida nunca passa de 100, e as moedas nunca passam de 20: as que não cabem na bolsa perdem-se. Em todos os exercícios, o resultado certo de cada caso tira-se destas regras, e não do teu código.
-
-Cria a pasta `ficha-02`, com este `index.html`, a página de treino, e um `exercicios.js` vazio:
+Na pasta `ficha-02`, cria este `index.html`, a página de treino. A linha do `script` aponta para o ficheiro do exercício que estás a fazer: começa no `trotinete.js`, e mudas o nome quando mudares de ficheiro.
 
 ```html
 <!doctype html>
@@ -17,7 +15,7 @@ Cria a pasta `ficha-02`, com este `index.html`, a página de treino, e um `exerc
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Ficha do tema 02</title>
-    <script src="exercicios.js" defer></script>
+    <script src="trotinete.js" defer></script>
   </head>
   <body>
     <main>
@@ -28,49 +26,101 @@ Cria a pasta `ficha-02`, com este `index.html`, a página de treino, e um `exerc
 </html>
 ```
 
-O código de cada exercício vai para o `exercicios.js`. Quando passas ao exercício seguinte, o código do anterior fica com `//` no início de cada linha, com o `Toggle Line Comment` do menu `Edit`. A exceção é a classe do exercício 2, que fica ativa, porque o exercício 3 e os desafios a usam. Os testes do exercício 2 ficam com `//`.
+O que escreveres no fim de um ficheiro pode lá ficar: na consola, as linhas de cada exercício aparecem por baixo das dos anteriores.
 
-## Exercício 1: A personagem num objeto literal
+## A trotinete
 
-No `exercicios.js`, escreve um objeto literal `heroi` para a personagem Aria, que tem 40 pontos de vida e 0 moedas. Dá-lhe um método `apanharMoedas(quantidade)`, com JSDoc, que soma à personagem as moedas apanhadas, sem passar das 20 da bolsa, e devolve o total que ela fica a ter. Só conta um número de moedas maior do que 0: com 0, ou com um número negativo, as moedas ficam como estavam.
+Uma trotinete elétrica tem um modelo, uma velocidade, em km/h, e uma bateria, de 0 a 100%. Os exercícios 1 a 4 fazem-se no `trotinete.js`.
 
-Testa com um `console.log` para cada pedido, por esta ordem: apanhar 3, apanhar 5, apanhar 15 e apanhar -2. No fim, mostra `heroi.moedas`.
+### Exercício 1: Um objeto para a trotinete
 
-Rever: [Um objeto literal junta os dados do artigo](../02-do-objeto-literal-a-classe.md#um-objeto-literal-junta-os-dados-do-artigo) e [O método do objeto e o `this`](../02-do-objeto-literal-a-classe.md#o-método-do-objeto-e-o-this).
+Escreve um objeto literal `trotinete`, com o modelo `Volt`, a velocidade 10 e a bateria 60. Mostra na consola o modelo e a bateria. Depois, muda a velocidade para 15 e mostra-a. A consola mostra `Volt 60` e `15`.
+
+Rever: [Um objeto literal junta os dados do item](../02-do-objeto-literal-a-classe.md#um-objeto-literal-junta-os-dados-do-item).
+
+### Exercício 2: A trotinete descreve-se
+
+Acrescenta ao objeto um método `descrever()`, que devolve um texto com os três dados. No fim do ficheiro, mostra-o na consola: `Volt, 15 km/h, bateria 60%`.
+
+Rever: [O método do objeto e o `this`](../02-do-objeto-literal-a-classe.md#o-método-do-objeto-e-o-this).
+
+### Exercício 3: Acelerar
+
+Acrescenta ao objeto um método `acelerar(quanto)`, que soma à velocidade os km/h que recebe e devolve a velocidade que fica. A trotinete não passa dos 25 km/h. Só conta um valor maior do que 0: com outro, a velocidade fica como estava.
+
+| Pedido, por esta ordem | Devolve |
+| --- | ---: |
+| `trotinete.acelerar(5)` | `20` |
+| `trotinete.acelerar(10)` | `25` |
+| `trotinete.acelerar(-5)` | `25` |
+
+Rever: [O método do objeto e o `this`](../02-do-objeto-literal-a-classe.md#o-método-do-objeto-e-o-this).
+
+### Exercício 4: Andar gasta bateria
+
+Acrescenta ao objeto um método `andar(quilometros)`, que gasta 5% da bateria por cada quilómetro e devolve a bateria que fica. A bateria nunca desce abaixo de 0, e, quando chega a 0, a trotinete para: a velocidade passa também a 0. Enquanto houver bateria, a velocidade não muda.
+
+Testa-o no fim do ficheiro, a seguir aos pedidos do exercício 3. Só tens de tratar quilómetros maiores do que 0, e o `acelerar` fica como está, mesmo sem bateria.
+
+| Por esta ordem | O que mostra |
+| --- | ---: |
+| `trotinete.andar(2)` | `50` |
+| `trotinete.velocidade` | `25` |
+| `trotinete.andar(10)` | `0` |
+| `trotinete.velocidade` | `0` |
+| `trotinete.andar(1)` | `0` |
+
+Rever: [O método do objeto e o `this`](../02-do-objeto-literal-a-classe.md#o-método-do-objeto-e-o-this).
 
 <details>
 <summary>Pista</summary>
 
-O método muda uma propriedade do próprio objeto. Dentro do método, que palavra te dá esse objeto?
+O método recebe quilómetros, e a bateria mede-se em percentagem. Quanto gastam 2 quilómetros?
 
 </details>
 
-## Exercício 2: A classe Personagem
+## A personagem
 
-Passa a personagem para uma classe `Personagem`, com JSDoc na classe, no `constructor` e em cada método. Cada personagem recebe o nome e os pontos de vida quando é criada, e começa sempre com 0 moedas. A classe tem três métodos:
+No jogo de aventura da ficha anterior, uma personagem tem pontos de vida, de 0 a 100, e uma bolsa onde guarda as moedas que apanha. Os exercícios 5 a 9 fazem-se no `personagem.js`.
 
-- `beberPocao(cura)`: soma a cura à vida, sem a vida passar de 100, e devolve a vida que fica;
-- `apanharMoedas(quantidade)`: com a regra do exercício 1;
-- `descrever()`: devolve um texto como `Aria: vida 40, moedas 0`.
+### Exercício 5: A classe Personagem
 
-Cria a Aria, com 40 pontos de vida, e o Bruno, com 90. Testa com um `console.log` para cada pedido, por esta ordem: a Aria bebe uma poção de 25, o Bruno bebe uma de 25 e a Aria apanha 3 moedas. No fim, mostra a descrição das duas personagens.
+Escreve uma classe `Personagem`. Cada personagem recebe o nome e os pontos de vida quando é criada, e começa sempre com 0 moedas. Cria a `aria`, com 40 pontos de vida, e o `bruno`, com 90, e mostra na consola o nome, a vida e as moedas de cada um. A consola mostra `Aria 40 0` e `Bruno 90 0`.
 
-Rever: [A classe, o `constructor` e o `new`](../02-do-objeto-literal-a-classe.md#a-classe-o-constructor-e-o-new) e [O mesmo método serve os dois artigos](../02-do-objeto-literal-a-classe.md#o-mesmo-método-serve-os-dois-artigos).
+Rever: [A classe, o `constructor` e o `new`](../02-do-objeto-literal-a-classe.md#a-classe-o-constructor-e-o-new).
 
-<details>
-<summary>Pista</summary>
+### Exercício 6: A personagem descreve-se
 
-Se a descrição mostrar `moedas undefined` ou `moedas NaN`, escreve na consola `new Personagem("Aria", 40)` e vê que propriedades tem uma personagem acabada de criar.
+Acrescenta à classe um método `descrever()`, que devolve um texto como `Aria: vida 40, moedas 0`. Mostra a descrição das duas personagens.
 
-</details>
+Rever: [Passo 2: a classe, com um método para se descrever](../02-do-objeto-literal-a-classe.md#passo-2-a-classe-com-um-método-para-se-descrever).
 
-## Exercício 3: Qual personagem muda
+### Exercício 7: Beber uma poção
 
-Com a tua classe do exercício 2 ativa, copia este código para o fim do `exercicios.js`:
+Acrescenta à classe um método `beberPocao(cura)`, que soma a cura à vida, sem a vida passar de 100, e devolve a vida que fica. A Aria e o Bruno bebem uma poção de 25 cada um, e a consola mostra `65` e `100`. Só tens de tratar curas maiores do que 0. No fim, mostra outra vez as duas descrições: `Aria: vida 65, moedas 0` e `Bruno: vida 100, moedas 0`.
+
+Rever: [O mesmo método serve os dois itens](../02-do-objeto-literal-a-classe.md#o-mesmo-método-serve-os-dois-itens).
+
+### Exercício 8: Apanhar moedas
+
+A bolsa de cada personagem só leva 20 moedas, e as que não cabem perdem-se. Acrescenta à classe um método `apanharMoedas(quantidade)`, que junta à bolsa as moedas apanhadas e devolve as que se perderam. Só conta um número de moedas maior do que 0.
+
+| Por esta ordem | O que mostra |
+| --- | ---: |
+| `aria.apanharMoedas(3)` | `0` |
+| `aria.apanharMoedas(15)` | `0` |
+| `aria.apanharMoedas(5)` | `3` |
+| `aria.apanharMoedas(-2)` | `0` |
+| `aria.moedas` | `20` |
+| `bruno.moedas` | `0` |
+
+Rever: [O mesmo método serve os dois itens](../02-do-objeto-literal-a-classe.md#o-mesmo-método-serve-os-dois-itens).
+
+### Exercício 9: Que personagem muda
+
+Copia este código para o fim do `personagem.js`:
 
 ```js partial
-// Ficha 02, exercício 3: qual personagem muda.
-
 const ines = new Personagem("Inês", 50);
 const rui = new Personagem("Rui", 95);
 const capitao = ines;
@@ -88,35 +138,90 @@ console.log(outraInes.nome === ines.nome);
 console.log(outraInes === ines);
 ```
 
-Descobre, sem correr, o que mostra cada uma das cinco linhas. Depois recarrega a página e confirma na consola. Cada linha em que falhaste leva um comentário, numa frase, com a razão.
+Antes de recarregares, prevê o que mostra cada uma das cinco linhas, e depois confirma na consola. Num comentário, por baixo do código, responde: quantas personagens cria ele, e que dois nomes apontam para a mesma?
 
 Rever: [Cada instância é um objeto diferente](../02-do-objeto-literal-a-classe.md#cada-instância-é-um-objeto-diferente).
 
-<details>
-<summary>Pista</summary>
+### Exercício 10: Literal ou classe
 
-Conta os `new` do código: cada um é uma personagem. Depois, para cada nome, vê para que personagem ele aponta.
+Para cada situação do jogo, decide se escrevias um objeto literal ou uma classe:
 
-</details>
-
-## Exercício 4: Literal ou classe
-
-Para cada situação do jogo, decide se escreves um objeto literal ou uma classe:
-
-1. A última jogada, para mostrar no ecrã do fim: o nível e os pontos feitos. Há só uma, e o programa não lhe pede nada.
+1. A última partida, para mostrar no ecrã do fim: o nível e os pontos feitos. Há só uma, e o programa não lhe pede nada.
 2. Os inimigos de um nível: cada um tem um nome e pontos de vida, há dezenas em cada nível, e todos podem perder vida quando são atingidos.
 3. Os três baús do nível 1: cada um tem moedas lá dentro, e todos se podem abrir.
 
-Para cada uma, escreve num comentário a tua escolha e a razão, numa frase. Depois, escreve no `exercicios.js` o objeto da situação 1, com valores teus.
+Escreve a tua escolha para cada uma, e a razão, numa frase, num ficheiro `respostas-02.md`, na pasta da ficha.
 
 Rever: [Um objeto literal ou uma classe](../02-do-objeto-literal-a-classe.md#um-objeto-literal-ou-uma-classe).
 
-## Exercício 5: Três erros na classe do cofre
+## A página da equipa
 
-Um colega escreveu a classe de um cofre do jogo, e o código tem três erros. Copia-o para o fim do `exercicios.js`.
+A Aria e o Bruno têm agora uma página, em que cada um bebe poções com o seu botão. Cria a pasta `equipa`, dentro da `ficha-02`, com este `index.html`. O campo já abre com `25` escrito, pelo atributo `value`.
+
+```html
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>A equipa</title>
+    <script src="equipa.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>A equipa</h1>
+      <p>
+        <label for="cura">Pontos de cura</label>
+        <input id="cura" type="text" value="25">
+      </p>
+      <p>
+        <button id="botao-aria" type="button">A Aria bebe</button>
+        <button id="botao-bruno" type="button">O Bruno bebe</button>
+      </p>
+      <p>
+        <output id="saida-aria"></output>
+      </p>
+      <p>
+        <output id="saida-bruno"></output>
+      </p>
+    </main>
+  </body>
+</html>
+```
+
+### Exercício 11: Um botão para cada um
+
+Cria o `equipa.js`, com a tua classe `Personagem` copiada, a Aria com 40 pontos de vida e o Bruno com 50. Ao abrir, a página mostra a descrição dos dois. Cada clique num botão dá à sua personagem uma poção com os pontos de cura do campo.
+
+Testa sem recarregar: com `25`, um clique no botão da Aria deixa-a com 65, e o Bruno com 50. Com `10`, um clique no do Bruno deixa-o com 60, e a Aria continua com 65.
+
+Rever: [Exemplo guiado: a flecha e a tocha na mesma página](../02-do-objeto-literal-a-classe.md#exemplo-guiado-a-flecha-e-a-tocha-na-mesma-página).
+
+### Exercício 12: Três maneiras de ligar um botão
+
+Chamemos `aoBeberBruno` à função do clique do Bruno. A linha que lhe liga o botão pode escrever-se de três maneiras, e só uma está certa:
+
+1. `botaoBruno.addEventListener("click", aoBeberBruno);`
+2. `botaoBruno.addEventListener("click", aoBeberBruno());`
+3. `botaoBruno.addEventListener("click", bruno.beberPocao);`
+
+Experimenta uma de cada vez: muda a linha, guarda, recarrega e carrega uma vez no botão do Bruno, com `25` no campo. Num comentário no fim do `equipa.js`, escreve para cada uma:
+
+- a vida do Bruno na página, ao abrir e depois do clique;
+- porque é que isso acontece, numa frase.
+
+No fim, deixa no script a que está certa.
+
+Rever: [O método separado do objeto perde o `this`](../02-do-objeto-literal-a-classe.md#o-método-separado-do-objeto-perde-o-this).
+
+## Tudo junto
+
+### Exercício 13: Três erros na classe do cofre
+
+Um colega escreveu a classe de um cofre do jogo, com três erros. Copia-a para um ficheiro `cofre.js`, na pasta `ficha-02`. Na página de treino, muda a linha do `script` para `cofre.js`.
 
 ```js partial
-// Ficha 02, exercício 5: a classe Cofre do colega, que tem três erros.
+// cofre.js: a classe Cofre do colega, que tem três erros.
 
 /**
  * Um cofre do jogo, com as moedas que estão lá dentro.
@@ -146,18 +251,80 @@ console.log(cofre.abrir());
 console.log(cofre.abrir());
 ```
 
-Põe a classe a funcionar sem mudares o que ela faz. No fim, a consola não mostra nenhum erro, e as duas linhas mostram `12` e `0`: a primeira vez tira as 12 moedas, e a segunda encontra o cofre vazio. No fim do `exercicios.js`, um comentário diz, para cada um dos três erros:
+Corrige a classe sem mudares o que ela faz. No fim, a consola mostra `12` e `0`, sem erros: a primeira vez tira as 12 moedas, e a segunda encontra o cofre vazio.
 
-- a mensagem que a consola mostra, com o número da linha, ou "nenhuma mensagem", e o tipo de erro: de escrita, de execução ou de lógica;
-- a causa, numa frase;
-- a linha que mudaste, e como ficou.
+Um dos três erros não dá mensagem nenhuma. Sobre esse, escreve três linhas num comentário, no fim do ficheiro:
+
+```js
+// Caso: o que devia aparecer e o que apareceu.
+// Causa: porque é que acontece.
+// Mudei: a linha, antes e depois.
+```
 
 Rever: [A classe, o `constructor` e o `new`](../02-do-objeto-literal-a-classe.md#a-classe-o-constructor-e-o-new) e [Quando a página não faz o que devia](../01-primeira-pagina-com-javascript.md#quando-a-página-não-faz-o-que-devia).
 
 <details>
 <summary>Pista</summary>
 
-O browser para no primeiro erro de escrita que encontra, e por isso cada correção pode fazer aparecer o seguinte. Quando a consola deixar de mostrar erros e o resultado continuar errado, escreve na consola `new Cofre(12)` e vê que propriedades tem um cofre acabado de criar.
+Cada correção pode fazer aparecer o erro seguinte. Quando a consola deixar de mostrar erros e o resultado continuar errado, escreve na consola `new Cofre(12)` e vê que propriedades tem um cofre acabado de criar.
+
+</details>
+
+### Exercício 14: Partilhar bateria
+
+Há telemóveis que passam bateria a outro, encostados um ao outro. Queremos uma página com dois: o da Nia, que começa com 40% de bateria, e o do Zed, com 10%.
+
+De cada telemóvel guardamos o dono e a bateria. Neste programa, para simplificar, cada partilha tira 10 a um e dá 10 ao outro. Só partilha um telemóvel com 20% ou mais: com menos, nada muda em nenhum dos dois.
+
+A classe chama-se `Telemovel`, e o método que partilha, `partilhar(outro)`, recebe o outro telemóvel. A página mostra os dois ao abrir e depois de cada clique, com a forma `Nia: 40%`.
+
+Na pasta `bateria`, dentro da `ficha-02`, cria este `index.html` e um `bateria.js`, escrito por ti:
+
+```html
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Partilhar bateria</title>
+    <script src="bateria.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>Partilhar bateria</h1>
+      <p>
+        <button id="botao-nia" type="button">A Nia partilha</button>
+        <button id="botao-zed" type="button">O Zed partilha</button>
+      </p>
+      <p>
+        <output id="saida-nia"></output>
+      </p>
+      <p>
+        <output id="saida-zed"></output>
+      </p>
+    </main>
+  </body>
+</html>
+```
+
+Testa sem recarregar:
+
+| Clique | A Nia | O Zed |
+| --- | --- | --- |
+| Ao abrir | `Nia: 40%` | `Zed: 10%` |
+| O Zed partilha | `Nia: 40%` | `Zed: 10%` |
+| A Nia partilha | `Nia: 30%` | `Zed: 20%` |
+| A Nia partilha | `Nia: 20%` | `Zed: 30%` |
+| A Nia partilha | `Nia: 10%` | `Zed: 40%` |
+| A Nia partilha | `Nia: 10%` | `Zed: 40%` |
+| O Zed partilha | `Nia: 20%` | `Zed: 30%` |
+
+Rever: [Exemplo guiado: a flecha e a tocha na mesma página](../02-do-objeto-literal-a-classe.md#exemplo-guiado-a-flecha-e-a-tocha-na-mesma-página) e [O mesmo método serve os dois itens](../02-do-objeto-literal-a-classe.md#o-mesmo-método-serve-os-dois-itens).
+
+<details>
+<summary>Pista</summary>
+
+Dentro do `partilhar`, há dois telemóveis: o que recebeu o pedido e o que veio como parâmetro. Como se escreve a bateria de cada um?
 
 </details>
 
@@ -165,7 +332,7 @@ O browser para no primeiro erro de escrita que encontra, e por isso cada correç
 
 ### Desafio 1: As moedas da equipa
 
-A equipa do jogo tem três personagens, guardadas num array:
+A equipa do jogo tem três personagens, guardadas num array. Copia estas linhas para o fim do `personagem.js`:
 
 ```js partial
 const equipa = [new Personagem("Aria", 40), new Personagem("Bruno", 90), new Personagem("Carla", 70)];
@@ -173,9 +340,9 @@ equipa[0].apanharMoedas(3);
 equipa[1].apanharMoedas(5);
 ```
 
-Com um `for...of`, escreve um programa que mostre na consola a descrição de cada personagem da equipa e, no fim, `Moedas da equipa: ` seguido do total das moedas. O programa tem de dar o total certo também com uma equipa vazia: para a experimentar, troca as três linhas dadas por `const equipa = [];`.
+Com um `for...of`, mostra na consola a descrição de cada personagem da equipa e, no fim, `Moedas da equipa: 8`. O total tem de sair certo também com uma equipa vazia: para a experimentares, troca as três linhas por `const equipa = [];`.
 
-Rever: [Os ciclos `for` do JavaScript](../01-primeira-pagina-com-javascript.md#os-ciclos-for-do-javascript) e [O mesmo método serve os dois artigos](../02-do-objeto-literal-a-classe.md#o-mesmo-método-serve-os-dois-artigos).
+Rever: [Os ciclos `for` do JavaScript](../01-primeira-pagina-com-javascript.md#os-ciclos-for-do-javascript).
 
 <details>
 <summary>Pista</summary>
@@ -186,74 +353,33 @@ Em cada volta do ciclo, a variável do `for...of` é uma personagem inteira. O q
 
 ### Desafio 2: Curar até ao fim
 
-Acrescenta à classe `Personagem` um método `curarTotalmente()`, com JSDoc, que põe a vida da personagem nos 100 e devolve a vida. O método usa o `beberPocao` e não volta a escrever a regra dos 100. Testa-o com uma personagem com 30 pontos de vida e com outra com 100.
+Acrescenta à classe `Personagem` um método `curarTotalmente()`, que põe a vida da personagem nos 100 e a devolve. O método usa o `beberPocao` e não volta a escrever a regra dos 100. Testa-o com uma personagem com 30 pontos de vida e com outra com 100.
 
-Rever: [O mesmo método serve os dois artigos](../02-do-objeto-literal-a-classe.md#o-mesmo-método-serve-os-dois-artigos).
-
-<details>
-<summary>Pista</summary>
-
-Dentro de um método, o objeto que recebeu o pedido é o `this`. Um método também pode fazer um pedido a esse objeto.
-
-</details>
-
-### Desafio 3: A página da equipa
-
-Queremos uma página com duas personagens: a Aria, que começa com 40 pontos de vida, e o Bruno, com 90. Cada clique num botão dá ao seu personagem uma poção com os pontos de cura do campo. As três saídas aparecem logo que a página abre. Mostram a descrição da Aria, a do Bruno e uma frase `Mais vida: ` seguida do nome de quem tem mais vida, ou de `empate`. A página não precisa de recusar curas impossíveis, como `abc` ou `-60`.
-
-Cria a pasta `equipa`, dentro da `ficha-02`, com este `index.html` e um `equipa.js`, para onde copias a tua classe `Personagem`:
-
-```html
-<!doctype html>
-<html lang="pt-PT">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>A equipa</title>
-    <script src="equipa.js" defer></script>
-  </head>
-  <body>
-    <main>
-      <h1>A equipa</h1>
-      <p>
-        <label for="cura">Pontos de cura</label>
-        <input id="cura" type="text">
-      </p>
-      <p>
-        <button id="botao-aria" type="button">A Aria bebe</button>
-        <button id="botao-bruno" type="button">O Bruno bebe</button>
-      </p>
-      <p>
-        <output id="saida-aria"></output>
-      </p>
-      <p>
-        <output id="saida-bruno"></output>
-      </p>
-      <p>
-        <output id="saida-mais-vida"></output>
-      </p>
-    </main>
-  </body>
-</html>
-```
-
-A frase da terceira saída vem de uma função `quemTemMaisVida(primeira, segunda)`, com JSDoc, que recebe duas personagens e devolve o nome da que tem mais vida, ou `empate`. Testa a página sem recarregar: ao abrir, depois `50` para a Aria, depois `5` para o Bruno, depois `25` para a Aria.
-
-Rever: [Exemplo guiado: o caderno e a pasta na mesma página](../02-do-objeto-literal-a-classe.md#exemplo-guiado-o-caderno-e-a-pasta-na-mesma-página).
+Rever: [O método do objeto e o `this`](../02-do-objeto-literal-a-classe.md#o-método-do-objeto-e-o-this).
 
 <details>
 <summary>Pista</summary>
 
-Uma função pode receber objetos como parâmetros, e ler as propriedades deles com o ponto, como no `caderno.quantidade` do guia.
+Um método também pode fazer um pedido ao objeto que o recebeu.
 
 </details>
+
+### Desafio 3: Quem tem mais vida
+
+A página da equipa ganha uma terceira saída, com `Mais vida: ` e o nome de quem tem mais vida, ou `empate`. Aparece logo ao abrir e muda depois de cada poção.
+
+O nome vem de uma função `quemTemMaisVida(primeira, segunda)`, que recebe duas personagens e devolve o nome da que tem mais vida, ou `empate`. Testa sem recarregar: ao abrir diz `Bruno`; depois de `10` para a Aria, `empate`; depois de `5` para o Bruno, `Bruno`; depois de `25` para a Aria, `Aria`.
+
+Rever: [O mesmo método serve os dois itens](../02-do-objeto-literal-a-classe.md#o-mesmo-método-serve-os-dois-itens).
 
 ## Critérios de conclusão
 
-- O objeto `heroi` do exercício 1 tem o método com JSDoc e dá o resultado certo nos quatro pedidos e no fim.
-- A classe `Personagem` do exercício 2 tem JSDoc na classe, no `constructor` e em cada método, e dá o resultado certo nos três pedidos e nas duas descrições.
-- No exercício 3, cada linha em que falhaste tem um comentário com a razão.
-- No exercício 4, cada situação tem a escolha e a razão, e o objeto da situação 1 está no `exercicios.js`.
-- A classe do exercício 5 corre sem erros e mostra `12` e `0`. O comentário do fim do `exercicios.js` tem os três erros, cada um com a mensagem ou "nenhuma mensagem", a linha, o tipo, a causa e a correção.
+- O `trotinete.js` tem um objeto literal com três propriedades e três métodos, e dá os resultados das duas tabelas.
+- A classe `Personagem` tem o `constructor` e três métodos, e cada pedido muda só a personagem que o recebe.
+- O `personagem.js` tem a resposta do exercício 9, e o `respostas-02.md` as três escolhas do 10.
+- A página da equipa muda só quem bebe. O `equipa.js` acaba com o que viste nas três formas de ligar o botão, e ficou com a certa.
+- O `cofre.js` mostra `12` e `0`, sem erros, e acaba com as três linhas sobre o erro que não dá mensagem.
+- A página da bateria dá as sete linhas da tabela.
+- Entregas a pasta `ficha-02`, pelo meio que o professor indicar.
 
 ![Rodapé](../../imagens/rodape.png)
