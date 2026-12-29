@@ -10,46 +10,46 @@ A tua resposta pode ser diferente desta e estar certa. Em várias alíneas há m
 
 1. A tabela completa:
 
-   | Pedido | A condição | Stock final |
+   | Disparos | A condição | Flechas no fim |
    | ---: | --- | ---: |
    | 3 | Verdadeira | 5 |
    | 8 | Verdadeira | 0 |
    | 0 | Falsa | 8 |
    | -2 | Falsa | 8 |
 
-   Com o pedido 8, as duas comparações são verdadeiras: `8 > 0`, e `8 <= 8`, porque `<=` aceita o igual. O stock fica 8 - 8 = 0. Com o pedido 0, `0 > 0` é falso. Basta uma comparação falsa para o `e` dar falso, e o stock fica 8. Com o pedido -2 acontece o mesmo, porque `-2 > 0` também é falso.
+   Com 8 disparos, as duas comparações são verdadeiras: `8 > 0`, e `8 <= 8`, porque `<=` aceita o igual. Ficam 8 - 8 = 0 flechas. Com 0 disparos, `0 > 0` é falso. Basta uma comparação falsa para o `e` dar falso, e ficam as 8 flechas. Com -2 acontece o mesmo, porque `-2 > 0` também é falso.
 
-2. Com `pedido > 0` sozinho, um pedido maior do que o stock passa. Com o pedido 9, a condição dá verdadeira, e o stock fica 8 - 9 = -1. Um stock de -1 unidades é impossível. Falta a outra metade da regra: `pedido <= stock`.
+2. Com `disparos > 0` sozinho, passa um número maior do que as flechas que há. Com 9 disparos, a condição dá verdadeira, e ficam 8 - 9 = -1 flechas. Ter -1 flechas é impossível. Falta a outra metade da regra: `disparos <= flechas`.
 
-3. A condição nova é `pedido >= 0 e pedido <= stock`. Com os pedidos de confirmação, e com o 0:
+3. A condição nova é `disparos >= 0 e disparos <= flechas`. Com os números de confirmação, e com o 0:
 
-   | Pedido | Regra antiga | Regra nova |
+   | Disparos | Regra antiga | Regra nova |
    | ---: | --- | --- |
-   | -1 | Recusado, stock 8 | Recusado, stock 8 |
-   | 8 | Aceite, stock 0 | Aceite, stock 0 |
-   | 9 | Recusado, stock 8 | Recusado, stock 8 |
-   | 0 | Recusado, stock 8 | Aceite, stock 8 |
+   | -1 | Recusado, 8 flechas | Recusado, 8 flechas |
+   | 8 | Aceite, 0 flechas | Aceite, 0 flechas |
+   | 9 | Recusado, 8 flechas | Recusado, 8 flechas |
+   | 0 | Recusado, 8 flechas | Aceite, 8 flechas |
 
-   O 0 é o único pedido que as duas regras decidem de maneira diferente: a nova aceita-o, e a antiga recusa-o. Mas o stock final é 8 nas duas, porque 8 - 0 = 8. Para se ver a diferença, o algoritmo tem de mostrar a decisão. Uma forma é escrever uma mensagem em cada caminho:
+   O 0 é o único número que as duas regras decidem de maneira diferente: a nova aceita-o, e a antiga recusa-o. Mas no fim há 8 flechas nas duas, porque 8 - 0 = 8. Para se ver a diferença, o algoritmo tem de mostrar a decisão. Uma forma é escrever uma mensagem em cada caminho:
 
    ```text
-   stock = 8
-   pedido = 0
-   Se pedido >= 0 e pedido <= stock
-       stock = stock - pedido
+   flechas = 8
+   disparos = 0
+   Se disparos >= 0 e disparos <= flechas
+       flechas = flechas - disparos
        Escreve: "Aceite"
    Senão
        Escreve: "Recusado"
-   Escreve: stock
+   Escreve: flechas
    ```
 
-   Com o pedido 0, este algoritmo mostra "Aceite" e depois 8. Com a condição antiga, mostraria "Recusado" e 8. Também podias guardar a decisão numa variável e escrevê-la no fim.
+   Com 0 disparos, este algoritmo mostra "Aceite" e depois 8. Com a condição antiga, mostraria "Recusado" e 8. Também podias guardar a decisão numa variável e escrevê-la no fim.
 
-4. `stock` é um número inteiro. `"Pedido aceite"` é texto, porque está entre aspas. `pedido > 0` dá um valor lógico: verdadeiro ou falso. Em Python, são os tipos `int`, `str` e `bool`, e o valor lógico é `True` ou `False`.
+4. `flechas` é um número inteiro. `"Disparo aceite"` é texto, porque está entre aspas. `disparos > 0` dá um valor lógico: verdadeiro ou falso. Em Python, são os tipos `int`, `str` e `bool`, e o valor lógico é `True` ou `False`.
 
-5. Com `stock = pedido`, o stock fica igual ao pedido, e não ao que sobra. O pedido 4 esconde o erro: a versão certa dá 8 - 4 = 4, e a do colega também dá 4. O pedido 3 mostra-o: a versão certa dá 5, e a do colega dá 3. A correção é `stock = stock - pedido`, porque o stock novo depende do stock que havia. Há outros pedidos que servem. Os aceites, menos o 4, mostram o erro. Os recusados, como o 0 ou o 9, escondem-no.
+5. Com `flechas = disparos`, o número de flechas fica igual ao de disparos, e não ao das que sobram. Com 4 disparos, o erro esconde-se: a versão certa dá 8 - 4 = 4, e a do colega também dá 4. Com 3 disparos, vê-se: a versão certa dá 5, e a do colega dá 3. A correção é `flechas = flechas - disparos`, porque o número novo depende do que havia. Há outros números que servem. Os aceites, menos o 4, mostram o erro. Os recusados, como o 0 ou o 9, escondem-no.
 
-Um pedido recusado esconde o erro porque a condição é falsa e a linha errada nem chega a ser executada. Um teste só mostra um erro quando passa pela linha errada e dá um resultado diferente do certo. E o stock final nem sempre mostra o que o `Se` decidiu: no pedido 0, aceitar e recusar deixam o mesmo stock.
+Um número recusado esconde o erro porque a condição é falsa e a linha errada nem chega a ser executada. Um teste só mostra um erro quando passa pela linha errada e dá um resultado diferente do certo. E as flechas no fim nem sempre mostram o que o `Se` decidiu: com 0 disparos, aceitar e recusar deixam as mesmas 8.
 
 ## Exercício 2: Listas e ciclos
 
@@ -68,18 +68,18 @@ Um pedido recusado esconde o erro porque a condição é falsa e a linha errada 
    ```text
    quantidades = [2, 0, 5, 0]
    total = 0
-   semStock = 0
+   esgotados = 0
    Para cada quantidade em quantidades
        total = total + quantidade
        Se quantidade == 0
-           semStock = semStock + 1
+           esgotados = esgotados + 1
    Escreve: total
-   Escreve: semStock
+   Escreve: esgotados
    ```
 
    O contador recebe o primeiro valor, 0, antes do ciclo, na linha a seguir a `total = 0`. Dentro do ciclo, só soma 1 quando a quantidade é zero. Serve qualquer lista com dois zeros, em qualquer posição. O traço com esta lista:
 
-   | Passagem | `quantidade` | `total` | `semStock` |
+   | Passagem | `quantidade` | `total` | `esgotados` |
    | ---: | ---: | ---: | ---: |
    | 1 | 2 | 2 | 0 |
    | 2 | 0 | 2 | 1 |
@@ -88,23 +88,23 @@ Um pedido recusado esconde o erro porque a condição é falsa e a linha errada 
 
    O algoritmo mostra 7 e 2.
 
-3. Com `semStock = 0` no início de cada passagem, o contador volta a 0 antes de cada quantidade. Perde-se o que ele contou nas passagens anteriores. No fim, só diz se a última quantidade é zero: dá 1 ou 0. A versão do colega fica assim:
+3. Com `esgotados = 0` no início de cada passagem, o contador volta a 0 antes de cada quantidade. Perde-se o que ele contou nas passagens anteriores. No fim, só diz se a última quantidade é zero: dá 1 ou 0. A versão do colega fica assim:
 
    ```text
    quantidades = [2, 0, 5, 0]
    total = 0
    Para cada quantidade em quantidades
-       semStock = 0
+       esgotados = 0
        total = total + quantidade
        Se quantidade == 0
-           semStock = semStock + 1
+           esgotados = esgotados + 1
    Escreve: total
-   Escreve: semStock
+   Escreve: esgotados
    ```
 
    Com a lista `[2, 0, 5, 0]`, o traço das duas versões prova o problema:
 
-   | Passagem | `quantidade` | `semStock`, versão certa | `semStock`, versão do colega |
+   | Passagem | `quantidade` | `esgotados`, versão certa | `esgotados`, versão do colega |
    | ---: | ---: | ---: | ---: |
    | 1 | 2 | 0 | 0 |
    | 2 | 0 | 1 | 1 |
@@ -117,10 +117,10 @@ A lista do exercício, `[2, 5, 0]`, não prova nada. Tem um só zero, no fim, e 
 
 ## Exercício 3: Funções, parâmetros e retorno
 
-1. Os parâmetros são `numeroCaixas` e `unidadesPorCaixa`, os nomes que aparecem na definição da função. Os argumentos são 3 e 4, os valores que vão na chamada. O valor devolvido é 12, que fica guardado em `total`.
-2. `total2 = unidadesEmCaixas(7, 3)`. O parâmetro `numeroCaixas` recebe 7, e `unidadesPorCaixa` recebe 3, porque os argumentos vão para os parâmetros pela mesma ordem. A função devolve 21.
+1. Os parâmetros são `numeroBaus` e `tochasPorBau`, os nomes que aparecem na definição da função. Os argumentos são 3 e 4, os valores que vão na chamada. O valor devolvido é 12, que fica guardado em `total`.
+2. `total2 = tochasEmBaus(7, 3)`. O parâmetro `numeroBaus` recebe 7, e `tochasPorBau` recebe 3, porque os argumentos vão para os parâmetros pela mesma ordem. A função devolve 21.
 3. Sim. O total calcula-se na linha da chamada e fica guardado em `total`. O `Escreve:` só mostra esse valor no ecrã. Sem ele, o programa faz a mesma conta, mas não mostra nada.
-4. A versão do colega devolve `numeroCaixas * 4`. O teste `unidadesEmCaixas(7, 3)` deteta o erro: a versão certa devolve 21, e a do colega devolve 28. A correção é usar o parâmetro: `devolver numeroCaixas * unidadesPorCaixa`. Serve qualquer teste em que o segundo argumento não seja 4 e o primeiro não seja 0:
+4. A versão do colega devolve `numeroBaus * 4`. O teste `tochasEmBaus(7, 3)` deteta o erro: a versão certa devolve 21, e a do colega devolve 28. A correção é usar o parâmetro: `devolver numeroBaus * tochasPorBau`. Serve qualquer teste em que o segundo argumento não seja 4 e o primeiro não seja 0:
 
    | Teste | Versão certa | Versão do colega | Mostra o erro? |
    | --- | ---: | ---: | --- |
@@ -131,14 +131,14 @@ A lista do exercício, `[2, 5, 0]`, não prova nada. Tem um só zero, no fim, e 
    | `(2, 4)` | 8 | 8 | Não |
    | `(0, 2)` | 0 | 0 | Não |
 
-A multiplicação esconde a ordem dos argumentos. `unidadesEmCaixas(3, 7)` também dá 21, mas quer dizer três caixas de sete unidades. Por isso a alínea 2 pede o valor de cada parâmetro. E devolver não é mostrar: a função entrega o valor à linha que a chamou, e só o `Escreve:` o põe no ecrã.
+A multiplicação esconde a ordem dos argumentos. `tochasEmBaus(3, 7)` também dá 21, mas quer dizer três baús de sete tochas. Por isso a alínea 2 pede o valor de cada parâmetro. E devolver não é mostrar: a função entrega o valor à linha que a chamou, e só o `Escreve:` o põe no ecrã.
 
 ## Exercício 4: Ficheiros e organização
 
 1. A árvore:
 
    ```text
-   stock/
+   jogo/
      instrucoes.txt
      programa.py
      dados/
@@ -149,7 +149,7 @@ A multiplicação esconde a ordem dos argumentos. `unidadesEmCaixas(3, 7)` tamb�
 3. Ler o ficheiro passa os valores que ele tem para a memória. Alterar muda os valores na memória, e o ficheiro fica como estava. Gravar escreve os valores novos no ficheiro. Se faltar o último passo, o ficheiro continua com os valores antigos, e a alteração perde-se quando o programa acaba.
 4. A mensagem diz que o programa procurou `dados/quantidade.txt` e não o encontrou. Uma hipótese: o nome está errado. O programa procura `quantidade.txt`, e na árvore da alínea 1 o ficheiro chama-se `quantidades.txt`, com um s antes de `.txt`. Para a confirmar, listava a pasta `dados` e comparava o nome, letra a letra, com o da mensagem. Corrigia o nome no programa, ou o do ficheiro.
 
-   Há outra causa possível, que dá a mesma mensagem: o programa ser executado a partir de outra pasta que não `stock`. O caminho `dados/quantidade.txt` parte da pasta de onde o programa corre. Para confirmar esta, via de que pasta o editor ou o terminal executa o programa. Corrigia executando-o a partir de `stock`. Nos dois casos, o algoritmo não muda.
+   Há outra causa possível, que dá a mesma mensagem: o programa ser executado a partir de outra pasta que não `jogo`. O caminho `dados/quantidade.txt` parte da pasta de onde o programa corre. Para confirmar esta, via de que pasta o editor ou o terminal executa o programa. Corrigia executando-o a partir de `jogo`. Nos dois casos, o algoritmo não muda.
 
 Antes de mudares alguma coisa, lê a mensagem até ao fim. O caminho entre aspas simples, comparado com a árvore, já mostra o s que falta. E se corrigires só o nome, mas executares o programa a partir de outra pasta, a mensagem continua, agora com `quantidades.txt`.
 
@@ -222,7 +222,7 @@ Em Python, com o ciclo do exercício 5:
 def pedidoValido(pedido):
     """Diz se um pedido é válido, isto é, se é um número inteiro positivo.
 
-    pedido: o número de unidades pedidas.
+    pedido: o número de flechas pedidas.
     Devolve True se o pedido for válido, e False se não for.
     """
     if type(pedido) == int and pedido > 0:

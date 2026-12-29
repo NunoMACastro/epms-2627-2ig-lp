@@ -18,7 +18,7 @@ Se não fizeste o diagnóstico, escolhe a base de que te lembras pior. Se quiser
 
 ## O cenário
 
-Os exercícios usam o stock de materiais: quantas unidades existem e os pedidos que as retiram.
+Os exercícios usam o inventário de um jogador de Minecraft: quantas unidades tem de cada item e quantas gasta. Neste programa, um item que se gastou todo fica na lista, com 0.
 
 Os algoritmos estão em pseudocódigo, como no diagnóstico. Escrevem-se para raciocinar, e não para executar tal como estão. Uma variável recebe um valor com `=`, e dois valores comparam-se com `==`. O que pertence a um `Se`, a um `Para cada` ou a uma `Função` fica indentado por baixo dele. As outras palavras correspondem a estas do Python:
 
@@ -36,28 +36,28 @@ Fazer o **traço** de um algoritmo é seguir os valores das variáveis, instruç
 
 ## Exercício 1: Valores e condições
 
-Um pedido só pode retirar uma quantidade positiva que não ultrapasse o stock. Este algoritmo aplica a regra a um pedido:
+O jogador só pode disparar um número positivo de flechas, que não passe das que tem. Este algoritmo aplica a regra:
 
 ```text
-stock = 8
-pedido = 3
-Se pedido > 0 e pedido <= stock
-    stock = stock - pedido
-Escreve: stock
+flechas = 8
+disparos = 3
+Se disparos > 0 e disparos <= flechas
+    flechas = flechas - disparos
+Escreve: flechas
 ```
 
-| Pedido | A condição | Stock final |
+| Disparos | A condição | Flechas no fim |
 | ---: | --- | ---: |
 | 3 | Verdadeira | 5 |
 | 8 | A completar | A completar |
 | 0 | A completar | A completar |
 | -2 | A completar | A completar |
 
-1. Faz o traço com os pedidos 8, 0 e -2, e completa a tabela. A linha do pedido 3 já está feita.
-2. Explica porque é que `pedido > 0`, sozinho, não cumpre toda a regra.
-3. Altera a condição para outra regra: "é permitido retirar zero unidades, mas nunca uma quantidade negativa nem superior ao stock". Confirma a tua condição com os pedidos -1, 8 e 9. Indica um pedido que uma das regras aceita e a outra recusa. Se o stock final não mostrar a diferença, acrescenta ao algoritmo uma instrução que a mostre.
-4. Que tipo de valor é `stock`? E uma mensagem como `"Pedido aceite"`? E o resultado de `pedido > 0`?
-5. Mostrar o erro: um colega escreveu `stock = pedido` na instrução que retira as unidades. Escolhe um pedido que esconda o erro e outro que o mostre, e explica a correção.
+1. Faz o traço com 8, com 0 e com -2 disparos, e completa a tabela. A linha dos 3 disparos já está feita.
+2. Explica porque é que `disparos > 0`, sozinho, não cumpre toda a regra.
+3. Altera a condição para outra regra: "é permitido disparar zero flechas, mas nunca um número negativo, nem mais flechas do que as que há". Confirma a tua condição com -1, com 8 e com 9 disparos. Indica um número de disparos que uma das regras aceita e a outra recusa. Se as flechas no fim não mostrarem a diferença, acrescenta ao algoritmo uma instrução que a mostre.
+4. Que tipo de valor é `flechas`? E uma mensagem como `"Disparo aceite"`? E o resultado de `disparos > 0`?
+5. Mostrar o erro: um colega escreveu `flechas = disparos` na instrução que gasta as flechas. Escolhe um número de disparos que esconda o erro e outro que o mostre, e explica a correção.
 
 <details>
 <summary>Pista</summary>
@@ -68,7 +68,7 @@ O `e` só dá verdadeiro quando as duas comparações são verdadeiras. Quando a
 
 ## Exercício 2: Listas e ciclos
 
-Este algoritmo soma as quantidades de três artigos, guardadas numa lista:
+Este algoritmo soma as quantidades de três itens, guardadas numa lista:
 
 ```text
 quantidades = [2, 5, 0]
@@ -79,7 +79,7 @@ Escreve: total
 ```
 
 1. Faz uma tabela com a quantidade consultada e o total em cada passagem do ciclo.
-2. Muda a lista para ter dois zeros. Acrescenta ao algoritmo um contador dos artigos sem stock. Decide em que linha o contador recebe o primeiro valor, e que valor é esse.
+2. Muda a lista para ter dois zeros. Acrescenta ao algoritmo um contador dos itens esgotados, os que têm quantidade zero. Decide em que linha o contador recebe o primeiro valor, e que valor é esse.
 3. Mostrar o erro: um colega dá o primeiro valor ao contador dentro do ciclo, logo no início de cada passagem. Explica que informação se perde e escolhe uma lista que prove o problema.
 
 <details>
@@ -91,20 +91,20 @@ O `total` é um acumulador: guarda um resultado de uma passagem do ciclo para a 
 
 ## Exercício 3: Funções, parâmetros e retorno
 
-Esta função calcula quantas unidades há em várias caixas iguais:
+Esta função calcula quantas tochas há em vários baús iguais:
 
 ```text
-Função unidadesEmCaixas(numeroCaixas, unidadesPorCaixa)
-    devolver numeroCaixas * unidadesPorCaixa
+Função tochasEmBaus(numeroBaus, tochasPorBau)
+    devolver numeroBaus * tochasPorBau
 
-total = unidadesEmCaixas(3, 4)
+total = tochasEmBaus(3, 4)
 Escreve: total
 ```
 
 1. Identifica os parâmetros, os argumentos e o valor devolvido.
-2. Escreve uma segunda chamada, para sete caixas de três unidades, e diz que valor recebe cada parâmetro.
+2. Escreve uma segunda chamada, para sete baús de três tochas, e diz que valor recebe cada parâmetro.
 3. Se tirasses a linha `Escreve: total`, o programa continuava a calcular o total? Explica.
-4. Mostrar o erro: um colega usa sempre 4 dentro da multiplicação e ignora `unidadesPorCaixa`. Escolhe um teste que detete o erro e corrige-o.
+4. Mostrar o erro: um colega usa sempre 4 dentro da multiplicação e ignora `tochasPorBau`. Escolhe um teste que detete o erro e corrige-o.
 
 <details>
 <summary>Pista</summary>
@@ -115,10 +115,10 @@ Os parâmetros são os nomes que as entradas têm dentro da função. Os argumen
 
 ## Exercício 4: Ficheiros e organização
 
-Um programa de stock guarda as quantidades num ficheiro de dados, numa pasta própria.
+Um programa guarda as quantidades do inventário num ficheiro de dados, numa pasta própria.
 
-1. Desenha a árvore da pasta `stock`, com as pastas e os ficheiros uns dentro dos outros: `instrucoes.txt`, `programa.py` e uma subpasta `dados`, que contém `quantidades.txt`.
-2. Escreve o caminho até ao ficheiro das quantidades, a partir da pasta `stock`.
+1. Desenha a árvore da pasta `jogo`, com as pastas e os ficheiros uns dentro dos outros: `instrucoes.txt`, `programa.py` e uma subpasta `dados`, que contém `quantidades.txt`.
+2. Escreve o caminho até ao ficheiro das quantidades, a partir da pasta `jogo`.
 3. Explica o que faz cada um destes três passos: ler o ficheiro, alterar os valores na memória e gravar. O que acontece ao ficheiro se faltar o último?
 4. Encontrar o erro: o programa para logo ao começar, e a última linha da mensagem é esta:
 
@@ -137,7 +137,7 @@ Na alínea 3, a memória é onde o programa guarda os valores enquanto está a c
 
 ## Exercício 5: Os pedidos de uma equipa
 
-Queremos um algoritmo para os pedidos de material de uma equipa. O algoritmo percorre os pedidos e mostra, no fim, quantos pedidos são válidos e a soma das unidades desses pedidos. Um pedido é válido se for um número inteiro positivo. Os pedidos que não são válidos não se contam nem se somam. Neste exercício não se controla o stock.
+Queremos um algoritmo para os pedidos de flechas de uma equipa: antes de uma aventura, cada jogador pede as que quer. O algoritmo percorre os pedidos e mostra, no fim, quantos pedidos são válidos e a soma das flechas desses pedidos. Um pedido é válido se for um número inteiro positivo. Os pedidos que não são válidos não se contam nem se somam. Neste exercício não se verifica se há flechas que cheguem.
 
 Os pedidos da equipa são `[2, 0, 3, 1]`.
 
